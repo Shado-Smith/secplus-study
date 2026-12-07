@@ -1,11 +1,12 @@
 // Offline support. Gets the newest files from the network first, and uses
 // the saved copy only when there is no network (or it is very slow).
 // Bump VERSION on every release.
-const VERSION = 'secplus-2026-12-07-1';
+const VERSION = 'secplus-2026-12-07-2';
 const SHELL = [
   './', 'index.html', 'css/app.css', 'js/app.js', 'js/core.js', 'js/sync.js', 'js/config.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
-  'data/questions/bank-1.json', 'data/questions/bank-2.json', 'data/questions/bank-3.json', 'data/questions/bank-4.json'
+  'data/questions/bank-1.json', 'data/questions/bank-2.json', 'data/questions/bank-3.json', 'data/questions/bank-4.json',
+  'data/questions/bank-5.json', 'data/questions/bank-6.json', 'data/questions/bank-7.json', 'data/questions/bank-8.json'
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

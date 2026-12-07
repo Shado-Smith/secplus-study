@@ -17,9 +17,9 @@ const at = (daysAgo, h = 12) => new Date(2026, 11, 10 - daysAgo, h, 0).getTime()
 const fresh = () => ({ v: 1, deviceId: 'dev1abc', events: [], settings: {}, sync: {} });
 const p = bank.byObj.get('2.1').practice;
 
-t('bank: 14 objectives, 224 questions, all ids unique', () => {
-  assert.equal(bank.byObj.size, 14);
-  assert.equal(bank.qs.size, 224);
+t('bank: all 28 objectives, 448 questions, all ids unique', () => {
+  assert.equal(bank.byObj.size, 28);
+  assert.equal(bank.qs.size, 448);
   for (const [, b] of bank.byObj) { assert.equal(b.practice.length, 8); assert.equal(b.vault.length, 8); }
   for (const o of bank.byObj.keys()) assert.ok(bank.concepts.has(o), 'concept for ' + o);
 });

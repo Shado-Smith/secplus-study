@@ -170,7 +170,7 @@ function pathHTML(gC, gM) {
   return `<div class="panel"><h3>Your path</h3>
     <div class="path"><div class="${gC <= 9 ? 'on' : ''}">Google cert<br>${gC} of 9</div><div class="${started ? 'on' : ''}">Security+<br>${started} of 28 topics</div><div class="${D.quizzes.length ? 'on' : ''}">Weekly checks<br>${D.quizzes.length} done</div><div>Exam<br>${esc(new Date(C.dnum(C.get(S, 'examDate')) * 864e5).toLocaleDateString(undefined, { day: 'numeric', month: 'short', timeZone: 'UTC' }))}</div></div>
     <div class="gc"><span>Course ${gC}: ${esc(CONFIG.google.courses[gC - 1] || '')}, Module ${gM}</span><span><button class="btn small ghost" id="g-next">Module done</button> <button class="btn small ghost" id="g-course">Course done</button></span></div>
-    <p class="note">${loaded} of 28 topics have questions now. The rest are added in batches.</p></div>`;
+    ${loaded < 28 ? `<p class="note">${loaded} of 28 topics have questions now. The rest are added in batches.</p>` : ''}</div>`;
 }
 
 // ---------- Session ----------

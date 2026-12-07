@@ -1,0 +1,1586 @@
+{
+ "domain": "1",
+ "concepts": [
+  {
+   "obj": "1.1",
+   "title": "Security controls: categories and types",
+   "points": [
+    "Each control has a **category** (how it works): **technical** (hardware or software, like a firewall), **managerial** (planning and oversight, like a risk assessment), **operational** (done by people, like awareness training), or **physical** (locks, fences, cages).",
+    "Each control also has a **type** (what it does): **preventive** stops an attack, **deterrent** discourages it, **detective** finds it, and **corrective** fixes the damage afterwards.",
+    "A **compensating** control is a different control you use when the normal one is not possible. A **directive** control tells people what they must do, like a policy rule.",
+    "One control has both labels: a door lock is **physical + preventive**; an **IDS** is **technical + detective**."
+   ],
+   "example": "An old factory machine cannot be patched, so the team puts it on its own isolated network. The isolation is a compensating control.",
+   "terms": [
+    [
+     "IDS",
+     "Intrusion detection system"
+    ],
+    [
+     "ACL",
+     "Access control list"
+    ]
+   ]
+  },
+  {
+   "obj": "1.2",
+   "title": "Core ideas: CIA, AAA, zero trust, deception",
+   "points": [
+    "**CIA**: **confidentiality** (only allowed people read data), **integrity** (no unauthorized changes), **availability** (systems work when needed). **Non-repudiation**: you cannot deny an action you signed.",
+    "**AAA**: **authentication** proves who a person or system is, **authorization** sets what they may do, **accounting** records what they did. **Gap analysis** compares today with the goal.",
+    "**Zero trust** checks every request. Control plane: the **policy engine** decides, the **policy administrator** passes the decision on. Data plane: the **policy enforcement point** allows or blocks.",
+    "**Physical**: **bollards** stop vehicles; an **access control vestibule** stops tailgating; sensors use **infrared** (heat), **pressure**, **microwave**, or **ultrasonic** signals.",
+    "**Deception**: **honeypot** (fake system), **honeynet** (fake network), **honeyfile** (fake file), **honeytoken** (fake data that alerts when used)."
+   ],
+   "example": "A fake admin password is planted in a file share. When someone tries it, the honeytoken alerts the security team.",
+   "terms": [
+    [
+     "CIA",
+     "Confidentiality, integrity, availability"
+    ],
+    [
+     "AAA",
+     "Authentication, authorization, accounting"
+    ],
+    [
+     "PEP",
+     "Policy enforcement point"
+    ]
+   ]
+  },
+  {
+   "obj": "1.3",
+   "title": "Change management",
+   "points": [
+    "**Change management** makes every change planned, approved, tested, and recorded. Unplanned changes cause outages and security holes.",
+    "**Business process**: name an **owner**, ask **stakeholders**, do an **impact analysis**, get **approval** (often from a CAB), check **test results**, and follow the **SOP**.",
+    "Keep a **backout plan** to undo a failed change, and work inside a **maintenance window** (an agreed, quiet time).",
+    "**Technical implications**: **dependencies**, **downtime**, **service/application restarts**, **legacy applications**, **restricted activities**, and **allow lists/deny lists**.",
+    "Afterwards, update **diagrams** and **policies/procedures**. **Version control** tracks every version so you can compare or roll back."
+   ],
+   "example": "A team patches the email server on Sunday at 2 a.m. The update breaks logins, so they follow the backout plan and restore the old version in 20 minutes.",
+   "terms": [
+    [
+     "CAB",
+     "Change advisory board"
+    ],
+    [
+     "SOP",
+     "Standard operating procedure"
+    ]
+   ]
+  },
+  {
+   "obj": "1.4",
+   "title": "Cryptographic solutions",
+   "points": [
+    "**Symmetric** encryption uses one shared key (fast, e.g., AES). **Asymmetric** uses a **public/private key pair** (e.g., RSA). **Key exchange** lets two sides agree on a key safely.",
+    "**Hashing** is one-way and proves integrity. **Salting** adds random data before hashing a password; **key stretching** repeats the hash to slow guessing. A **digital signature** proves who signed and that nothing changed.",
+    "Tools: **TPM** (chip in one computer), **HSM** (dedicated device for many keys), **secure enclave**, **key management system**. **Key escrow** keeps key copies with a trusted party.",
+    "**Obfuscation**: **steganography** hides data in a file, **tokenization** swaps data for a token, **data masking** hides part (****1234).",
+    "**Certificates**: a **CA** signs them; check revocation with a **CRL** or **OCSP**; request one with a **CSR**; a **wildcard** covers *.example.com."
+   ],
+   "example": "An online shop uses TLS with a CA-signed certificate, stores card numbers as tokens, and stores passwords as salted, stretched hashes.",
+   "terms": [
+    [
+     "AES",
+     "Advanced Encryption Standard"
+    ],
+    [
+     "TPM",
+     "Trusted Platform Module"
+    ],
+    [
+     "HSM",
+     "Hardware security module"
+    ],
+    [
+     "OCSP",
+     "Online Certificate Status Protocol"
+    ],
+    [
+     "CSR",
+     "Certificate signing request"
+    ],
+    [
+     "CRL",
+     "Certificate revocation list"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "1.1-p01",
+   "obj": "1.1",
+   "set": "practice",
+   "q": "Which control category includes firewalls, antivirus software, and encryption?",
+   "options": [
+    "Managerial",
+    "Technical",
+    "Operational",
+    "Physical"
+   ],
+   "answer": 1,
+   "why": [
+    "Managerial controls are about planning and oversight, such as risk assessments. Firewalls and antivirus are systems, not plans.",
+    "These controls are built into hardware or software and work automatically. That makes them technical controls.",
+    "Operational controls are carried out mainly by people, such as awareness training. These tools work on their own.",
+    "Physical controls protect places and hardware, such as locks and fences. Firewalls and encryption protect data and networks."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.1 Categories: Technical",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.1-p02",
+   "obj": "1.1",
+   "set": "practice",
+   "q": "Senior leaders run a yearly risk assessment to decide which new security controls the company should buy. Which control category is the risk assessment?",
+   "options": [
+    "Technical",
+    "Operational",
+    "Physical",
+    "Managerial"
+   ],
+   "answer": 3,
+   "why": [
+    "Technical controls are built into hardware or software, such as encryption. A risk assessment is a planning activity.",
+    "Operational controls are daily tasks done by people, such as training staff. A risk assessment is about planning and oversight.",
+    "Physical controls stop people from reaching places or devices, such as locks. A risk assessment does not block access to anything.",
+    "Managerial controls give oversight and guide security decisions. Risk assessments and security planning are typical examples."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.1 Categories: Managerial",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.1-p03",
+   "obj": "1.1",
+   "set": "practice",
+   "q": "A hospital has an old medical device that cannot be patched. Until it is replaced, the team puts it on a separate network segment that only one server can reach. What type of control is this?",
+   "options": [
+    "Compensating",
+    "Corrective",
+    "Deterrent",
+    "Directive"
+   ],
+   "answer": 0,
+   "why": [
+    "The normal control (patching) is not possible, so another control lowers the risk instead. That is a compensating control.",
+    "A corrective control fixes damage after an incident, such as restoring from backup. No incident has happened here.",
+    "A deterrent control only discourages attackers, like a warning sign. The isolation replaces a control that cannot be used.",
+    "A directive control tells people what to do, such as a policy. Network isolation is a real safeguard, not an instruction."
+   ],
+   "source": {
+    "title": "NIST CSRC Glossary: compensating security control",
+    "url": "https://csrc.nist.gov/glossary"
+   }
+  },
+  {
+   "id": "1.1-p04",
+   "obj": "1.1",
+   "set": "practice",
+   "q": "After a ransomware attack, the IT team restores the file server from last night's backup. Which control type is the restore?",
+   "options": [
+    "Detective",
+    "Preventive",
+    "Corrective",
+    "Compensating"
+   ],
+   "answer": 2,
+   "why": [
+    "Detective controls find or alert on an incident, such as log review. The attack was already found; the restore fixes it.",
+    "Preventive controls stop an incident before it happens. The restore happens after the attack.",
+    "Corrective controls fix problems after an incident and bring systems back to normal. Restoring from backup is a classic example.",
+    "A compensating control stands in for a control that cannot be used. The restore is not replacing another control."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.1 Control types: Corrective",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.1-p05",
+   "obj": "1.1",
+   "set": "practice",
+   "q": "A security analyst reviews login reports every morning to look for failed and unusual sign-ins. What type of control is this review?",
+   "options": [
+    "Preventive",
+    "Deterrent",
+    "Detective",
+    "Corrective"
+   ],
+   "answer": 2,
+   "why": [
+    "Preventive controls stop an action before it happens, like account lockout. A review only finds what already happened.",
+    "Deterrent controls discourage attackers from trying. Attackers usually cannot see a private report review.",
+    "Detective controls find signs of an attack during or after it happens. Reviewing login reports finds suspicious activity.",
+    "Corrective controls fix things after an incident. The review finds problems but does not fix them."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.1 Control types: Detective",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.1-p06",
+   "obj": "1.1",
+   "set": "practice",
+   "q": "A company puts up signs at its entrances that say, 'This area is under 24-hour video surveillance.' What is the MAIN control type of the signs?",
+   "options": [
+    "Deterrent",
+    "Detective",
+    "Preventive",
+    "Corrective"
+   ],
+   "answer": 0,
+   "why": [
+    "The signs try to make a possible intruder decide not to try. Discouraging an attack is what a deterrent control does.",
+    "The cameras themselves are detective because they record events. The signs only warn people.",
+    "A preventive control actually stops an action, like a locked door. A sign cannot stop anyone.",
+    "Corrective controls fix damage after an incident. A sign does not repair anything."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.1 Control types: Deterrent",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.1-p07",
+   "obj": "1.1",
+   "set": "practice",
+   "q": "Which control category describes controls that are carried out mainly by people, such as security awareness training?",
+   "options": [
+    "Technical",
+    "Physical",
+    "Managerial",
+    "Operational"
+   ],
+   "answer": 3,
+   "why": [
+    "Technical controls are built into systems, such as an email filter. They work without a person doing the task.",
+    "Physical controls protect places and hardware, such as fences. Training does not block physical access.",
+    "Managerial controls give oversight, such as risk assessments and planning. Delivering training to staff is people-run, day-to-day work.",
+    "Operational controls are done mainly by people rather than systems. Security guards and awareness training are common examples."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.1 Categories: Operational",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.1-p08",
+   "obj": "1.1",
+   "set": "practice",
+   "q": "A policy says employees must lock their computer screens whenever they leave their desks. What type of control is this policy?",
+   "options": [
+    "Detective",
+    "Directive",
+    "Corrective",
+    "Compensating"
+   ],
+   "answer": 1,
+   "why": [
+    "A detective control finds problems after they happen, like an alert. The policy gives an instruction; it detects nothing.",
+    "A directive control tells people what they must or must not do. Written policies and rules are directive.",
+    "A corrective control fixes damage after an incident. The policy guides behavior before anything goes wrong.",
+    "A compensating control replaces a main control that cannot be used. This policy is not standing in for another control."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.1 Control types: Directive",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.1-v01",
+   "obj": "1.1",
+   "set": "vault",
+   "q": "Which control category includes locks, fences, and locked cages around server racks?",
+   "options": [
+    "Physical",
+    "Technical",
+    "Managerial",
+    "Operational"
+   ],
+   "answer": 0,
+   "why": [
+    "Physical controls protect real places and hardware. Locks, fences, and cages keep people away from equipment.",
+    "Technical controls work inside hardware or software, such as access control lists. A cage is a physical barrier.",
+    "Managerial controls are about planning and oversight, such as risk assessments. A fence is a real object that blocks access.",
+    "Operational controls are done mainly by people, such as training. A lock works without anyone doing a task."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.1 Categories: Physical",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.1-v02",
+   "obj": "1.1",
+   "set": "vault",
+   "q": "Which control type is an access control list (ACL) on a router that blocks all inbound Telnet traffic?",
+   "options": [
+    "Detective",
+    "Corrective",
+    "Preventive",
+    "Deterrent"
+   ],
+   "answer": 2,
+   "why": [
+    "A detective control only finds or reports activity, like an IDS alert. The ACL actually blocks the traffic.",
+    "A corrective control fixes damage after an incident. The ACL works before any damage happens.",
+    "The ACL stops the traffic before it reaches the network. Stopping an action before it happens is preventive.",
+    "A deterrent control discourages an attacker but does not stop them. The ACL fully blocks the traffic."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.1 Control types: Preventive",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.1-v03",
+   "obj": "1.1",
+   "set": "vault",
+   "q": "At night, a motion sensor in a warehouse sends an alert to the security desk when something moves inside. Which control type is the sensor?",
+   "options": [
+    "Preventive",
+    "Detective",
+    "Corrective",
+    "Directive"
+   ],
+   "answer": 1,
+   "why": [
+    "A preventive control stops entry, like a locked door. The sensor cannot stop a person from moving.",
+    "The sensor notices an event and raises an alert. Finding and reporting activity is detective.",
+    "A corrective control fixes problems after an incident, like restoring a backup. The sensor only reports.",
+    "A directive control tells people what to do, like a policy. A sensor gives no instructions."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.1 Control types: Detective",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.1-v04",
+   "obj": "1.1",
+   "set": "vault",
+   "q": "A server room has a fire extinguisher that staff use to put out a fire after it has started. Which control type is the extinguisher?",
+   "options": [
+    "Preventive",
+    "Detective",
+    "Deterrent",
+    "Corrective"
+   ],
+   "answer": 3,
+   "why": [
+    "A preventive control stops an event from starting. The extinguisher is used only after a fire has started.",
+    "A detective control finds an event, like a smoke detector. The extinguisher does not detect anything.",
+    "A deterrent control discourages a person from acting. A fire cannot be discouraged.",
+    "The extinguisher is used after a fire starts, to limit the damage and fix the problem. That is a corrective control."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.1 Control types: Corrective",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.1-v05",
+   "obj": "1.1",
+   "set": "vault",
+   "q": "An old manufacturing application cannot support multifactor authentication (MFA). The company makes users reach it only through a jump server that does require MFA. What type of control is the jump server?",
+   "options": [
+    "Directive",
+    "Deterrent",
+    "Corrective",
+    "Compensating"
+   ],
+   "answer": 3,
+   "why": [
+    "A directive control is an instruction, such as a policy. The jump server is a real technical safeguard.",
+    "A deterrent control only discourages attackers. The jump server actually enforces MFA.",
+    "A corrective control fixes damage after an incident. Nothing has happened yet.",
+    "The app cannot meet the normal requirement, so another control gives similar protection. That is a compensating control."
+   ],
+   "source": {
+    "title": "NIST CSRC Glossary: compensating security control",
+    "url": "https://csrc.nist.gov/glossary"
+   }
+  },
+  {
+   "id": "1.1-v06",
+   "obj": "1.1",
+   "set": "vault",
+   "q": "A company sets all of its servers to lock a user account for 15 minutes after five failed login attempts. Which control category is this lockout setting?",
+   "options": [
+    "Physical",
+    "Technical",
+    "Operational",
+    "Managerial"
+   ],
+   "answer": 1,
+   "why": [
+    "Physical controls protect places and objects, such as door locks and fences. This setting works inside the servers, not in the building.",
+    "The system software enforces the lockout automatically. Controls built into hardware or software are technical.",
+    "Operational controls are tasks done mainly by people, such as guards checking badges. Nobody has to act for the lockout to work.",
+    "Managerial controls are about planning and oversight, such as risk assessments. This is a system setting, not a plan."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.1 Categories: Technical",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.1-v07",
+   "obj": "1.1",
+   "set": "vault",
+   "q": "A company adds bright lights around its parking lot so that thieves are less likely to try breaking into cars at night. Which control type is the lighting?",
+   "options": [
+    "Detective",
+    "Corrective",
+    "Deterrent",
+    "Compensating"
+   ],
+   "answer": 2,
+   "why": [
+    "A detective control finds or records activity, such as a camera. Lights alone do not record or alert.",
+    "A corrective control fixes damage after an incident. The lights work before any break-in.",
+    "Bright light makes thieves feel seen, so they are less likely to try. Discouraging an attack is deterrent.",
+    "A compensating control replaces a main control that cannot be used. The lights are not replacing another control."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.1 Control types: Deterrent",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.1-v08",
+   "obj": "1.1",
+   "set": "vault",
+   "q": "Which example is BOTH a technical control and a detective control?",
+   "options": [
+    "An IDS alerting on odd traffic",
+    "A fence around the data center",
+    "An acceptable use policy",
+    "Restoring a server from backups"
+   ],
+   "answer": 0,
+   "why": [
+    "An intrusion detection system (IDS) is software or hardware, so it is technical. It finds and reports attacks but does not block them, so it is detective.",
+    "A fence is a physical control. It stops or slows people, so it is preventive, not detective.",
+    "An acceptable use policy tells people what they may do. It is a directive control, not a technical one.",
+    "Restoring from backup fixes damage after an incident. It is corrective, not detective."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.1 Categories and control types",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.2-p01",
+   "obj": "1.2",
+   "set": "practice",
+   "q": "Attackers flood an online store with traffic, and real customers cannot load the website. Which part of the CIA triad is MOST affected?",
+   "options": [
+    "Confidentiality",
+    "Integrity",
+    "Availability",
+    "Non-repudiation"
+   ],
+   "answer": 2,
+   "why": [
+    "Confidentiality is about keeping data secret. No data was read or stolen in this attack.",
+    "Integrity is about data not being changed without permission. The attack blocked access; it did not change data.",
+    "Availability means systems and data work when people need them. A flood that stops customers from using the site hurts availability.",
+    "Non-repudiation means a person cannot deny an action they took. It is not part of the CIA triad and is not the issue here."
+   ],
+   "source": {
+    "title": "NIST CSRC Glossary: availability",
+    "url": "https://csrc.nist.gov/glossary"
+   }
+  },
+  {
+   "id": "1.2-p02",
+   "obj": "1.2",
+   "set": "practice",
+   "q": "A manager approves a large payment with her digital signature. Later she says she never approved it. Which security concept lets the company prove she did?",
+   "options": [
+    "Non-repudiation",
+    "Confidentiality",
+    "Availability",
+    "Authorization"
+   ],
+   "answer": 0,
+   "why": [
+    "Only her private key could create that signature, so she cannot believably deny it. That is non-repudiation.",
+    "Confidentiality keeps data secret from people who should not see it. It does not prove who approved something.",
+    "Availability makes sure systems work when needed. It cannot prove who signed a document.",
+    "Authorization decides what a user is allowed to do. It does not prove that she actually did the action."
+   ],
+   "source": {
+    "title": "NIST CSRC Glossary: non-repudiation",
+    "url": "https://csrc.nist.gov/glossary"
+   }
+  },
+  {
+   "id": "1.2-p03",
+   "obj": "1.2",
+   "set": "practice",
+   "q": "Which part of AAA records what users do, such as login times and the amount of data used, so it can be reviewed later?",
+   "options": [
+    "Identification",
+    "Authentication",
+    "Authorization",
+    "Accounting"
+   ],
+   "answer": 3,
+   "why": [
+    "Identification is when a user claims an identity, such as typing a username. It is not part of AAA and does not record activity.",
+    "Authentication proves a user is who they claim to be. It happens at login and does not record what they do afterwards.",
+    "Authorization decides what an authenticated user may access. It does not keep records of activity.",
+    "Accounting tracks and records user activity, such as session times and data used. These records help audits and investigations."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.2 Authentication, authorization, and accounting (AAA)",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.2-p04",
+   "obj": "1.2",
+   "set": "practice",
+   "q": "In a zero trust architecture, which component sits in the data plane and actually allows, monitors, or ends the connection between a subject and a resource?",
+   "options": [
+    "Policy engine",
+    "Policy enforcement point",
+    "Policy administrator",
+    "Implicit trust zone"
+   ],
+   "answer": 1,
+   "why": [
+    "The policy engine is in the control plane. It makes the access decision but does not sit in the traffic path.",
+    "The policy enforcement point (PEP) is in the data plane. It opens, watches, and closes connections based on the control plane's decision.",
+    "The policy administrator is in the control plane. It tells the PEP to open or close a path, but it is not in the path itself.",
+    "An implicit trust zone is the area behind a PEP where things are trusted. It is a zone, not a component that enforces decisions."
+   ],
+   "source": {
+    "title": "NIST SP 800-207, Zero Trust Architecture: policy enforcement point",
+    "url": "https://csrc.nist.gov/pubs/sp/800/207/final"
+   }
+  },
+  {
+   "id": "1.2-p05",
+   "obj": "1.2",
+   "set": "practice",
+   "q": "Employees report that people without badges walk into the office right behind them through the main door. Which physical control BEST stops this tailgating?",
+   "options": [
+    "Bollards",
+    "Access control vestibule",
+    "Lighting",
+    "Fencing"
+   ],
+   "answer": 1,
+   "why": [
+    "Bollards are short, strong posts that stop vehicles. They do not stop a person walking in behind someone.",
+    "An access control vestibule has two doors, and the second opens only after the first closes. One person passes at a time, which stops tailgating.",
+    "Lighting helps people see and discourages crime. It does not stop someone from following a person through a door.",
+    "Fencing protects the outer edge of a site. The problem here is at the building door, not the outer edge."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.2 Physical security: Access control vestibule",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.2-p06",
+   "obj": "1.2",
+   "set": "practice",
+   "q": "A security team puts a fake cloud API key in a code repository. The key works nowhere, and any attempt to use it sends an alert. What is this fake key?",
+   "options": [
+    "Honeypot",
+    "Honeynet",
+    "Honeyfile",
+    "Honeytoken"
+   ],
+   "answer": 3,
+   "why": [
+    "A honeypot is a whole fake system that attracts attackers. Here only a single fake key was planted.",
+    "A honeynet is a network of fake systems. No systems were created here.",
+    "A honeyfile is a fake file that alerts when someone opens it. Here the alert happens when the key is used, not when a file is opened.",
+    "A honeytoken is fake data, such as a credential or key, with no real use. If anyone tries to use it, the team knows there is an intruder."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.2 Deception and disruption technology: Honeytoken",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.2-p07",
+   "obj": "1.2",
+   "set": "practice",
+   "q": "A company wants to meet a new security framework. It compares its current controls with the framework's requirements to list what is missing. What is this called?",
+   "options": [
+    "Gap analysis",
+    "Penetration test",
+    "Vulnerability scan",
+    "Business impact analysis"
+   ],
+   "answer": 0,
+   "why": [
+    "A gap analysis compares the current state with a desired state, such as a framework. The result is a list of gaps to fix.",
+    "A penetration test is an authorized attack that tries to break in. It does not compare controls with a framework.",
+    "A vulnerability scan looks for known weaknesses in systems. It does not check controls against a framework.",
+    "A business impact analysis studies how outages would hurt the business. It does not list missing controls."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.2 Gap analysis",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.2-p08",
+   "obj": "1.2",
+   "set": "practice",
+   "q": "Which type of sensor detects the body heat of a person, even in a dark room?",
+   "options": [
+    "Pressure",
+    "Microwave",
+    "Infrared",
+    "Ultrasonic"
+   ],
+   "answer": 2,
+   "why": [
+    "Pressure sensors detect weight on a floor, mat, or surface. They do not sense heat.",
+    "Microwave sensors send radio waves and detect movement from the reflections. They do not detect heat.",
+    "Infrared sensors detect heat, such as the warmth of a human body. They work well in the dark.",
+    "Ultrasonic sensors use high-pitched sound waves to detect movement. They do not detect heat."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.2 Physical security: Sensors - Infrared",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.2-v01",
+   "obj": "1.2",
+   "set": "vault",
+   "q": "An attacker on a coffee shop Wi-Fi network secretly reads emails that are sent without encryption. The attacker does not change them. Which part of the CIA triad is broken?",
+   "options": [
+    "Integrity",
+    "Availability",
+    "Non-repudiation",
+    "Confidentiality"
+   ],
+   "answer": 3,
+   "why": [
+    "Integrity is broken when data is changed without permission. The attacker only read the emails.",
+    "Availability is broken when people cannot use a system. The emails were still delivered.",
+    "Non-repudiation is about proving who did an action. The problem here is that private data was read.",
+    "Confidentiality means only allowed people can read data. Someone reading private emails breaks confidentiality."
+   ],
+   "source": {
+    "title": "NIST CSRC Glossary: confidentiality",
+    "url": "https://csrc.nist.gov/glossary"
+   }
+  },
+  {
+   "id": "1.2-v02",
+   "obj": "1.2",
+   "set": "vault",
+   "q": "A bank compares the hash of each transaction file with a known good hash before processing it. Which part of the CIA triad does this check protect?",
+   "options": [
+    "Confidentiality",
+    "Integrity",
+    "Availability",
+    "Authorization"
+   ],
+   "answer": 1,
+   "why": [
+    "Confidentiality keeps data secret, usually with encryption. A hash does not hide the file.",
+    "A matching hash shows the file was not changed. Protecting data from unauthorized changes is integrity.",
+    "Availability keeps systems running when needed. Checking a hash does not keep the file available.",
+    "Authorization decides what a user may do, and it is not part of the CIA triad. The hash check is about the data itself."
+   ],
+   "source": {
+    "title": "NIST CSRC Glossary: integrity",
+    "url": "https://csrc.nist.gov/glossary"
+   }
+  },
+  {
+   "id": "1.2-v03",
+   "obj": "1.2",
+   "set": "vault",
+   "q": "A nurse signs in to the hospital system successfully. The system then checks her role and lets her view patient charts but not change billing data. Which concept is this?",
+   "options": [
+    "Authentication",
+    "Accounting",
+    "Authorization",
+    "Non-repudiation"
+   ],
+   "answer": 2,
+   "why": [
+    "Authentication already happened when she signed in. It proves identity but does not set her permissions.",
+    "Accounting records what users do. It does not decide what they may access.",
+    "Authorization decides what an authenticated user may do. Her role gives her some rights and not others.",
+    "Non-repudiation proves who did something so they cannot deny it. It does not decide permissions."
+   ],
+   "source": {
+    "title": "NIST CSRC Glossary: authorization",
+    "url": "https://csrc.nist.gov/glossary"
+   }
+  },
+  {
+   "id": "1.2-v04",
+   "obj": "1.2",
+   "set": "vault",
+   "q": "In zero trust, which component makes the decision to grant, deny, or revoke access, using policy and inputs such as threat intelligence and device health?",
+   "options": [
+    "Policy engine",
+    "Policy enforcement point",
+    "Policy administrator",
+    "Subject"
+   ],
+   "answer": 0,
+   "why": [
+    "The policy engine is the 'brain' in the control plane. It makes the final access decision.",
+    "The policy enforcement point carries out the decision in the data plane. It does not make the decision.",
+    "The policy administrator acts on the decision and tells the PEP to open or close the connection. It does not make the decision.",
+    "The subject is the user or device that asks for access. It does not decide anything."
+   ],
+   "source": {
+    "title": "NIST SP 800-207, Zero Trust Architecture: policy engine",
+    "url": "https://csrc.nist.gov/pubs/sp/800/207/final"
+   }
+  },
+  {
+   "id": "1.2-v05",
+   "obj": "1.2",
+   "set": "vault",
+   "q": "A user signs in from a new country on an unknown device. The zero trust system asks for an extra MFA check before giving access. Which zero trust concept does this show?",
+   "options": [
+    "Adaptive identity",
+    "Threat scope reduction",
+    "Implicit trust zone",
+    "Policy enforcement point"
+   ],
+   "answer": 0,
+   "why": [
+    "Adaptive identity changes how a user is checked based on context, such as location and device. Risky signs lead to stronger checks.",
+    "Threat scope reduction limits what a user can reach, for example with least privilege and segmentation. It does not change the login checks.",
+    "An implicit trust zone is an area where things are trusted after passing a gateway. Asking for more checks is the opposite of implicit trust.",
+    "The policy enforcement point allows or blocks the connection. It does not choose stronger checks based on risk; adaptive identity does."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.2 Zero Trust control plane: Adaptive identity",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.2-v06",
+   "obj": "1.2",
+   "set": "vault",
+   "q": "A retail headquarters wants to stop cars from being driven through its glass front entrance. People must still be able to walk in easily. Which control is BEST?",
+   "options": [
+    "Access control vestibule",
+    "Fencing",
+    "Bollards",
+    "Pressure sensors"
+   ],
+   "answer": 2,
+   "why": [
+    "An access control vestibule lets people enter one at a time. It does not stop a car.",
+    "A fence would block people as well as cars. The entrance must stay open to people on foot.",
+    "Bollards are short, strong posts that stop vehicles. People can still walk between them.",
+    "Pressure sensors only detect weight or movement. They cannot physically stop a car."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.2 Physical security: Bollards",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.2-v07",
+   "obj": "1.2",
+   "set": "vault",
+   "q": "What is a group of fake servers and workstations, set up to look like a real company network, so researchers can watch how attackers move between systems?",
+   "options": [
+    "Honeypot",
+    "Honeyfile",
+    "Honeytoken",
+    "Honeynet"
+   ],
+   "answer": 3,
+   "why": [
+    "A honeypot is usually one fake system. Here there is a whole fake network of many systems.",
+    "A honeyfile is a single fake file that alerts when opened. The question describes many fake systems.",
+    "A honeytoken is fake data, such as a fake credential. It is not a set of fake systems.",
+    "A honeynet is a group of fake systems that look like a real network. It shows how attackers move from one system to another."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.2 Deception and disruption technology: Honeynet",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.2-v08",
+   "obj": "1.2",
+   "set": "vault",
+   "q": "Before a company laptop can join the corporate Wi-Fi, the network checks a certificate stored on the laptop to confirm it is a company device. Which concept does this show?",
+   "options": [
+    "Authorization",
+    "Authentication",
+    "Accounting",
+    "Non-repudiation"
+   ],
+   "answer": 1,
+   "why": [
+    "Authorization decides what an identity may do after it is proven. The certificate check proves who the laptop is.",
+    "The certificate proves the laptop's identity. Authentication can prove the identity of systems as well as people.",
+    "Accounting records what was done, such as session logs. The certificate check is about identity.",
+    "Non-repudiation stops someone from denying an action they took. The goal here is to prove the device's identity before it connects."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.2 AAA: Authenticating systems",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.3-p01",
+   "obj": "1.3",
+   "set": "practice",
+   "q": "During a firewall upgrade, the new software causes errors, and users cannot reach the internet. Which part of the change plan should the team use to return to the last working state?",
+   "options": [
+    "Backout plan",
+    "Impact analysis",
+    "Maintenance window",
+    "Test results"
+   ],
+   "answer": 0,
+   "why": [
+    "A backout plan lists the steps to undo a change and return to the last working state. It is used when a change fails.",
+    "Impact analysis is done before a change to predict what could go wrong. It does not give the steps to undo the change.",
+    "A maintenance window is the agreed time to make the change. It says when to work, not how to undo it.",
+    "Test results show how the change worked in testing before production. They do not explain how to roll back."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.3 Business processes: Backout plan",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.3-p02",
+   "obj": "1.3",
+   "set": "practice",
+   "q": "What is the name for a planned time period, agreed with the business, when changes can be made with the least impact on users?",
+   "options": [
+    "Backout plan",
+    "Approval process",
+    "Maintenance window",
+    "Version control"
+   ],
+   "answer": 2,
+   "why": [
+    "A backout plan explains how to undo a failed change. It is not a time period.",
+    "The approval process decides whether a change may happen. It does not set the time slot.",
+    "A maintenance window is a planned time for changes when business impact is lowest. Users know systems may be down then.",
+    "Version control tracks changes to files and code over time. It does not schedule work."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.3 Business processes: Maintenance window",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.3-p03",
+   "obj": "1.3",
+   "set": "practice",
+   "q": "Which change management step studies what systems and users a change could affect, and how serious the risks are, before the change is approved?",
+   "options": [
+    "Gap analysis",
+    "Impact analysis",
+    "Backout plan",
+    "Ownership"
+   ],
+   "answer": 1,
+   "why": [
+    "A gap analysis compares current controls with a goal, such as a framework. It does not study the effects of one change.",
+    "Impact analysis looks at what a change could affect and how serious the risk is. It is done before approval.",
+    "A backout plan explains how to undo a change if it fails. It does not measure who could be affected.",
+    "Ownership names the person responsible for the change. It does not study the effects of the change."
+   ],
+   "source": {
+    "title": "NIST SP 800-128, Security-Focused Configuration Management: security impact analysis",
+    "url": "https://csrc.nist.gov/pubs/sp/800/128/upd1/final"
+   }
+  },
+  {
+   "id": "1.3-p04",
+   "obj": "1.3",
+   "set": "practice",
+   "q": "After a database upgrade, the company's web app stops working because it relied on a feature of the old database version. Which technical consideration did the change plan miss?",
+   "options": [
+    "Allow lists",
+    "Restricted activities",
+    "Service restart",
+    "Dependencies"
+   ],
+   "answer": 3,
+   "why": [
+    "An allow list controls which apps or addresses are permitted. Nothing was blocked here; the app broke because of the database change.",
+    "Restricted activities limit what may be done during a change. The problem here was a hidden link between systems.",
+    "A service restart may be needed to apply a change. Restarting would not bring back the missing database feature.",
+    "A dependency is when one system needs another to work. The web app depended on a feature of the old database."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.3 Technical implications: Dependencies",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.3-p05",
+   "obj": "1.3",
+   "set": "practice",
+   "q": "A company uses application allow listing. After an approved update, the new version of the accounting software is blocked and will not run. What should the change plan have included?",
+   "options": [
+    "Updating the network diagram",
+    "A longer maintenance window",
+    "A new deny list entry",
+    "Updating the allow list"
+   ],
+   "answer": 3,
+   "why": [
+    "Network diagrams show how systems connect. Updating one would not let the new software run.",
+    "More time does not help. The software is blocked by the allow list, not by a lack of time.",
+    "A deny list blocks named software. Adding an entry would block more, not allow the new version.",
+    "With allow listing, only listed software can run. The new version must be added to the allow list as part of the change."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.3 Technical implications: Allow lists/deny lists",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.3-p06",
+   "obj": "1.3",
+   "set": "practice",
+   "q": "Which tool tracks every change to code or configuration files, records who made each change, and allows a return to any earlier version?",
+   "options": [
+    "Impact analysis",
+    "Version control",
+    "Standard operating procedure",
+    "Maintenance window"
+   ],
+   "answer": 1,
+   "why": [
+    "Impact analysis predicts the effect of a planned change. It does not keep a history of files.",
+    "Version control keeps a history of every change, who made it, and when. It also lets you go back to an earlier version.",
+    "A standard operating procedure (SOP) is a written set of steps for a task. It does not track file versions.",
+    "A maintenance window is a planned time for changes. It does not record who changed what."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.3 Version control",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.3-p07",
+   "obj": "1.3",
+   "set": "practice",
+   "q": "An approved change moves the web servers to a new subnet. The work is finished and tested. Which documentation task should happen next?",
+   "options": [
+    "Write the backout plan",
+    "Perform an impact analysis",
+    "Update the network diagrams",
+    "Request change approval"
+   ],
+   "answer": 2,
+   "why": [
+    "The backout plan is written before the change, in case it fails. This change is already finished.",
+    "Impact analysis happens before approval. Doing it after the change is too late.",
+    "After a change, diagrams must match the real network. Responders and auditors rely on accurate diagrams.",
+    "Approval is needed before a change starts. This change was already approved and done."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.3 Documentation: Updating diagrams",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.3-p08",
+   "obj": "1.3",
+   "set": "practice",
+   "q": "In change management, who is the person accountable for a specific change, making sure it is done correctly and reporting the results?",
+   "options": [
+    "Change owner",
+    "Stakeholder",
+    "Change advisory board",
+    "Data custodian"
+   ],
+   "answer": 0,
+   "why": [
+    "The owner is responsible for a change from start to finish. Ownership makes one person accountable.",
+    "Stakeholders are people affected by the change or interested in it. They give input but are not accountable for doing it.",
+    "The change advisory board (CAB) reviews and approves changes. It is a group, not the one person who runs the change.",
+    "A data custodian looks after data day to day, such as backups. It is a data role, not a change management role."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.3 Business processes: Ownership",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.3-v01",
+   "obj": "1.3",
+   "set": "vault",
+   "q": "A technician asks to change a production router's settings. A group of managers and engineers meets and votes to allow or reject the request. Which change management step is this?",
+   "options": [
+    "Impact analysis",
+    "Backout plan",
+    "Approval process",
+    "Version control"
+   ],
+   "answer": 2,
+   "why": [
+    "Impact analysis studies what a change might affect. It gives information for the vote but is not the vote itself.",
+    "A backout plan explains how to undo a failed change. It does not decide whether the change may start.",
+    "The approval process is the formal yes or no for a change, often given by a change advisory board. No change should start without it.",
+    "Version control tracks changes to files over time. It does not approve or reject requests."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.3 Business processes: Approval process",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.3-v02",
+   "obj": "1.3",
+   "set": "vault",
+   "q": "A company still uses a billing program from a vendor that closed 10 years ago. Nobody fully understands how it works, so any change to its server is risky. What does change management call this program?",
+   "options": [
+    "Legacy application",
+    "Dependency",
+    "Restricted activity",
+    "Shadow IT"
+   ],
+   "answer": 0,
+   "why": [
+    "A legacy application is old and often unsupported. It can be fragile and hard to change, so changes need extra care.",
+    "A dependency is when one system needs another to work. The key fact here is that the program is old and unsupported.",
+    "Restricted activities are actions not allowed during a change. The program itself is not an activity.",
+    "Shadow IT is technology used without IT approval. This program is known and used officially."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.3 Technical implications: Legacy applications",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.3-v03",
+   "obj": "1.3",
+   "set": "vault",
+   "q": "Before a patch goes to production, the team installs it on test servers. The change advisory board asks to see proof that it worked there without problems. What is the board asking for?",
+   "options": [
+    "Backout plan",
+    "Ownership",
+    "Maintenance window",
+    "Test results"
+   ],
+   "answer": 3,
+   "why": [
+    "A backout plan explains how to undo a change. The board wants evidence from testing.",
+    "Ownership names who is responsible for the change. It is not proof that the patch worked.",
+    "A maintenance window is the planned time for the change. It is not evidence from testing.",
+    "Test results show how the change behaved in a test environment. They give confidence before production."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.3 Business processes: Test results",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.3-v04",
+   "obj": "1.3",
+   "set": "vault",
+   "q": "A change request allows a technician to replace only the web server's TLS certificate. The technician also wants to edit firewall rules, but that is not allowed in this change. Which concept limits the work?",
+   "options": [
+    "Deny list",
+    "Restricted activities",
+    "Dependencies",
+    "Stakeholders"
+   ],
+   "answer": 1,
+   "why": [
+    "A deny list blocks named apps, sites, or addresses. It does not limit what a technician may change.",
+    "Restricted activities keep the work inside the approved scope. Anything else needs its own change request.",
+    "Dependencies are links between systems. They do not set the scope of the technician's work.",
+    "Stakeholders are people affected by a change. They are not the rule that limits this task."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.3 Technical implications: Restricted activities",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.3-v05",
+   "obj": "1.3",
+   "set": "vault",
+   "q": "What is an approved, written, step-by-step document that staff follow to do a routine task, such as monthly patching, the same way every time?",
+   "options": [
+    "Backout plan",
+    "Standard operating procedure",
+    "Impact analysis",
+    "Network diagram"
+   ],
+   "answer": 1,
+   "why": [
+    "A backout plan is only used to undo a failed change. It is not the normal routine steps.",
+    "A standard operating procedure (SOP) gives approved, step-by-step instructions for a routine task. It makes the work consistent and safe.",
+    "Impact analysis predicts the effects of a change. It is not a set of steps to follow.",
+    "A network diagram shows how systems connect. It does not list the steps of a task."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.3 Business processes: Standard operating procedure",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.3-v06",
+   "obj": "1.3",
+   "set": "vault",
+   "q": "A company replaces its old MFA system with a new one. A month later, the help desk's written password-reset steps still describe the old system. What part of change management was missed?",
+   "options": [
+    "Updating allow lists",
+    "Scheduling a maintenance window",
+    "Writing a backout plan",
+    "Updating policies and procedures"
+   ],
+   "answer": 3,
+   "why": [
+    "Allow lists control which apps or addresses are permitted. The problem here is outdated written steps.",
+    "A maintenance window sets when a change happens. The change is already done; the documents are wrong.",
+    "A backout plan undoes a failed change. The change worked; only the documents were not updated.",
+    "After a change, written policies and procedures must match the new way of working. Old steps confuse staff and can create security gaps."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.3 Documentation: Updating policies/procedures",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.3-v07",
+   "obj": "1.3",
+   "set": "vault",
+   "q": "Before changing the payroll system, the IT team meets HR, finance, and department managers to learn how the change could affect their work. What are these groups called?",
+   "options": [
+    "Stakeholders",
+    "Change owners",
+    "Change advisory board",
+    "Data custodians"
+   ],
+   "answer": 0,
+   "why": [
+    "Stakeholders are people or groups who have an interest in a change or are affected by it. Their input helps avoid surprises.",
+    "A change owner is the one person accountable for a change. These are several groups affected by it.",
+    "The change advisory board reviews and approves changes. These groups are giving input, not approving.",
+    "Data custodians manage and protect data day to day. HR and finance here are users affected by the change."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.3 Business processes: Stakeholders",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.3-v08",
+   "obj": "1.3",
+   "set": "vault",
+   "q": "A change will make the customer portal unavailable for 30 minutes. What should the change plan state clearly so the business can prepare and warn customers?",
+   "options": [
+    "The list of dependencies",
+    "The restricted activities",
+    "The expected downtime",
+    "The deny list rules"
+   ],
+   "answer": 2,
+   "why": [
+    "Dependencies show which systems rely on each other. The key need here is to tell people how long the portal will be down.",
+    "Restricted activities limit what may be done during the change. They do not tell customers about an outage.",
+    "Downtime is the time a system is not available. Planning and sharing it lets the business warn customers.",
+    "A deny list blocks named apps or addresses. It has nothing to do with warning customers about an outage."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.3 Technical implications: Downtime",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.4-p01",
+   "obj": "1.4",
+   "set": "practice",
+   "q": "Which type of encryption uses the same secret key to encrypt and decrypt, and is fast enough for large amounts of data?",
+   "options": [
+    "Asymmetric encryption",
+    "Hashing",
+    "Digital signature",
+    "Symmetric encryption"
+   ],
+   "answer": 3,
+   "why": [
+    "Asymmetric encryption uses a key pair (public and private). It is much slower, so it is used for small data such as key exchange.",
+    "Hashing is one-way. You cannot decrypt a hash, so it is not encryption.",
+    "A digital signature proves who signed and that data did not change. It does not keep large data secret.",
+    "Symmetric encryption, such as AES, uses one shared key for both steps. It is fast, so it is used for bulk data."
+   ],
+   "source": {
+    "title": "NIST CSRC Glossary: symmetric key algorithm",
+    "url": "https://csrc.nist.gov/glossary"
+   }
+  },
+  {
+   "id": "1.4-p02",
+   "obj": "1.4",
+   "set": "practice",
+   "q": "Alice wants to send Bob a message that only Bob can read, using asymmetric encryption. Which key should Alice use to encrypt it?",
+   "options": [
+    "Bob's private key",
+    "Bob's public key",
+    "Alice's private key",
+    "Alice's public key"
+   ],
+   "answer": 1,
+   "why": [
+    "Only Bob has his private key. Alice cannot and should not have it.",
+    "Data encrypted with Bob's public key can only be decrypted with Bob's private key. Only Bob has that key.",
+    "Encrypting with Alice's private key is how she signs. Anyone with her public key could read it, so it is not secret.",
+    "Only Alice's private key could decrypt this. Bob could not read the message."
+   ],
+   "source": {
+    "title": "NIST CSRC Glossary: public key cryptography",
+    "url": "https://csrc.nist.gov/glossary"
+   }
+  },
+  {
+   "id": "1.4-p03",
+   "obj": "1.4",
+   "set": "practice",
+   "q": "What is the technique of adding a random value to each password before hashing it, so that two users with the same password get different hashes?",
+   "options": [
+    "Key stretching",
+    "Tokenization",
+    "Salting",
+    "Data masking"
+   ],
+   "answer": 2,
+   "why": [
+    "Key stretching runs the hash many times to slow attackers. On its own, it does not make equal passwords give different hashes.",
+    "Tokenization replaces sensitive data with a random token stored in a vault. It is not used to make password hashes unique.",
+    "Salting adds a random value to each password before hashing. Equal passwords then give different hashes, which defeats precomputed (rainbow table) attacks.",
+    "Data masking hides part of data when it is shown, such as ****1234. It does not change stored hashes."
+   ],
+   "source": {
+    "title": "NIST SP 800-63B, section 5.1.1.2: salting of memorized secrets",
+    "url": "https://pages.nist.gov/800-63-3/sp800-63b.html"
+   }
+  },
+  {
+   "id": "1.4-p04",
+   "obj": "1.4",
+   "set": "practice",
+   "q": "A company's laptops use full-disk encryption. The keys are kept in a dedicated chip on each laptop's motherboard, which also checks that the boot process has not been changed. What is this chip?",
+   "options": [
+    "Trusted Platform Module (TPM)",
+    "Hardware security module (HSM)",
+    "Key management system (KMS)",
+    "Certificate authority (CA)"
+   ],
+   "answer": 0,
+   "why": [
+    "A TPM is a chip built into one computer. It stores keys for disk encryption and supports secure boot checks.",
+    "An HSM is a separate, dedicated device, often a network appliance or card, that manages many keys for servers. It is not a chip on each laptop.",
+    "A key management system is software or a service that creates, stores, and rotates keys centrally. It is not a chip on the laptop.",
+    "A certificate authority issues and signs digital certificates. It does not store disk encryption keys inside the laptop."
+   ],
+   "source": {
+    "title": "NIST CSRC Glossary: Trusted Platform Module",
+    "url": "https://csrc.nist.gov/glossary"
+   }
+  },
+  {
+   "id": "1.4-p05",
+   "obj": "1.4",
+   "set": "practice",
+   "q": "Which protocol lets a client check whether one certificate has been revoked, in real time, without downloading a full list?",
+   "options": [
+    "OCSP",
+    "CRL",
+    "CSR",
+    "Root of trust"
+   ],
+   "answer": 0,
+   "why": [
+    "The Online Certificate Status Protocol (OCSP) asks about one certificate and gets an answer right away. No full list is needed.",
+    "A certificate revocation list (CRL) is a full list of revoked certificates that must be downloaded. The question asks how to avoid that.",
+    "A certificate signing request (CSR) is sent to a CA to get a new certificate. It does not check revocation.",
+    "A root of trust is the trusted starting point, such as a root CA certificate. It does not report whether one certificate is revoked."
+   ],
+   "source": {
+    "title": "NIST CSRC Glossary: Online Certificate Status Protocol",
+    "url": "https://csrc.nist.gov/glossary"
+   }
+  },
+  {
+   "id": "1.4-p06",
+   "obj": "1.4",
+   "set": "practice",
+   "q": "A payment company replaces each customer's card number with a random value. The real number is kept only in a secure vault, so the random value is useless if stolen. What is this?",
+   "options": [
+    "Data masking",
+    "Steganography",
+    "Tokenization",
+    "Hashing"
+   ],
+   "answer": 2,
+   "why": [
+    "Data masking hides part of the data when it is shown, such as ****1234. It does not swap the value using a vault.",
+    "Steganography hides data inside another file, such as an image. It does not replace card numbers.",
+    "Tokenization swaps sensitive data for a random token. The real value stays in a secure vault and is mapped back only when needed.",
+    "Hashing is a one-way math function, not a random value. A hash is not mapped back to the card number through a vault."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.4 Obfuscation: Tokenization",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.4-p07",
+   "obj": "1.4",
+   "set": "practice",
+   "q": "Maria digitally signs an email to her bank. Which key does the bank use to check that the signature really came from Maria?",
+   "options": [
+    "Maria's private key",
+    "Maria's public key",
+    "The bank's private key",
+    "The bank's public key"
+   ],
+   "answer": 1,
+   "why": [
+    "Maria's private key creates the signature, and only Maria should have it. The bank never receives it.",
+    "A signature made with Maria's private key is checked with her public key, which anyone may have. If the check passes, the email came from Maria and was not changed.",
+    "The bank's private key decrypts messages sent to the bank or signs the bank's own messages. It cannot check Maria's signature.",
+    "Other people use the bank's public key to encrypt messages for the bank. It has nothing to do with Maria's signature."
+   ],
+   "source": {
+    "title": "NIST CSRC Glossary: digital signature",
+    "url": "https://csrc.nist.gov/glossary"
+   }
+  },
+  {
+   "id": "1.4-p08",
+   "obj": "1.4",
+   "set": "practice",
+   "q": "A company needs one certificate that protects www.example.com, mail.example.com, and any new subdomain it adds later. Which certificate fits BEST?",
+   "options": [
+    "Self-signed certificate",
+    "Root CA certificate",
+    "Code-signing certificate",
+    "Wildcard certificate"
+   ],
+   "answer": 3,
+   "why": [
+    "A self-signed certificate is signed by its own owner, not a trusted CA, so browsers show warnings. The need here is to cover many subdomains with one certificate.",
+    "A root CA certificate sits at the top of the trust chain and signs other certificates. It is not put on web servers to protect sites.",
+    "A code-signing certificate signs software, not websites. It does not protect web traffic for subdomains.",
+    "A wildcard certificate, such as *.example.com, covers all subdomains at that level, including new ones added later."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.4 Certificates: Wildcard",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.4-v01",
+   "obj": "1.4",
+   "set": "vault",
+   "q": "What is the technique of running a password through a hashing function thousands of times (for example, with PBKDF2) so each guess takes an attacker much longer?",
+   "options": [
+    "Salting",
+    "Key stretching",
+    "Key exchange",
+    "Key escrow"
+   ],
+   "answer": 1,
+   "why": [
+    "Salting adds a random value before hashing so equal passwords give different hashes. It does not repeat the hash thousands of times.",
+    "Key stretching repeats the hashing process many times. Each guess becomes slow, so brute-force attacks take much longer.",
+    "Key exchange lets two parties safely agree on a shared key, such as with Diffie-Hellman. It is not about password storage.",
+    "Key escrow stores copies of keys with a trusted third party for recovery. It does not slow down password guessing."
+   ],
+   "source": {
+    "title": "NIST SP 800-63B, section 5.1.1.2: key derivation with iterations (key stretching)",
+    "url": "https://pages.nist.gov/800-63-3/sp800-63b.html"
+   }
+  },
+  {
+   "id": "1.4-v02",
+   "obj": "1.4",
+   "set": "vault",
+   "q": "A bank needs a dedicated, tamper-resistant device that creates and protects thousands of encryption keys for its payment servers. What should it buy?",
+   "options": [
+    "Trusted Platform Module",
+    "Secure enclave",
+    "Certificate revocation list",
+    "Hardware security module"
+   ],
+   "answer": 3,
+   "why": [
+    "A Trusted Platform Module (TPM) is a chip inside one computer. It protects that computer's keys, not thousands of keys for many servers.",
+    "A secure enclave is a protected area inside a device's processor. It protects that one device's secrets, not keys for many servers.",
+    "A certificate revocation list (CRL) shows which certificates were revoked. It does not create or store keys.",
+    "A hardware security module (HSM) is a dedicated, tamper-resistant device built to create, store, and use many keys at high speed for servers."
+   ],
+   "source": {
+    "title": "NIST CSRC Glossary: hardware security module (HSM)",
+    "url": "https://csrc.nist.gov/glossary"
+   }
+  },
+  {
+   "id": "1.4-v03",
+   "obj": "1.4",
+   "set": "vault",
+   "q": "During an investigation, an analyst finds that secret text was hidden inside the pixels of a normal-looking vacation photo. Which technique was used?",
+   "options": [
+    "Steganography",
+    "Tokenization",
+    "Data masking",
+    "Salting"
+   ],
+   "answer": 0,
+   "why": [
+    "Steganography hides data inside another file, such as an image, so nobody notices it is there.",
+    "Tokenization replaces sensitive data with a random token. It does not hide data inside images.",
+    "Data masking hides part of data on screen, such as ****1234. It does not hide messages in photos.",
+    "Salting adds random data to a password before hashing. It does not hide messages in files."
+   ],
+   "source": {
+    "title": "NIST CSRC Glossary: steganography",
+    "url": "https://csrc.nist.gov/glossary"
+   }
+  },
+  {
+   "id": "1.4-v04",
+   "obj": "1.4",
+   "set": "vault",
+   "q": "On a shopping website's account page, a user's saved email address appears as j***@example.com and the phone number as ***-***-4410. Which technique is this?",
+   "options": [
+    "Tokenization",
+    "Hashing",
+    "Data masking",
+    "Steganography"
+   ],
+   "answer": 2,
+   "why": [
+    "Tokenization replaces the whole value with a random token linked to a vault. Here parts of the real email and phone number are still shown.",
+    "Hashing turns data into a fixed-length value that cannot be reversed. The letters and digits shown here are real, not a hash.",
+    "Data masking hides part of the data with symbols such as stars. It shows only enough for the user to recognize their own details.",
+    "Steganography hides data inside another file, such as an image. Nothing is hidden inside a file here."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.4 Obfuscation: Data masking",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.4-v05",
+   "obj": "1.4",
+   "set": "vault",
+   "q": "What is it called when a trusted third party keeps copies of encryption keys, so data can still be decrypted if the owner loses its keys?",
+   "options": [
+    "Key stretching",
+    "Key exchange",
+    "Key escrow",
+    "Salting"
+   ],
+   "answer": 2,
+   "why": [
+    "Key stretching makes passwords harder to guess by repeating the hash. It does not store copies of keys.",
+    "Key exchange is how two parties agree on a shared key. It does not keep backup copies with a third party.",
+    "Key escrow means a trusted party holds copies of keys. If keys are lost, the data can still be recovered.",
+    "Salting adds random data before hashing passwords. It is not a way to back up keys."
+   ],
+   "source": {
+    "title": "NIST CSRC Glossary: key escrow",
+    "url": "https://csrc.nist.gov/glossary"
+   }
+  },
+  {
+   "id": "1.4-v06",
+   "obj": "1.4",
+   "set": "vault",
+   "q": "An administrator creates a key pair on a new web server. She sends a file with the public key and the server's domain name to a certificate authority to get a certificate. What is this file?",
+   "options": [
+    "Certificate signing request",
+    "Certificate revocation list",
+    "OCSP status response",
+    "Self-signed certificate"
+   ],
+   "answer": 0,
+   "why": [
+    "A certificate signing request (CSR) contains the public key and identity details. The CA checks it and issues a signed certificate.",
+    "A certificate revocation list (CRL) lists certificates that are no longer trusted. It is not used to ask for a new one.",
+    "An OCSP response tells whether one certificate is still valid. It is not a request for a new certificate.",
+    "A self-signed certificate is signed by its own owner, with no CA involved. Here the admin is asking a CA to sign."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.4 Certificates: Certificate signing request (CSR) generation",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.4-v07",
+   "obj": "1.4",
+   "set": "vault",
+   "q": "Which technology keeps a record of transactions that is copied to many computers, where each block includes a hash of the block before it so changes are easy to detect?",
+   "options": [
+    "Hardware security module",
+    "Blockchain",
+    "Certificate revocation list",
+    "Key management system"
+   ],
+   "answer": 1,
+   "why": [
+    "A hardware security module is a device that protects keys. It does not keep a shared record of transactions.",
+    "A blockchain is a shared, distributed ledger. Each block is linked to the one before it by a hash, so past records cannot be changed without detection.",
+    "A certificate revocation list lists revoked certificates from one CA. It is not a chain of linked blocks.",
+    "A key management system manages encryption keys. It does not keep a shared record of transactions."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.4 Blockchain and open public ledger",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "1.4-v08",
+   "obj": "1.4",
+   "set": "vault",
+   "q": "An HR manager must send one salary spreadsheet to an outside accountant by email and on a USB drive. The company wants that single file to stay encrypted wherever it is copied. Which encryption level fits BEST?",
+   "options": [
+    "Full-disk encryption",
+    "Transport encryption",
+    "Database encryption",
+    "File encryption"
+   ],
+   "answer": 3,
+   "why": [
+    "Full-disk encryption protects data only while it is on that encrypted drive. A copy sent by email or saved to another drive is not protected.",
+    "Transport encryption, such as TLS, protects data only while it moves over a network. The file is readable again when it arrives.",
+    "Database encryption protects data stored inside a database. This is a single spreadsheet file, not a database.",
+    "File encryption protects one file, and the file stays encrypted when it is copied or sent. Only people with the key can open it."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 1.4 Encryption level: File",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  }
+ ]
+}

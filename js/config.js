@@ -57,7 +57,8 @@ export const CONFIG = {
     ],
     at: { course: 5, module: 3 }
   },
-  banks: ['data/questions/bank-1.json', 'data/questions/bank-2.json', 'data/questions/bank-3.json', 'data/questions/bank-4.json'],
+  banks: ['data/questions/bank-1.json', 'data/questions/bank-2.json', 'data/questions/bank-3.json', 'data/questions/bank-4.json',
+          'data/questions/bank-5.json', 'data/questions/bank-6.json', 'data/questions/bank-7.json', 'data/questions/bank-8.json'],
   video: { title: 'Professor Messer free SY0-701 course', url: 'https://www.professormesser.com/sy0-701-certification-course/' },
   tokenUrl: 'https://github.com/settings/personal-access-tokens/new'
 };

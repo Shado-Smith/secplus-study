@@ -25,7 +25,7 @@ A daily study coach for CompTIA Security+ **SY0-701**. You press one button and 
 
 ## Questions
 
-Question files are in `data/questions/bank-*.json`: 14 objectives (Domain 2 and Domain 4), 16 questions each (8 practice + 8 vault), and one lesson card each. The format and quality rules are in `tools/QUESTION_SPEC.md`. Each question has a trusted source link.
+Question files are in `data/questions/bank-*.json`: all 28 SY0-701 objectives, 16 questions each (8 practice + 8 vault, 448 in total), and one lesson card each. The study order follows the Google certificate: Domain 2 and 4 first, then 1, 3 and 5. The format and quality rules are in `tools/QUESTION_SPEC.md`. Each question has a trusted source link.
 
 To add a batch:
 1. Add `data/questions/bank-N.json`.

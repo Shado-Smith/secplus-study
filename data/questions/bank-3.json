@@ -547,23 +547,23 @@
       "id": "4.3-p04",
       "obj": "4.3",
       "set": "practice",
-      "q": "A factory machine runs an old operating system that the vendor no longer patches, and it cannot be replaced this year. Which action BEST lowers the chance that it is exploited?",
+      "q": "A scan finds a serious flaw in a payment web server. The vendor's patch will not be ready for 60 days, so the team adds a web application firewall (WAF) rule that blocks the attack until then. What is this WAF rule?",
       "options": [
-        "Buy a cyber insurance policy for it",
-        "Move it to an isolated network segment",
-        "Remove it from the asset inventory",
-        "Raise the scanner's severity threshold"
+        "An exemption",
+        "A compensating control",
+        "A false positive",
+        "Cyber insurance"
       ],
       "answer": 1,
       "why": [
-        "Insurance can pay for losses after an attack, but it does not make the machine harder to attack.",
-        "Right. Segmentation limits who can reach the machine, so attackers have a much harder time exploiting it.",
-        "Removing it from the inventory only hides the problem; the machine is still vulnerable.",
-        "Raising the threshold only hides findings in reports; it does not fix or protect anything."
+        "An exemption formally accepts the risk and does nothing to block the attack. Here the team adds a new protection.",
+        "A compensating control is a different safeguard that lowers the risk when the normal fix (the patch) cannot be applied yet.",
+        "A false positive is a scan result that is not a real problem. This flaw is real.",
+        "Cyber insurance moves the cost of an attack to an insurer. It does not block the attack."
       ],
       "source": {
-        "title": "NIST SP 800-40r4, Guide to Enterprise Patch Management Planning (risk responses)",
-        "url": "https://csrc.nist.gov/pubs/sp/800/40/r4/final"
+        "title": "CompTIA SY0-701 Exam Objectives, 4.3 Vulnerability response and remediation: compensating controls",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
       }
     },
     {

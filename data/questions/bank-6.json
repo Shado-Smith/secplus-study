@@ -1,0 +1,1024 @@
+{
+  "domain": "3",
+  "concepts": [
+    {
+      "obj": "3.1",
+      "title": "Architecture models and their trade-offs",
+      "points": [
+        "In the **cloud**, a **responsibility matrix** (shared responsibility) splits the work: the provider secures the hardware, the customer secures data, accounts, and settings. **Hybrid** cloud mixes on-premises and cloud, so controls must match in both.",
+        "**IaC** builds infrastructure from templates. **Serverless** runs code only on demand. **Microservices** split an app into small services. **Containers** share the host kernel; **VMs** each run their own OS.",
+        "**Air-gapped** (physical isolation) means no network link at all. **Logical segmentation** (VLANs) separates traffic on shared hardware. **SDN** separates the control plane from the data plane.",
+        "**ICS/SCADA**, **IoT**, **embedded systems**, and **RTOS** devices often face **inability to patch** and have little **power** and **compute**, so isolate them.",
+        "Compare models by **availability, resilience, cost, responsiveness, scalability, ease of deployment, risk transference, ease of recovery,** and **patch availability**."
+      ],
+      "example": "A game company runs its apps in containers. All the containers share the host's kernel, so the team patches the host quickly and scans every container image.",
+      "terms": [
+        ["IaC", "Infrastructure as code"],
+        ["SDN", "Software-defined networking"],
+        ["VLAN", "Virtual local area network"],
+        ["ICS", "Industrial control system"],
+        ["SCADA", "Supervisory control and data acquisition"],
+        ["RTOS", "Real-time operating system"]
+      ]
+    },
+    {
+      "obj": "3.2",
+      "title": "Securing enterprise infrastructure",
+      "points": [
+        "Place devices by **security zones** (public servers go in a **screened subnet**) and shrink the **attack surface** by removing unused services and ports.",
+        "**Fail-open** lets traffic pass when a device fails (keeps availability). **Fail-closed** blocks all traffic (keeps security).",
+        "**Active/inline** devices, like an **IPS**, can block traffic. **Passive** devices on a **tap/monitor** port, like an **IDS**, only alert.",
+        "Appliances: **jump server** (hardened admin entry point), **proxy**, **load balancer**, **WAF** (web apps, Layer 7), **NGFW** (app-aware), **UTM** (all-in-one). **802.1X** with **EAP** controls switch ports.",
+        "Secure access: **VPN** tunnels use **IPsec** or **TLS**. **SD-WAN** links sites over internet links. **SASE** delivers networking and security from the cloud."
+      ],
+      "example": "A shop puts its web server in a screened subnet behind a WAF. Admins reach the database only through a jump server.",
+      "terms": [
+        ["IPS", "Intrusion prevention system"],
+        ["WAF", "Web application firewall"],
+        ["NGFW", "Next-generation firewall"],
+        ["UTM", "Unified threat management"],
+        ["SD-WAN", "Software-defined wide area network"],
+        ["SASE", "Secure access service edge"]
+      ]
+    },
+    {
+      "obj": "3.3",
+      "title": "Protecting data",
+      "points": [
+        "**Data types**: **regulated** (controlled by law), **trade secret**, **intellectual property**, **legal**, and **financial** information. Data can be **human-readable** or **non-human-readable** (like barcodes).",
+        "**Classifications** show how much harm a leak would cause: **public**, **private**, **sensitive**, **confidential**, **restricted**, **critical**.",
+        "**Data states**: **at rest** (stored), **in transit** (moving on a network), **in use** (in memory). Each state needs its own protection.",
+        "**Data sovereignty**: data follows the laws of the country where it is stored. **Geolocation** lets you set **geographic restrictions**.",
+        "Methods: **encryption** (reversible with a key), **hashing** (one-way), **masking** (hide part), **tokenization** (swap for a random token), **obfuscation**, **segmentation**, **permission restrictions**."
+      ],
+      "example": "A shop swaps card numbers for tokens. If its database is stolen, attackers get only tokens; the real numbers stay in a separate vault.",
+      "terms": [
+        ["IP", "Intellectual property"],
+        ["RAM", "Random access memory (where data in use lives)"],
+        ["TLS", "Transport Layer Security (protects data in transit)"]
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "3.1-p01",
+      "obj": "3.1",
+      "set": "practice",
+      "q": "A company moves its servers to an infrastructure as a service (IaaS) cloud. Under the shared responsibility model, which task belongs to the company, not the cloud provider?",
+      "options": [
+        "Securing the physical data center",
+        "Patching the guest operating systems",
+        "Maintaining the hypervisor",
+        "Replacing failed server hardware"
+      ],
+      "answer": 1,
+      "why": [
+        "In IaaS, the cloud provider protects the buildings, guards, and physical access. The customer never manages the data center.",
+        "In IaaS, the customer controls the virtual machines. So the customer must patch their operating systems and apps. The provider runs only the layer underneath.",
+        "The hypervisor is the software that runs the virtual machines. In IaaS, the provider manages and patches it.",
+        "Hardware repair is the provider's job in every cloud model. The customer rents the hardware and does not own it."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.1: Cloud - Responsibility matrix", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.1-p02",
+      "obj": "3.1",
+      "set": "practice",
+      "q": "Which approach defines servers, networks, and firewall settings in template files, so every environment is built exactly the same way each time?",
+      "options": [
+        "Infrastructure as code (IaC)",
+        "Software-defined networking (SDN)",
+        "Serverless computing",
+        "Containerization"
+      ],
+      "answer": 0,
+      "why": [
+        "IaC means you describe infrastructure in code or templates. The same files always build the same setup, which stops mistakes and configuration drift.",
+        "SDN separates network control from the hardware that forwards traffic. It manages traffic, but it does not build whole environments from templates.",
+        "Serverless means the cloud provider runs your code and manages the servers for you. It is not about building servers from templates.",
+        "Containerization packages one app with its libraries so it runs on a shared host. It does not build the whole infrastructure from templates."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.1: Infrastructure as code (IaC)", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.1-p03",
+      "obj": "3.1",
+      "set": "practice",
+      "q": "Which network design is physically isolated, with no wired or wireless link to the internet or to any other network?",
+      "options": [
+        "Logical segmentation",
+        "Screened subnet",
+        "Software-defined networking",
+        "Air-gapped network"
+      ],
+      "answer": 3,
+      "why": [
+        "Logical segmentation, such as VLANs (virtual local area networks), separates traffic in software on shared equipment. The networks are still physically connected.",
+        "A screened subnet sits between the internet and the internal network to host public servers. It is connected to both sides.",
+        "Software-defined networking controls traffic through a central software controller. The network is still connected to other systems.",
+        "An air gap is physical isolation. With no connection at all, attackers cannot reach the network remotely. Data must be moved by hand, which brings its own risks."
+      ],
+      "source": {"title": "NIST CSRC Glossary: air gap", "url": "https://csrc.nist.gov/glossary"}
+    },
+    {
+      "id": "3.1-p04",
+      "obj": "3.1",
+      "set": "practice",
+      "q": "What is a key security difference between containers and virtual machines (VMs)?",
+      "options": [
+        "Containers have stronger isolation than VMs",
+        "Containers each run their own full operating system",
+        "Containers share the host operating system's kernel",
+        "Containers do not need patching or scanning"
+      ],
+      "answer": 2,
+      "why": [
+        "It is usually the other way around. Each VM has its own operating system, so VMs give stronger isolation than containers.",
+        "That describes virtual machines. Each VM runs a full guest operating system on top of a hypervisor.",
+        "All containers on a host share one operating system kernel (the core of the OS). If an attacker takes over that kernel, every container on the host is at risk.",
+        "Container images still hold libraries that can have flaws. They must be scanned and rebuilt with patches, like any other software."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.1: Containerization, Virtualization", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.1-p05",
+      "obj": "3.1",
+      "set": "practice",
+      "q": "A gas pipeline company monitors and controls valves and pumps at stations hundreds of kilometers apart, all from one central control room. Which type of system does it use?",
+      "options": [
+        "A SCADA system",
+        "A real-time operating system",
+        "A software-defined network",
+        "A software-defined WAN"
+      ],
+      "answer": 0,
+      "why": [
+        "SCADA (supervisory control and data acquisition) is a type of industrial control system (ICS). It monitors and controls equipment spread over large areas, such as pipelines and power grids, from a central place.",
+        "A real-time operating system (RTOS) runs on one device and must respond within strict time limits. It is not a system that controls a whole pipeline.",
+        "A software-defined network (SDN) controls how network traffic is forwarded. It does not run valves or pumps.",
+        "A software-defined WAN (wide area network) links office sites over internet connections. It manages network routes, not physical equipment."
+      ],
+      "source": {"title": "NIST CSRC Glossary: supervisory control and data acquisition (SCADA)", "url": "https://csrc.nist.gov/glossary"}
+    },
+    {
+      "id": "3.1-p06",
+      "obj": "3.1",
+      "set": "practice",
+      "q": "In which cloud model does the provider manage all the servers, while the customer's code runs only when an event triggers it and is billed per run?",
+      "options": [
+        "Infrastructure as a service (IaaS)",
+        "On-premises virtualization",
+        "Serverless",
+        "Microservices on virtual machines"
+      ],
+      "answer": 2,
+      "why": [
+        "In IaaS you rent virtual machines and must manage their operating systems. You pay while they run, not per event.",
+        "On-premises virtualization runs on the company's own hardware. The company manages all the servers itself.",
+        "In serverless, the provider runs and scales the servers, and code runs only when triggered. The customer must still secure the code and its permissions.",
+        "Microservices split an app into small services. If they run on virtual machines, the company still manages those servers."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.1: Serverless", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.1-p07",
+      "obj": "3.1",
+      "set": "practice",
+      "q": "Which architecture separates the control plane (deciding where traffic goes) from the data plane (forwarding the traffic), so the network is managed centrally by software?",
+      "options": [
+        "Infrastructure as code (IaC)",
+        "Logical segmentation",
+        "Physical isolation",
+        "Software-defined networking (SDN)"
+      ],
+      "answer": 3,
+      "why": [
+        "IaC builds infrastructure from template files. It does not split the network into a control plane and a data plane.",
+        "Logical segmentation, such as VLANs, divides a network into separate parts. It does not describe central software control of all traffic.",
+        "Physical isolation means a network has no connection to others. It says nothing about how traffic decisions are made.",
+        "SDN moves traffic decisions to a central controller. Changes are fast, but the controller becomes a high-value target that must be protected."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.1: Network infrastructure - Software-defined networking (SDN)", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.1-p08",
+      "obj": "3.1",
+      "set": "practice",
+      "q": "A company moves its email to a cloud provider. The contract says the provider must pay penalties if the service has outages. Which architecture consideration does this MOST directly show?",
+      "options": [
+        "Ease of deployment",
+        "Risk transference",
+        "Patch availability",
+        "Scalability"
+      ],
+      "answer": 1,
+      "why": [
+        "Ease of deployment is about how quickly and simply a system can be set up. The contract terms are not about setup.",
+        "Risk transference moves part of the impact of a risk to another party. Here the provider carries part of the cost of an outage.",
+        "Patch availability is about whether updates exist for a system. The contract is about who pays when the service fails.",
+        "Scalability is the ability to grow or shrink resources with demand. The contract does not talk about growth."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.1: Considerations - Risk transference", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.1-v01",
+      "obj": "3.1",
+      "set": "vault",
+      "q": "Which architecture splits one application into small, independent services that talk to each other through APIs (application programming interfaces)?",
+      "options": [
+        "Infrastructure as code",
+        "Hybrid cloud",
+        "Microservices",
+        "Virtualization"
+      ],
+      "answer": 2,
+      "why": [
+        "Infrastructure as code builds servers and networks from templates. It does not describe how an app is split into parts.",
+        "Hybrid cloud mixes on-premises systems with cloud services. It is about where systems run, not how the app is built.",
+        "Microservices break one app into small, independent services. A fault stays inside one service, but every API between services must be secured.",
+        "Virtualization runs many virtual machines on one physical host. It does not split an app into separate services."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.1: Microservices", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.1-v02",
+      "obj": "3.1",
+      "set": "vault",
+      "q": "Which type of operating system is built to respond within strict, predictable time limits, such as in a car's braking controller?",
+      "options": [
+        "Real-time operating system (RTOS)",
+        "Type 2 hypervisor",
+        "Container runtime",
+        "Software-defined network controller"
+      ],
+      "answer": 0,
+      "why": [
+        "An RTOS finishes tasks within strict time limits. It is common in cars, medical devices, and factories. It is often hard to patch, so it needs isolation.",
+        "A type 2 hypervisor runs virtual machines on top of a normal desktop operating system. It does not promise exact response times.",
+        "A container runtime runs packaged apps on a shared operating system. It is not designed for strict timing.",
+        "An SDN (software-defined networking) controller manages network traffic from a central point. It is not an operating system for a car part."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.1: Real-time operating system (RTOS)", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.1-v03",
+      "obj": "3.1",
+      "set": "vault",
+      "q": "A company keeps its payroll servers in its own data center but runs its public website in a public cloud. What is a MAIN security challenge of this hybrid design?",
+      "options": [
+        "Cloud data cannot be protected with encryption",
+        "The provider takes over security of the payroll servers",
+        "On-premises servers can no longer receive patches",
+        "Keeping security settings consistent in both places"
+      ],
+      "answer": 3,
+      "why": [
+        "Data in the cloud can be encrypted, and the customer can often manage its own keys.",
+        "The payroll servers stay in the company's own data center. The company is still fully responsible for them.",
+        "Moving one system to the cloud does not stop patches for the on-premises servers.",
+        "A hybrid setup has two environments with different tools. Identity, logging, and security rules must match in both, or gaps appear."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.1: Cloud - Hybrid considerations", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.1-v04",
+      "obj": "3.1",
+      "set": "vault",
+      "q": "In a software as a service (SaaS) model, which security task stays with the customer?",
+      "options": [
+        "Patching the application code",
+        "Managing user accounts and access",
+        "Securing the provider's servers",
+        "Maintaining the provider's hardware"
+      ],
+      "answer": 1,
+      "why": [
+        "In SaaS, the provider writes and patches the application. The customer cannot change its code.",
+        "In every cloud model, the customer controls who can log in and what they can see. Weak accounts or wrong permissions are the customer's risk.",
+        "The provider runs the servers behind a SaaS app. The customer has no access to them.",
+        "Hardware is always the provider's job in a cloud service. The customer only uses the app."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.1: Cloud - Responsibility matrix", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.1-v05",
+      "obj": "3.1",
+      "set": "vault",
+      "q": "A farm uses small battery-powered IoT (Internet of Things) soil sensors. The sensors cannot run antivirus software or heavy encryption. Which considerations cause this limit?",
+      "options": [
+        "Scalability and cost",
+        "Responsiveness and availability",
+        "Risk transference",
+        "Power and compute"
+      ],
+      "answer": 3,
+      "why": [
+        "Scalability is about growing with demand, and cost is about price. Neither explains why one sensor cannot run security tools.",
+        "Responsiveness is how fast a system reacts, and availability is whether it is up. These do not explain the missing security software.",
+        "Risk transference moves risk to another party, like an insurer. It does not limit what a device can run.",
+        "Small IoT devices have little battery power and weak processors (compute). They cannot run heavy security tools, so the network around them must protect them."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.1: IoT; Considerations - Power, Compute", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.1-v06",
+      "obj": "3.1",
+      "set": "vault",
+      "q": "A company compares two designs. In design A, a failed server can be rebuilt from templates and backups in 15 minutes. In design B, the same rebuild takes two days of manual work. Which architecture consideration is the company comparing?",
+      "options": [
+        "Ease of recovery",
+        "Patch availability",
+        "Risk transference",
+        "Scalability"
+      ],
+      "answer": 0,
+      "why": [
+        "Ease of recovery is how quickly and simply a system can be brought back after a failure. A 15-minute rebuild is much easier than two days of manual work.",
+        "Patch availability is whether the vendor still releases security updates. The two designs differ in rebuild time, not in updates.",
+        "Risk transference moves part of a risk to another party, such as an insurer or a cloud provider. Nothing is moved to another party here.",
+        "Scalability is how easily a system grows or shrinks with demand. The comparison here is about coming back from a failure."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.1: Considerations - Ease of recovery", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.1-v07",
+      "obj": "3.1",
+      "set": "vault",
+      "q": "An online bank needs its website to stay up even if one server fails. Which design BEST supports high availability?",
+      "options": [
+        "One powerful server with nightly backups",
+        "A single server inside an air-gapped network",
+        "A server cluster with automatic failover",
+        "One virtual machine with extra memory and CPU"
+      ],
+      "answer": 2,
+      "why": [
+        "Backups help you recover later, but the site is down while you restore. One server is still a single point of failure.",
+        "An air-gapped server cannot be reached from the internet, so customers could not use the site at all.",
+        "High availability means the service keeps running when a part fails. In a cluster, another server takes over at once.",
+        "More memory and CPU (processing power) make one machine faster. If that machine fails, the site still goes down."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.1: High availability", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.1-v08",
+      "obj": "3.1",
+      "set": "vault",
+      "q": "A school wants students and staff to share the same switches, but the two groups' traffic must be kept apart. The school cannot buy new hardware. What is the BEST approach?",
+      "options": [
+        "Build an air-gapped staff network",
+        "Use logical segmentation with VLANs",
+        "Move staff systems to a hybrid cloud",
+        "Put both groups in a screened subnet"
+      ],
+      "answer": 1,
+      "why": [
+        "An air gap needs separate physical equipment with no links between the networks. The school cannot buy new hardware.",
+        "VLANs (virtual local area networks) split one physical switch into separate logical networks. Rules on a router or firewall then control traffic between them.",
+        "Moving systems to a hybrid cloud changes where they run. It does not separate traffic on the school's switches.",
+        "A screened subnet is a zone for public-facing servers. Putting both groups in one zone would not keep them apart."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.1: Network infrastructure - Logical segmentation", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.2-p01",
+      "obj": "3.2",
+      "set": "practice",
+      "q": "A firewall protects a database of payment card data. If the firewall crashes, the company wants all traffic blocked until it is fixed. Which setting meets this need?",
+      "options": [
+        "Fail-open",
+        "Tap/monitor mode",
+        "Fail-closed",
+        "Port mirroring"
+      ],
+      "answer": 2,
+      "why": [
+        "Fail-open lets traffic through when the device fails. The service keeps running, but the data is left unprotected.",
+        "Tap/monitor mode only watches a copy of the traffic. A device in this mode cannot block anything, working or not.",
+        "Fail-closed (also called fail-secure) blocks all traffic when the device fails. It protects the data, but the service stops until the fix.",
+        "Port mirroring copies traffic to a monitoring port. It does not decide what happens when the firewall fails."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.2: Failure modes - Fail-closed", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.2-p02",
+      "obj": "3.2",
+      "set": "practice",
+      "q": "Which device sits inline in the traffic path and can block malicious packets in real time?",
+      "options": [
+        "Intrusion prevention system (IPS)",
+        "Intrusion detection system (IDS)",
+        "Network tap",
+        "Jump server"
+      ],
+      "answer": 0,
+      "why": [
+        "An IPS is an active, inline device. All traffic passes through it, so it can drop bad packets before they reach the target.",
+        "An IDS is usually passive. It watches a copy of the traffic and sends alerts, but it does not block traffic by itself.",
+        "A network tap copies traffic to a monitoring tool. It is passive and cannot block anything.",
+        "A jump server is a hardened host that admins use to reach secure systems. It does not inspect network traffic."
+      ],
+      "source": {"title": "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems (IDPS)", "url": "https://csrc.nist.gov/pubs/sp/800/94/final"}
+    },
+    {
+      "id": "3.2-p03",
+      "obj": "3.2",
+      "set": "practice",
+      "q": "Administrators must manage servers in a high-security zone. The company wants every admin session to pass through one hardened, closely monitored host. What should it deploy?",
+      "options": [
+        "Forward proxy server",
+        "Jump server",
+        "Load balancer",
+        "Unified threat management (UTM)"
+      ],
+      "answer": 1,
+      "why": [
+        "A forward proxy sends users' web requests out to the internet. It is not an entry point for admins into a secure zone.",
+        "A jump server (jump box) is the only allowed path into the secure zone. It is hardened and logged, so admin access is easy to control and audit.",
+        "A load balancer spreads traffic across several servers. It does not control admin access.",
+        "UTM combines many security tools in one appliance. It is not a host that admins log in to before reaching servers."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.2: Network appliances - Jump server", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.2-p04",
+      "obj": "3.2",
+      "set": "practice",
+      "q": "Which control is designed to inspect HTTP traffic to a web app and block attacks such as SQL injection and cross-site scripting (XSS)?",
+      "options": [
+        "Layer 4 stateful firewall",
+        "Network load balancer",
+        "Intrusion detection system",
+        "Web application firewall"
+      ],
+      "answer": 3,
+      "why": [
+        "A Layer 4 firewall checks IP addresses and ports. It cannot read the HTTP content where these attacks hide.",
+        "A load balancer spreads requests across servers. It does not look for attack code.",
+        "An IDS (intrusion detection system) can spot some attacks, but it only alerts. It does not block them.",
+        "A WAF (web application firewall) works at Layer 7. It reads HTTP requests and blocks web attacks such as SQL injection and XSS before they reach the app."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.2: Firewall types - Web application firewall (WAF)", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.2-p05",
+      "obj": "3.2",
+      "set": "practice",
+      "q": "Visitors keep plugging laptops into open wall jacks in a company's lobby. The company wants every device to authenticate before the switch port gives it network access. What should it use?",
+      "options": [
+        "802.1X port-based authentication",
+        "Port mirroring to a sensor",
+        "Software-defined wide area network",
+        "Layer 4 load balancing"
+      ],
+      "answer": 0,
+      "why": [
+        "802.1X is port-based network access control. The switch keeps the port closed until the device logs in through EAP (Extensible Authentication Protocol), usually checked by a RADIUS server.",
+        "Port mirroring copies a port's traffic to a monitoring sensor. It does not stop anyone from connecting.",
+        "An SD-WAN (software-defined wide area network) connects branch offices over internet links. It does not control wall ports.",
+        "Load balancing spreads traffic across servers. It does not check who plugs into the network."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.2: Port security - 802.1X, Extensible Authentication Protocol (EAP)", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.2-p06",
+      "obj": "3.2",
+      "set": "practice",
+      "q": "Which solution delivers networking and security services, such as a secure web gateway, firewall, and zero trust access, together as one cloud service for remote users?",
+      "options": [
+        "Site-to-site IPsec VPN",
+        "On-premises unified threat management",
+        "Secure access service edge (SASE)",
+        "Jump server"
+      ],
+      "answer": 2,
+      "why": [
+        "A site-to-site IPsec VPN links two networks. It does not deliver a set of security services from the cloud to remote users.",
+        "A UTM (unified threat management) appliance combines many tools, but it sits in one office. Remote users would have to send their traffic back to that office.",
+        "SASE combines networking (like SD-WAN) and security services (like a secure web gateway and zero trust access) in one cloud service. Users connect to the nearest cloud point.",
+        "A jump server gives admins a controlled path into a secure zone. It does not protect remote workers' traffic."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.2: Secure access service edge (SASE)", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.2-p07",
+      "obj": "3.2",
+      "set": "practice",
+      "q": "Which firewall type can identify the application inside the traffic, so it can block one social media app while allowing other apps that also use port 443?",
+      "options": [
+        "Layer 4 firewall",
+        "Next-generation firewall (NGFW)",
+        "Stateless packet filter",
+        "Port-based access control list (ACL)"
+      ],
+      "answer": 1,
+      "why": [
+        "A Layer 4 firewall sees only IP addresses and ports. All these apps use port 443, so it cannot tell them apart.",
+        "An NGFW works up to Layer 7. It identifies the application, not just the port, and can apply a rule to each app.",
+        "A stateless packet filter checks each packet's addresses and ports on its own. It cannot identify applications.",
+        "A port-based ACL allows or blocks by port number. Blocking port 443 would block all of these apps, not just one."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.2: Firewall types - NGFW, Layer 4/Layer 7", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.2-p08",
+      "obj": "3.2",
+      "set": "practice",
+      "q": "Remote employees often work from hotels where the network allows only HTTPS traffic on TCP port 443. Which tunneling protocol is MOST likely to let their VPN connect?",
+      "options": [
+        "Internet Protocol Security (IPsec)",
+        "Generic Routing Encapsulation (GRE)",
+        "Remote Desktop Protocol (RDP)",
+        "Transport Layer Security (TLS)"
+      ],
+      "answer": 3,
+      "why": [
+        "IPsec uses its own protocols and UDP ports 500 and 4500. A network that allows only port 443 will usually block it.",
+        "GRE is a simple tunneling protocol. It does not use TCP port 443 (it has its own IP protocol number, 47), and it does not encrypt traffic.",
+        "RDP is for controlling a remote desktop, on port 3389. It is not a VPN tunneling protocol, and its port is blocked.",
+        "A TLS VPN runs over TCP port 443, the same port as HTTPS. Almost every network allows this port, so the tunnel can connect."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.2: Tunneling - Transport Layer Security (TLS)", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.2-v01",
+      "obj": "3.2",
+      "set": "vault",
+      "q": "A hospital places an inline IPS in front of its patient monitoring systems. If the IPS fails, the monitoring data must keep flowing no matter what. How should the IPS be set up?",
+      "options": [
+        "Fail-closed",
+        "Fail-open",
+        "Active blocking mode",
+        "802.1X enforcement"
+      ],
+      "answer": 1,
+      "why": [
+        "Fail-closed blocks all traffic when the device fails. Patient monitoring would stop, which is not acceptable here.",
+        "Fail-open lets traffic pass when the device fails. Availability matters most here, so the hospital accepts a short time without inspection.",
+        "Active blocking describes what a working IPS does with bad traffic. It does not say what happens when the IPS itself fails.",
+        "802.1X controls which devices can join the network at a switch port. It does not decide how an IPS behaves when it fails."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.2: Failure modes - Fail-open", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.2-v02",
+      "obj": "3.2",
+      "set": "vault",
+      "q": "Which appliance combines a firewall, antivirus, content filtering, and VPN in a single box, often for small businesses?",
+      "options": [
+        "Web application firewall (WAF)",
+        "Intrusion detection system (IDS)",
+        "Network tap",
+        "Unified threat management (UTM)"
+      ],
+      "answer": 3,
+      "why": [
+        "A WAF protects only web applications. It does not include antivirus, content filtering, or VPN.",
+        "An IDS watches traffic and raises alerts. It does not combine a firewall, antivirus, and VPN.",
+        "A network tap copies traffic for monitoring. It has no security features of its own.",
+        "A UTM is an all-in-one security appliance. It is simple to manage, but it can be a single point of failure and may slow down under heavy load."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.2: Firewall types - Unified threat management (UTM)", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.2-v03",
+      "obj": "3.2",
+      "set": "vault",
+      "q": "A company uses 802.1X on its switches. Some devices sign in with certificates and others with a username and password. Which framework lets 802.1X support these different authentication methods?",
+      "options": [
+        "Extensible Authentication Protocol (EAP)",
+        "Lightweight Directory Access Protocol (LDAP)",
+        "Security Assertion Markup Language (SAML)",
+        "Kerberos"
+      ],
+      "answer": 0,
+      "why": [
+        "EAP is a framework that supports many authentication methods, for example certificates or a username and password. 802.1X passes EAP messages between the device and the authentication server.",
+        "LDAP is used to search and update a directory of users and groups. It is not the framework that carries 802.1X login methods.",
+        "SAML lets users sign in once to web apps, even across companies (federation). It is not used to check devices at switch ports.",
+        "Kerberos uses tickets to sign users in to services, for example in a Windows domain. It is not the framework that 802.1X uses at switch ports."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.2: Port security - Extensible Authentication Protocol (EAP)", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.2-v04",
+      "obj": "3.2",
+      "set": "vault",
+      "q": "Which device sits between employees and the internet, and can filter websites by URL and cache common pages?",
+      "options": [
+        "Load balancer",
+        "Jump server",
+        "Proxy server",
+        "Network tap"
+      ],
+      "answer": 2,
+      "why": [
+        "A load balancer shares incoming traffic among servers. It does not filter employees' outbound browsing.",
+        "A jump server is an entry point for admins into a secure zone. It does not handle staff web traffic.",
+        "A forward proxy server sits between users and the internet. It can filter URLs, cache content, and log browsing.",
+        "A network tap copies traffic for monitoring. It cannot block websites or cache pages."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.2: Network appliances - Proxy server", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.2-v05",
+      "obj": "3.2",
+      "set": "vault",
+      "q": "The security team wants to watch network traffic for attacks, but the business forbids any device that could slow down or block traffic. Which setup fits BEST?",
+      "options": [
+        "An inline IPS set to fail-closed",
+        "An inline next-generation firewall",
+        "A web application firewall",
+        "An IDS fed by a network tap"
+      ],
+      "answer": 3,
+      "why": [
+        "An inline IPS sits in the traffic path, so it can slow or block traffic. Fail-closed would even stop all traffic if it fails.",
+        "An inline firewall sits in the traffic path and blocks traffic by design. The business does not want that.",
+        "A WAF sits in front of web apps and blocks web attacks. It is inline, so it can affect traffic.",
+        "A tap copies traffic to the IDS, so the IDS is passive. It can alert on attacks but never slows or blocks real traffic."
+      ],
+      "source": {"title": "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems: passive sensors", "url": "https://csrc.nist.gov/pubs/sp/800/94/final"}
+    },
+    {
+      "id": "3.2-v06",
+      "obj": "3.2",
+      "set": "vault",
+      "q": "An administrator removes unused software, closes ports that are not needed, and turns off old protocols on all servers. What is the MAIN goal?",
+      "options": [
+        "Improve load balancing",
+        "Reduce the attack surface",
+        "Create a screened subnet",
+        "Enable fail-open behavior"
+      ],
+      "answer": 1,
+      "why": [
+        "Load balancing spreads traffic across servers. Removing services does not change how traffic is shared.",
+        "The attack surface is every point an attacker could try to use. Fewer services, ports, and protocols mean fewer ways in.",
+        "A screened subnet is a network zone for public servers. Changing settings on servers does not create a new zone.",
+        "Fail-open is how a device behaves when it fails. Removing services does not change that."
+      ],
+      "source": {"title": "NIST CSRC Glossary: attack surface", "url": "https://csrc.nist.gov/glossary"}
+    },
+    {
+      "id": "3.2-v07",
+      "obj": "3.2",
+      "set": "vault",
+      "q": "A company wants an always-on, encrypted tunnel between the routers at its head office and a branch office, so that all IP traffic between the two sites is protected. Which protocol is MOST commonly used for this site-to-site VPN?",
+      "options": [
+        "Internet Protocol Security (IPsec)",
+        "Secure Shell (SSH) port forwarding",
+        "Remote Desktop Protocol (RDP)",
+        "802.1X port-based access control"
+      ],
+      "answer": 0,
+      "why": [
+        "IPsec protects all IP traffic at the network layer. It is the standard choice for site-to-site VPNs between routers or firewalls, and it encrypts and checks every packet.",
+        "SSH port forwarding sends single ports through an SSH session. It is not the usual way to protect all traffic between two office networks.",
+        "RDP lets a user control the desktop of one remote computer. It is not a tunnel for all traffic between two sites.",
+        "802.1X controls which devices may connect at a switch port or Wi-Fi access point. It does not build tunnels between sites."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.2: Tunneling - Internet protocol security (IPSec)", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.2-v08",
+      "obj": "3.2",
+      "set": "vault",
+      "q": "A retailer with 200 stores wants to replace expensive private circuits with ordinary broadband internet links. It also wants to manage routing between stores and the data center from one central console. What should it use?",
+      "options": [
+        "Client-based remote access VPN",
+        "Port-based network access control",
+        "Software-defined WAN (SD-WAN)",
+        "Layer 7 load balancer"
+      ],
+      "answer": 2,
+      "why": [
+        "A remote access VPN connects one user's device to the company network. It does not manage routing between 200 stores.",
+        "Port-based network access control (802.1X) checks devices at switch ports. It does not connect sites across the internet.",
+        "SD-WAN builds a wide area network (WAN) over normal internet links and manages it from a central controller. Traffic between sites should still be encrypted.",
+        "A load balancer spreads requests across servers. It does not link stores to the data center."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.2: Software-defined wide area network (SD-WAN)", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.3-p01",
+      "obj": "3.3",
+      "set": "practice",
+      "q": "A customer adds a credit card to a phone's mobile wallet. The phone stores a random stand-in number, not the real card number, and only the payment provider's secure vault can link it back to the card. What is this method?",
+      "options": [
+        "Hashing",
+        "Masking",
+        "Encryption",
+        "Tokenization"
+      ],
+      "answer": 3,
+      "why": [
+        "Hashing is one-way, so nobody could link a hash back to the card. A hash is also calculated from the data, not random.",
+        "Masking hides part of a value when it is shown, such as ****1234. Here the whole number is replaced.",
+        "Encryption scrambles data with a key, and the key can turn it back. The stand-in number here is random and has no mathematical link to the card number.",
+        "Tokenization swaps the real value for a random token. A stolen token does not reveal the real card number, because only the token vault can map it back."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.3: Methods to secure data - Tokenization", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.3-p02",
+      "obj": "3.3",
+      "set": "practice",
+      "q": "Call center agents must confirm a caller's identity. Their screen shows the customer's national ID number as XXX-XX-1234, with only the last four digits visible. What is this method?",
+      "options": [
+        "Tokenization",
+        "Data masking",
+        "Hashing",
+        "Geographic restriction"
+      ],
+      "answer": 1,
+      "why": [
+        "Tokenization replaces the whole value with a random token. Here, part of the real number is still shown.",
+        "Data masking hides part of the data, for example by replacing digits with X. Agents see only what they need for their job.",
+        "Hashing turns the whole value into a fixed-length string. The agent would not see any real digits.",
+        "Geographic restrictions limit access based on location. They do not hide parts of a number on screen."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.3: Methods to secure data - Masking", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.3-p03",
+      "obj": "3.3",
+      "set": "practice",
+      "q": "A company encrypts the backup tapes that it keeps on shelves in an off-site storage building. Which data state does this encryption protect?",
+      "options": [
+        "Data at rest",
+        "Data in transit",
+        "Data in use",
+        "Data sovereignty"
+      ],
+      "answer": 0,
+      "why": [
+        "Data at rest is data stored on disks, tapes, or other media. Encrypting the tapes keeps the data unreadable if someone steals them.",
+        "Data in transit is data moving across a network. These tapes are sitting on a shelf.",
+        "Data in use is data being processed in memory (RAM). Nothing on the tapes is being processed.",
+        "Data sovereignty is about which country's laws apply to stored data. It is not a data state."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.3: Data states - Data at rest", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.3-p04",
+      "obj": "3.3",
+      "set": "practice",
+      "q": "Which concept says that data is subject to the laws of the country where it is physically stored?",
+      "options": [
+        "Data classification",
+        "Geographic restrictions",
+        "Data sovereignty",
+        "Data masking"
+      ],
+      "answer": 2,
+      "why": [
+        "Data classification labels data by how sensitive it is. It does not decide which country's laws apply.",
+        "Geographic restrictions block or allow access based on location. They are a control, not the legal idea in this question.",
+        "Data sovereignty means data follows the laws of the country where it is stored. Companies must know where their cloud data lives.",
+        "Data masking hides parts of data from users. It has nothing to do with which laws apply."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.3: General data considerations - Data sovereignty", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.3-p05",
+      "obj": "3.3",
+      "set": "practice",
+      "q": "A website must store user passwords so that even its own administrators cannot turn them back into the original text. Which method should it use?",
+      "options": [
+        "Encryption with a stored key",
+        "Tokenization",
+        "Data masking",
+        "Salted hashing"
+      ],
+      "answer": 3,
+      "why": [
+        "Encryption can be reversed by anyone with the key. An admin with the key could read the passwords.",
+        "Tokenization keeps the real value in a vault, so it can be looked up again. That is not one-way.",
+        "Masking only hides part of a value on screen. The full password would still be stored somewhere.",
+        "Hashing is one-way: you cannot turn the hash back into the password. A salt (a random value added first) stops attackers from using pre-computed tables."
+      ],
+      "source": {"title": "OWASP Cheat Sheet Series: Password Storage Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/"}
+    },
+    {
+      "id": "3.3-p06",
+      "obj": "3.3",
+      "set": "practice",
+      "q": "A soft-drink company protects its recipe by keeping it secret instead of filing a patent. The recipe gives the company an edge over competitors. Which data type is this?",
+      "options": [
+        "Trade secret",
+        "Regulated data",
+        "Legal information",
+        "Financial information"
+      ],
+      "answer": 0,
+      "why": [
+        "A trade secret is valuable business information that is protected by keeping it secret. If it leaks, the advantage may be lost for good.",
+        "Regulated data, like health or personal data, is controlled by laws. A recipe is not covered by such laws.",
+        "Legal information includes contracts and court records. A recipe is not a legal document.",
+        "Financial information covers bank records, payments, and accounts. A recipe is not financial data."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.3: Data types - Trade secret", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.3-p07",
+      "obj": "3.3",
+      "set": "practice",
+      "q": "Which data classification fits information approved for anyone to see, such as a product brochure on the company website?",
+      "options": [
+        "Confidential",
+        "Restricted",
+        "Public",
+        "Sensitive"
+      ],
+      "answer": 2,
+      "why": [
+        "Confidential data must be kept from people outside the company. The brochure is meant for everyone.",
+        "Restricted data is limited to a small group with a clear need. The brochure has no limits.",
+        "Public data is approved for anyone to see. Sharing it causes no harm to the company.",
+        "Sensitive data could cause harm if it leaked, such as personal data. A brochure is made to be shared."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.3: Data classifications - Public", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.3-p08",
+      "obj": "3.3",
+      "set": "practice",
+      "q": "A bank blocks all logins to its admin portal that come from IP addresses outside its home country. Which data protection method is this?",
+      "options": [
+        "Data sovereignty rules",
+        "Geographic restrictions",
+        "Permission restrictions",
+        "Network segmentation"
+      ],
+      "answer": 1,
+      "why": [
+        "Data sovereignty is the legal idea that data follows the laws of the country where it is stored. It is not a login control.",
+        "Geographic restrictions use geolocation, such as where an IP address is, to allow or block access. Here, logins from other countries are blocked.",
+        "Permission restrictions give rights to users or groups, such as read-only access. They are not based on where the login comes from.",
+        "Network segmentation splits a network into zones. It does not check which country a login comes from."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.3: Methods to secure data - Geographic restrictions", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.3-v01",
+      "obj": "3.3",
+      "set": "vault",
+      "q": "An analyst captures traffic between a web app and its database server and can read customer names and card numbers in plain text. Which control BEST fixes this problem?",
+      "options": [
+        "Encrypt the connection with TLS",
+        "Enable full-disk encryption on servers",
+        "Mask the data in reports",
+        "Hash all database records"
+      ],
+      "answer": 0,
+      "why": [
+        "The data is exposed in transit, while it moves across the network. TLS (Transport Layer Security) encrypts the connection, so captured traffic cannot be read.",
+        "Full-disk encryption protects data at rest on a disk. It does not protect data while it moves across the network.",
+        "Masking hides data on screens and in reports. The full data would still travel in plain text.",
+        "Hashing is one-way, so the app could no longer read the names and card numbers it needs. It also does not protect the connection."
+      ],
+      "source": {"title": "RFC 8446, The Transport Layer Security (TLS) Protocol Version 1.3", "url": "https://www.rfc-editor.org/rfc/rfc8446"}
+    },
+    {
+      "id": "3.3-v02",
+      "obj": "3.3",
+      "set": "vault",
+      "q": "Which data state describes data that is being processed in a computer's memory (RAM), such as card numbers inside payment software?",
+      "options": [
+        "Data at rest",
+        "Data in transit",
+        "Data in use",
+        "Non-human-readable data"
+      ],
+      "answer": 2,
+      "why": [
+        "Data at rest is stored on a disk or other media. It is not being processed in memory.",
+        "Data in transit moves across a network. Data inside the computer's memory is not moving on the network.",
+        "Data in use is being processed in memory. It is often unencrypted there, which is why memory-scraping malware targets it.",
+        "Non-human-readable data is data people cannot read without a tool, like a barcode. It is a data type, not a data state."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.3: Data states - Data in use", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.3-v03",
+      "obj": "3.3",
+      "set": "vault",
+      "q": "Which method makes data or code hard to understand while it still works, for example by renaming variables to random strings in a mobile app?",
+      "options": [
+        "Tokenization",
+        "Obfuscation",
+        "Hashing",
+        "Data masking"
+      ],
+      "answer": 1,
+      "why": [
+        "Tokenization replaces sensitive values, like card numbers, with tokens stored in a vault. It is not used to make code hard to read.",
+        "Obfuscation makes something hard to understand while it still works. It slows attackers down, but it is weaker than encryption.",
+        "Hashing creates a one-way value from data. Hashed code could not run.",
+        "Data masking hides parts of data, like digits on a screen. It is not applied to program code."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.3: Methods to secure data - Obfuscation", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.3-v04",
+      "obj": "3.3",
+      "set": "vault",
+      "q": "A company moves the servers that hold cardholder data into their own network zone. Firewall rules allow only the payment app to connect to them. Which data protection method is this?",
+      "options": [
+        "Data masking",
+        "Hashing",
+        "Geographic restrictions",
+        "Segmentation"
+      ],
+      "answer": 3,
+      "why": [
+        "Masking hides parts of data on screens. It does not limit which systems can connect to the servers.",
+        "Hashing changes data into a one-way value. It does not control network access.",
+        "Geographic restrictions block access based on location. This control is based on which app connects, not where it is.",
+        "Segmentation puts sensitive data in its own zone with strict rules. A breach in another part of the network cannot easily reach it."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.3: Methods to secure data - Segmentation", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.3-v05",
+      "obj": "3.3",
+      "set": "vault",
+      "q": "Only members of the human resources (HR) group can open files in the HR folder. Everyone else gets an access-denied message. Which data protection method is this?",
+      "options": [
+        "Obfuscation",
+        "Geographic restrictions",
+        "Permission restrictions",
+        "Tokenization"
+      ],
+      "answer": 2,
+      "why": [
+        "Obfuscation makes data hard to understand. It does not decide who can open a folder.",
+        "Geographic restrictions limit access by location. Here, access depends on group membership.",
+        "Permission restrictions use access rights, like file and folder permissions, so only approved users or groups can open the data.",
+        "Tokenization replaces sensitive values with tokens. It does not control who can open files."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.3: Methods to secure data - Permission restrictions", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.3-v06",
+      "obj": "3.3",
+      "set": "vault",
+      "q": "Which data type is controlled by laws, such as patient health records under HIPAA (the US Health Insurance Portability and Accountability Act)?",
+      "options": [
+        "Regulated",
+        "Trade secret",
+        "Intellectual property",
+        "Legal information"
+      ],
+      "answer": 0,
+      "why": [
+        "Regulated data is controlled by laws or rules, such as health and personal data. Breaking these rules can lead to fines.",
+        "A trade secret is business know-how kept secret for an advantage. Patient records are not trade secrets.",
+        "Intellectual property is created or invented work, like patents and copyrights. Health records are not intellectual property.",
+        "Legal information covers contracts and court documents. Health records are protected by law, but they are not legal documents."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.3: Data types - Regulated", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.3-v07",
+      "obj": "3.3",
+      "set": "vault",
+      "q": "Which data type describes information like QR codes and barcodes, which people cannot read without a machine?",
+      "options": [
+        "Human-readable",
+        "Trade secret",
+        "Intellectual property",
+        "Non-human-readable"
+      ],
+      "answer": 3,
+      "why": [
+        "Human-readable data, like a printed address, can be read by a person without a tool. A QR code cannot.",
+        "A trade secret is secret business information. A barcode printed on every box is not secret.",
+        "Intellectual property is created work, like patents or designs. A barcode label is not intellectual property.",
+        "Non-human-readable data needs a machine to read it, like QR codes, barcodes, or binary files. People cannot see what it holds, so it still needs checks."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.3: Data types - Human- and non-human-readable", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "3.3-v08",
+      "obj": "3.3",
+      "set": "vault",
+      "q": "A game studio's most valuable assets are its copyrighted game code, character designs, and music. Which data type BEST describes these assets?",
+      "options": [
+        "Regulated data",
+        "Intellectual property",
+        "Financial information",
+        "Legal information"
+      ],
+      "answer": 1,
+      "why": [
+        "Regulated data is controlled by laws such as privacy or health laws. Game code and art are not regulated in that way.",
+        "Intellectual property (IP) is creative and invented work, protected by copyrights, patents, and trademarks. Stolen IP can destroy a business advantage.",
+        "Financial information covers accounts, payments, and reports. Game code and art are not financial data.",
+        "Legal information means records like contracts and court files. Game code and art are created works, not legal records."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 3.3: Data types - Intellectual property", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    }
+  ]
+}
