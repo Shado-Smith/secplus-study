@@ -1,0 +1,781 @@
+{
+  "domain": "2 and 4",
+  "concepts": [
+    {
+      "obj": "2.4",
+      "title": "Indicators of malicious activity",
+      "points": [
+        "**Malware** clues: **ransomware** locks files and asks for payment; a **worm** spreads by itself; a **logic bomb** waits for a trigger; a **rootkit** hides deep in the OS; a **keylogger** records typing.",
+        "**Password attacks**: **spraying** tries one common password on many accounts; **brute force** tries many passwords on one account and often causes **account lockout**.",
+        "**Network, app, and crypto attacks** leave patterns: huge traffic floods (**DDoS**), '../' in URLs (**directory traversal**), ' OR 1=1 in a form (**SQL injection**), or forced use of old protocols (**downgrade**).",
+        "**Indicators** to watch: **impossible travel**, **concurrent session usage**, **missing logs**, **resource consumption**, and **blocked content**."
+      ],
+      "example": "A user signs in from London, then 20 minutes later from Tokyo. This impossible travel points to stolen credentials.",
+      "terms": [
+        ["DDoS", "Distributed denial of service"],
+        ["SQL", "Structured Query Language (used by databases)"],
+        ["RFID", "Radio-frequency identification"],
+        ["CSRF", "Cross-site request forgery"]
+      ]
+    },
+    {
+      "obj": "2.5",
+      "title": "Mitigations that secure the enterprise",
+      "points": [
+        "**Segmentation** splits the network into zones so attackers cannot move freely. **Isolation** cuts off one risky or infected system.",
+        "**Access control**: **ACLs** and **permissions** decide who can reach what. **Least privilege** gives only the access a job needs.",
+        "**Application allow list** lets only approved software run. **Patching** removes known flaws. **Encryption** protects data if it is stolen.",
+        "**Configuration enforcement** keeps systems at approved settings. **Monitoring** finds attacks early. **Decommissioning** safely retires old systems.",
+        "**Hardening**: change **default passwords**, disable unused **ports/protocols**, remove unneeded software, and add **endpoint protection**, a **host-based firewall**, and a **HIPS**."
+      ],
+      "example": "A factory puts its machines on their own VLAN. An ACL lets only the engineering server reach them, so malware on an office PC cannot.",
+      "terms": [
+        ["ACL", "Access control list"],
+        ["HIPS", "Host-based intrusion prevention system"],
+        ["VLAN", "Virtual local area network"]
+      ]
+    },
+    {
+      "obj": "4.1",
+      "title": "Securing devices, wireless, and apps",
+      "points": [
+        "**Secure baseline**: **establish** approved settings (often from a CIS Benchmark), **deploy** them to every system, and **maintain** them as threats change.",
+        "**Hardening targets** include phones, workstations, switches, routers, servers, cloud, **ICS/SCADA**, **embedded systems**, **RTOS**, and **IoT**. Segment systems you cannot patch.",
+        "**Wireless**: plan with a **site survey** and **heat map**. Use **WPA3** and, in companies, **RADIUS** so each user logs in with their own account.",
+        "**Mobile**: **MDM** enforces policy. **BYOD** = employee owns; **COPE** = company owns, personal use allowed; **CYOD** = employee picks from an approved list.",
+        "**Apps**: **input validation**, **secure cookies**, **static code analysis**, **code signing**, and **sandboxing**."
+      ],
+      "example": "A retailer builds a hardened Windows image from a CIS Benchmark, deploys it to 500 checkout PCs, and reviews it every quarter.",
+      "terms": [
+        ["MDM", "Mobile device management"],
+        ["COPE", "Corporate-owned, personally enabled"],
+        ["CYOD", "Choose your own device"],
+        ["SCADA", "Supervisory control and data acquisition"],
+        ["RTOS", "Real-time operating system"],
+        ["RADIUS", "Remote Authentication Dial-In User Service"]
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "2.4-p01",
+      "obj": "2.4",
+      "set": "practice",
+      "q": "In 15 minutes, the login logs show one failed attempt on each of 600 different user accounts. All attempts used the same password, 'Spring2026!', and no account was locked out. Which attack is this?",
+      "options": ["Brute force", "Credential replay", "Password spraying", "Privilege escalation"],
+      "answer": 2,
+      "why": [
+        "Brute force tries many passwords against one account, which usually causes a lockout. Here each account got only one try.",
+        "Credential replay reuses a captured, valid login or session token. These were failed guesses, not stolen logins.",
+        "Correct. Password spraying tries one common password against many accounts, so it stays under the lockout limit.",
+        "Privilege escalation means gaining higher rights after getting in. These attempts did not even log in."
+      ],
+      "source": {"title": "MITRE ATT&CK: T1110.003 Password Spraying", "url": "https://attack.mitre.org/"}
+    },
+    {
+      "id": "2.4-p02",
+      "obj": "2.4",
+      "set": "practice",
+      "q": "A web server log shows this request: GET /view?file=../../../../etc/passwd. What is the attacker trying to do?",
+      "options": ["Run a SQL injection", "Perform directory traversal", "Cause a buffer overflow", "Perform request forgery"],
+      "answer": 1,
+      "why": [
+        "SQL injection puts database commands (like ' OR 1=1) into input. This request has no SQL code.",
+        "Correct. The ../ parts climb out of the web folder to read a system file. This is directory traversal.",
+        "A buffer overflow sends more data than a memory area can hold. This request is short.",
+        "Request forgery (like CSRF, cross-site request forgery) tricks a logged-in user's browser into sending a request. Here the attacker asks for a file path directly."
+      ],
+      "source": {"title": "OWASP Top 10: Broken Access Control (path traversal)", "url": "https://owasp.org/Top10/"}
+    },
+    {
+      "id": "2.4-p03",
+      "obj": "2.4",
+      "set": "practice",
+      "q": "Which type of malware stays quiet and runs its harmful code only when a set condition is met, such as a certain date or an employee being removed from the payroll?",
+      "options": ["Worm", "Rootkit", "Trojan", "Logic bomb"],
+      "answer": 3,
+      "why": [
+        "A worm spreads by itself across networks. It does not wait for a trigger.",
+        "A rootkit hides itself and gives an attacker deep, secret control. It is not defined by a trigger condition.",
+        "A Trojan pretends to be useful software to trick users into installing it. It is not defined by a trigger.",
+        "Correct. A logic bomb waits silently until its trigger (a date, event, or condition) happens, then runs."
+      ],
+      "source": {"title": "NIST CSRC Glossary: logic bomb", "url": "https://csrc.nist.gov/glossary"}
+    },
+    {
+      "id": "2.4-p04",
+      "obj": "2.4",
+      "set": "practice",
+      "q": "A user signs in to the company portal from Chicago at 08:00 and signs out at 08:10. At 08:40 the same account signs in from Singapore. Which indicator of malicious activity is this?",
+      "options": ["Impossible travel", "Concurrent session usage", "Out-of-cycle logging", "Account lockout"],
+      "answer": 0,
+      "why": [
+        "Correct. Nobody can travel from Chicago to Singapore in 30 minutes. This impossible travel suggests stolen credentials.",
+        "Concurrent session usage means two sessions are active at the same time. The first session ended before the second began.",
+        "Out-of-cycle logging means log activity at unusual times, outside normal patterns. The key clue here is location.",
+        "Account lockout happens after too many failed logins. Both logins here were successful."
+      ],
+      "source": {"title": "CompTIA SY0-701 Exam Objectives, 2.4 Indicators: Impossible travel", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "2.4-p05",
+      "obj": "2.4",
+      "set": "practice",
+      "q": "Which attack sends small DNS queries, using the victim's faked (spoofed) IP address, to many open DNS servers that then send much larger replies to the victim?",
+      "options": ["DNS cache poisoning", "On-path attack", "Amplified DDoS attack", "Credential replay attack"],
+      "answer": 2,
+      "why": [
+        "DNS cache poisoning puts false records into a DNS server so users go to the wrong site. Here the goal is to flood the victim.",
+        "An on-path attack places the attacker between two parties to read or change traffic. This attacker is not in the middle of a connection.",
+        "Correct. Small requests create large replies aimed at the victim. The attacker multiplies (amplifies) traffic to overload the target.",
+        "Credential replay reuses captured login data. No credentials are used in this flood."
+      ],
+      "source": {"title": "MITRE ATT&CK: T1498.002 Reflection Amplification", "url": "https://attack.mitre.org/"}
+    },
+    {
+      "id": "2.4-p06",
+      "obj": "2.4",
+      "set": "practice",
+      "q": "Which attack forces two systems to use an older, weaker protocol version or cipher instead of the strongest one they both support?",
+      "options": ["Downgrade attack", "Birthday attack", "Collision attack", "Replay attack"],
+      "answer": 0,
+      "why": [
+        "Correct. Forcing both sides to use an older, weaker protocol or cipher is a downgrade attack. TLS 1.3 has built-in protection against it.",
+        "A birthday attack uses probability math to find two inputs with the same hash. It does not change the protocol version.",
+        "A collision attack finds two different inputs that give the same hash value. It does not force an older protocol.",
+        "A replay attack captures valid data and sends it again later. It does not change which protocol is used."
+      ],
+      "source": {"title": "RFC 8446 TLS 1.3, Section 4.1.3: downgrade protection", "url": "https://www.rfc-editor.org/rfc/rfc8446"}
+    },
+    {
+      "id": "2.4-p07",
+      "obj": "2.4",
+      "set": "practice",
+      "q": "A stranger stands close to employees in a coffee shop line near the office, with a small reader hidden in a bag. Later, the stranger enters the building with a copy of an employee's access badge. Which attack happened?",
+      "options": ["Physical brute force", "Environmental attack", "On-path attack", "RFID cloning"],
+      "answer": 3,
+      "why": [
+        "Physical brute force uses force, like breaking a door or lock. Here the attacker used a copied badge.",
+        "An environmental attack targets things like power, heating, or cooling. It does not copy badges.",
+        "An on-path attack sits between two systems on a network to read or change traffic. Here a badge was copied.",
+        "Correct. The hidden reader copied the badge's RFID (radio-frequency identification) data, and the attacker made a clone."
+      ],
+      "source": {"title": "CompTIA SY0-701 Exam Objectives, 2.4 Physical attacks: RFID cloning", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "2.4-p08",
+      "obj": "2.4",
+      "set": "practice",
+      "q": "During an investigation, an analyst sees that a server's security log has no entries from 01:00 to 04:00, the same time the attacker was active. The server ran normally during those hours. Which indicator is this?",
+      "options": ["Blocked content", "Missing logs", "Resource inaccessibility", "Published/documented"],
+      "answer": 1,
+      "why": [
+        "Blocked content means a security tool stopped a file, site, or update. Nothing was blocked here.",
+        "Correct. A gap in the logs while the system was running suggests the attacker deleted logs to hide their actions.",
+        "Resource inaccessibility means users cannot reach a system or file, for example after ransomware. The server worked normally.",
+        "Published/documented means details of the attack or stolen data appear in public, like on a leak site. That is not what the analyst sees."
+      ],
+      "source": {"title": "MITRE ATT&CK: T1070 Indicator Removal (clearing logs)", "url": "https://attack.mitre.org/"}
+    },
+    {
+      "id": "2.4-v01",
+      "obj": "2.4",
+      "set": "vault",
+      "q": "Which type of malware copies itself to other computers across a network on its own, with no user action needed?",
+      "options": ["Virus", "Trojan", "Worm", "Logic bomb"],
+      "answer": 2,
+      "why": [
+        "A virus needs a user or program to run an infected file before it spreads.",
+        "A Trojan tricks a user into installing it by looking like useful software. It does not spread by itself.",
+        "Correct. A worm copies itself across the network, often by exploiting unpatched flaws, with no user action.",
+        "A logic bomb waits for a trigger and runs on the system where it was planted. It does not spread by itself."
+      ],
+      "source": {"title": "NIST CSRC Glossary: worm", "url": "https://csrc.nist.gov/glossary"}
+    },
+    {
+      "id": "2.4-v02",
+      "obj": "2.4",
+      "set": "vault",
+      "q": "An employee is logged in to the HR portal. In another browser tab, they open a malicious web page. That page silently makes their browser send a 'change my bank account' request to the portal, and the portal accepts it. Which attack is this?",
+      "options": ["Buffer overflow", "Directory traversal", "Server-side request forgery", "Cross-site request forgery"],
+      "answer": 3,
+      "why": [
+        "A buffer overflow sends more data than a memory area can hold. Here a normal-looking request was sent in the user's name.",
+        "Directory traversal uses ../ in a path to read files outside the web folder. No file path is involved here.",
+        "Server-side request forgery (SSRF) tricks a server into sending requests, often to internal systems. Here the user's own browser sent the request.",
+        "Correct. Cross-site request forgery (CSRF) makes a logged-in user's browser send a request the user did not intend. The site trusts it because the session is valid."
+      ],
+      "source": {"title": "OWASP Cheat Sheet Series: Cross-Site Request Forgery Prevention Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/"}
+    },
+    {
+      "id": "2.4-v03",
+      "obj": "2.4",
+      "set": "vault",
+      "q": "On Monday, the finance director cannot log in. Logs show 4,000 failed password attempts on that one account overnight, all from the same IP address. Which attack most likely caused this?",
+      "options": ["Brute force", "Password spraying", "Credential replay", "Privilege escalation"],
+      "answer": 0,
+      "why": [
+        "Correct. Thousands of password guesses against one account is brute force. The guessing also caused the account lockout.",
+        "Password spraying tries one or a few passwords across many accounts. Here one account got thousands of tries.",
+        "Credential replay reuses a valid, captured login. These were thousands of failed guesses.",
+        "Privilege escalation is getting higher rights after gaining access. The attacker never logged in."
+      ],
+      "source": {"title": "MITRE ATT&CK: T1110 Brute Force", "url": "https://attack.mitre.org/"}
+    },
+    {
+      "id": "2.4-v04",
+      "obj": "2.4",
+      "set": "vault",
+      "q": "Which attack uses probability math to find two different inputs that produce the same hash value, with far fewer tries than most people expect?",
+      "options": ["Downgrade attack", "Birthday attack", "Replay attack", "Password spraying"],
+      "answer": 1,
+      "why": [
+        "A downgrade attack forces systems to use an older, weaker protocol. It does not search for matching hashes.",
+        "Correct. A birthday attack uses the 'birthday paradox': matches happen sooner than expected. It finds hash collisions with fewer tries.",
+        "A replay attack sends captured valid data again. It does not create matching hashes.",
+        "Password spraying tries one common password on many accounts. It is a login attack, not a hash attack."
+      ],
+      "source": {"title": "CompTIA SY0-701 Exam Objectives, 2.4 Cryptographic attacks: Birthday", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "2.4-v05",
+      "obj": "2.4",
+      "set": "vault",
+      "q": "VPN logs show one user account with two active sessions at the same moment: one from the office and one from a home connection in the same city. The employee says they use only one laptop. Which indicator is this?",
+      "options": ["Impossible travel", "Resource consumption", "Concurrent session usage", "Account lockout"],
+      "answer": 2,
+      "why": [
+        "Impossible travel means logins from places too far apart to reach in the time between them. Both places are in the same city.",
+        "Resource consumption means unusual use of CPU, memory, disk, or bandwidth. The clue here is sessions, not resource use.",
+        "Correct. Two sessions at the same time for a user with one device suggests someone else is using the account.",
+        "Account lockout happens after too many failed logins. Both sessions logged in successfully."
+      ],
+      "source": {"title": "CompTIA SY0-701 Exam Objectives, 2.4 Indicators: Concurrent session usage", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "2.4-v06",
+      "obj": "2.4",
+      "set": "vault",
+      "q": "Which type of malware changes the operating system, often at the kernel level, so it can hide its files and processes from users and antivirus tools?",
+      "options": ["Spyware", "Rootkit", "Bloatware", "Keylogger"],
+      "answer": 1,
+      "why": [
+        "Spyware secretly collects information about the user, like browsing habits. Hiding deep in the OS is not its main feature.",
+        "Correct. A rootkit modifies the OS, often the kernel, to hide itself and keep secret admin-level access.",
+        "Bloatware is unwanted software that comes pre-installed and wastes resources. It does not hide in the kernel.",
+        "A keylogger records keystrokes to steal passwords and other typed data. Hiding in the kernel is not what defines it."
+      ],
+      "source": {"title": "NIST CSRC Glossary: rootkit", "url": "https://csrc.nist.gov/glossary"}
+    },
+    {
+      "id": "2.4-v07",
+      "obj": "2.4",
+      "set": "vault",
+      "q": "What is it called when an attacker uses a flaw to get more rights than an account was given, such as moving from a standard user to SYSTEM or root?",
+      "options": ["Replay attack", "Directory traversal", "Request forgery", "Privilege escalation"],
+      "answer": 3,
+      "why": [
+        "A replay attack resends captured valid data, like a session token. It does not raise the account's rights.",
+        "Directory traversal uses ../ to read files outside an allowed folder. It does not give admin rights.",
+        "Request forgery tricks a browser or server into sending a request the user did not intend. It does not give SYSTEM rights.",
+        "Correct. Moving from limited rights to admin-level rights (SYSTEM on Windows, root on Linux) is privilege escalation."
+      ],
+      "source": {"title": "MITRE ATT&CK: TA0004 Privilege Escalation", "url": "https://attack.mitre.org/"}
+    },
+    {
+      "id": "2.4-v08",
+      "obj": "2.4",
+      "set": "vault",
+      "q": "A web server is slow. Its CPU runs at 100% all night while no one uses the website, and the team finds an unknown process mining cryptocurrency. Which indicator does the high CPU use show?",
+      "options": ["Resource consumption", "Blocked content", "Out-of-cycle logging", "Missing logs"],
+      "answer": 0,
+      "why": [
+        "Correct. Unusual CPU, memory, or network use with no business reason is the resource consumption indicator.",
+        "Blocked content means a security tool stopped a file or site. Nothing was blocked here.",
+        "Out-of-cycle logging means log activity at unusual times. The clue here is high CPU use, not logs.",
+        "Missing logs means log entries were deleted or have gaps. The team did not find any gaps."
+      ],
+      "source": {"title": "MITRE ATT&CK: T1496 Resource Hijacking", "url": "https://attack.mitre.org/"}
+    },
+    {
+      "id": "2.5-p01",
+      "obj": "2.5",
+      "set": "practice",
+      "q": "A retail company puts its payment terminals, guest Wi-Fi, and office PCs on separate VLANs, with firewall rules controlling traffic between them. Which mitigation technique is this?",
+      "options": ["Decommissioning", "Segmentation", "Patching", "Configuration enforcement"],
+      "answer": 1,
+      "why": [
+        "Decommissioning safely retires old systems. Nothing is being retired here.",
+        "Correct. Splitting the network into separate zones (VLANs, virtual LANs) with controlled traffic between them is segmentation.",
+        "Patching installs updates that fix vulnerabilities. This change is about network design.",
+        "Configuration enforcement keeps systems at their approved settings. The main action here is splitting the network."
+      ],
+      "source": {"title": "NIST SP 800-53r5: SC-7 Boundary Protection (subnetworks)", "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"}
+    },
+    {
+      "id": "2.5-p02",
+      "obj": "2.5",
+      "set": "practice",
+      "q": "Which mitigation lets only approved programs run on a computer and blocks everything else by default?",
+      "options": ["Host-based firewall", "Full-disk encryption", "Application allow list", "Patching"],
+      "answer": 2,
+      "why": [
+        "A host-based firewall controls network traffic in and out of the computer. It does not decide which programs may run.",
+        "Full-disk encryption protects stored data if the device is lost. It does not control which programs run.",
+        "Correct. An application allow list permits only listed, approved software. Anything not on the list is blocked.",
+        "Patching fixes vulnerabilities in installed software. It does not block unapproved programs."
+      ],
+      "source": {"title": "NIST SP 800-53r5: CM-7(5) Authorized Software, Allow-by-Exception", "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"}
+    },
+    {
+      "id": "2.5-p03",
+      "obj": "2.5",
+      "set": "practice",
+      "q": "A marketing intern only needs to read campaign reports, but IT gave the intern administrator rights on the whole file server. Which mitigation technique should the security team apply?",
+      "options": ["Isolation", "Segmentation", "Least privilege", "Decommissioning"],
+      "answer": 2,
+      "why": [
+        "Isolation separates a system from others, often after an infection. The problem here is too many user rights.",
+        "Segmentation splits a network into zones. It does not reduce one user's rights on a server.",
+        "Correct. Least privilege gives users only the access they need for their job. The intern only needs to read the reports.",
+        "Decommissioning safely retires systems at end of life. The server and the intern's account are still needed."
+      ],
+      "source": {"title": "NIST SP 800-53r5: AC-6 Least Privilege", "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"}
+    },
+    {
+      "id": "2.5-p04",
+      "obj": "2.5",
+      "set": "practice",
+      "q": "Endpoint protection detects ransomware on one laptop. The analyst blocks the laptop from talking to any system except the security management console. Which mitigation is this?",
+      "options": ["Isolation", "Monitoring", "Segmentation", "Decommissioning"],
+      "answer": 0,
+      "why": [
+        "Correct. Cutting one infected device off from everything else (quarantine) is isolation. It stops the malware from spreading.",
+        "Monitoring watches systems to detect problems. Here the analyst took action to cut the laptop off.",
+        "Segmentation divides a network into zones for many systems as part of its design. Here one infected device is cut off quickly.",
+        "Decommissioning permanently retires a system. The laptop will be cleaned and used again."
+      ],
+      "source": {"title": "NIST SP 800-61r2: containment strategies (isolating affected systems)", "url": "https://csrc.nist.gov/pubs/sp/800/61/r2/final"}
+    },
+    {
+      "id": "2.5-p05",
+      "obj": "2.5",
+      "set": "practice",
+      "q": "A company installs 40 new security cameras. A scan shows that every camera still accepts the login admin/admin. Which hardening technique fixes this?",
+      "options": ["Disabling unused ports", "Changing default passwords", "Installing endpoint protection", "Removing unnecessary software"],
+      "answer": 1,
+      "why": [
+        "Disabling unused ports closes network services that are not needed. The problem here is a known factory login.",
+        "Correct. Factory default passwords are public and easy to guess. They must be changed before devices go live.",
+        "Endpoint protection (like antivirus or EDR, endpoint detection and response) finds malware. It does not fix a known login.",
+        "Removing unnecessary software makes the attack surface smaller. It does not change the admin password."
+      ],
+      "source": {"title": "CIS Controls: Safeguard 4.7 Manage Default Accounts on Enterprise Assets and Software", "url": "https://www.cisecurity.org/controls"}
+    },
+    {
+      "id": "2.5-p06",
+      "obj": "2.5",
+      "set": "practice",
+      "q": "Which mitigation technique covers safely retiring a system, including wiping its data and removing its accounts, DNS records, and firewall rules?",
+      "options": ["Configuration enforcement", "Patching", "Isolation", "Decommissioning"],
+      "answer": 3,
+      "why": [
+        "Configuration enforcement keeps active systems at approved settings. This system is being retired.",
+        "Patching fixes vulnerabilities in systems that stay in use. This system is being removed.",
+        "Isolation separates a system from the network for a time, often after an infection. Here the system is gone for good.",
+        "Correct. Decommissioning safely retires a system: its data is wiped and its access and records are removed so they cannot be abused later."
+      ],
+      "source": {"title": "NIST SP 800-88r1, Guidelines for Media Sanitization (wiping media at end of life)", "url": "https://csrc.nist.gov/pubs/sp/800/88/r1/final"}
+    },
+    {
+      "id": "2.5-p07",
+      "obj": "2.5",
+      "set": "practice",
+      "q": "Which tool runs on a single computer and can detect and block suspicious actions there, such as a process trying to change protected system files?",
+      "options": ["HIPS", "Host-based firewall", "Network IDS", "Full-disk encryption"],
+      "answer": 0,
+      "why": [
+        "Correct. A HIPS (host-based intrusion prevention system) watches activity on one host and blocks malicious actions.",
+        "A host-based firewall filters network traffic to and from the host. It does not watch file or process behavior.",
+        "A network IDS (intrusion detection system) watches network traffic and only alerts. It does not run on the host or block actions.",
+        "Full-disk encryption protects stored data. It does not detect or block suspicious behavior."
+      ],
+      "source": {"title": "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems (host-based IDPS)", "url": "https://csrc.nist.gov/pubs/sp/800/94/final"}
+    },
+    {
+      "id": "2.5-p08",
+      "obj": "2.5",
+      "set": "practice",
+      "q": "Which mitigation technique checks systems on a schedule and automatically sets any changed security setting back to its approved value?",
+      "options": ["Monitoring", "Patching", "Segmentation", "Configuration enforcement"],
+      "answer": 3,
+      "why": [
+        "Monitoring watches and alerts on problems. It does not force settings back to the approved value.",
+        "Patching installs updates to fix vulnerabilities. It does not reset changed settings.",
+        "Segmentation splits the network into zones. It does not reset system settings.",
+        "Correct. Configuration enforcement checks systems and forces them back to the approved settings when they drift."
+      ],
+      "source": {"title": "NIST SP 800-128, Security-Focused Configuration Management", "url": "https://csrc.nist.gov/pubs/sp/800/128/upd1/final"}
+    },
+    {
+      "id": "2.5-v01",
+      "obj": "2.5",
+      "set": "vault",
+      "q": "A vendor releases a fix for a critical flaw in the company's VPN appliance, and attackers are already exploiting this flaw. Which mitigation removes the vulnerability itself?",
+      "options": ["Monitoring", "Encryption", "Patching", "Isolation"],
+      "answer": 2,
+      "why": [
+        "Monitoring helps detect attacks, but the flaw stays in the device.",
+        "Encryption protects data, but it does not fix a software flaw.",
+        "Correct. Patching installs the vendor's fix, which removes the vulnerability.",
+        "Isolation can limit exposure, but the flaw is still there. A VPN must also stay reachable for users."
+      ],
+      "source": {"title": "NIST SP 800-40r4, Guide to Enterprise Patch Management Planning", "url": "https://csrc.nist.gov/pubs/sp/800/40/r4/final"}
+    },
+    {
+      "id": "2.5-v02",
+      "obj": "2.5",
+      "set": "vault",
+      "q": "What is the name for an ordered list of allow and deny rules that a router or firewall uses to filter traffic?",
+      "options": ["Application allow list", "Access control list", "Network isolation", "Configuration enforcement"],
+      "answer": 1,
+      "why": [
+        "An application allow list controls which programs can run on a host. It does not filter network traffic.",
+        "Correct. An ACL (access control list) is an ordered set of allow and deny rules for traffic or resources.",
+        "Isolation cuts a system off from other systems. It is not a list of traffic rules.",
+        "Configuration enforcement keeps systems at approved settings. It is not a set of traffic rules."
+      ],
+      "source": {"title": "NIST CSRC Glossary: access control list (ACL)", "url": "https://csrc.nist.gov/glossary"}
+    },
+    {
+      "id": "2.5-v03",
+      "obj": "2.5",
+      "set": "vault",
+      "q": "A scan of a new Linux web server shows Telnet (port 23) and FTP (port 21) are open, but nobody uses them. What is the best hardening step?",
+      "options": ["Change the default admin passwords", "Install an endpoint protection agent", "Encrypt the server's hard disk", "Disable those ports and protocols"],
+      "answer": 3,
+      "why": [
+        "Changing default passwords is good practice, but the unneeded, insecure services keep running.",
+        "Endpoint protection finds malware. It does not close services that should not be running.",
+        "Disk encryption protects stored data. It does not close open network services.",
+        "Correct. Turning off services nobody uses removes ways in. Telnet and FTP also send data in clear text."
+      ],
+      "source": {"title": "NIST SP 800-53r5: CM-7 Least Functionality", "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"}
+    },
+    {
+      "id": "2.5-v04",
+      "obj": "2.5",
+      "set": "vault",
+      "q": "Which mitigation best keeps the data on a lost or stolen laptop confidential?",
+      "options": ["Full-disk encryption", "Host-based firewall", "Application allow list", "Network segmentation"],
+      "answer": 0,
+      "why": [
+        "Correct. Full-disk encryption makes the data unreadable without the key, even if a thief removes the drive.",
+        "A host-based firewall filters network traffic. A thief with the device can still read an unencrypted drive directly.",
+        "An application allow list controls which programs run. It does not protect files if the drive is read on another computer.",
+        "Network segmentation splits the company network into zones. A stolen laptop is outside that network."
+      ],
+      "source": {"title": "NIST SP 800-53r5: SC-28 Protection of Information at Rest", "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"}
+    },
+    {
+      "id": "2.5-v05",
+      "obj": "2.5",
+      "set": "vault",
+      "q": "What is the main purpose of monitoring as a mitigation technique?",
+      "options": ["To fix known flaws in software", "To allow only approved apps to run", "To find suspicious activity quickly", "To split the network into zones"],
+      "answer": 2,
+      "why": [
+        "Fixing known software flaws is patching, not monitoring.",
+        "Allowing only approved apps is an application allow list, not monitoring.",
+        "Correct. Monitoring watches logs, systems, and traffic so the team can detect and respond to attacks early.",
+        "Splitting the network into zones is segmentation, not monitoring."
+      ],
+      "source": {"title": "NIST SP 800-53r5: SI-4 System Monitoring", "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"}
+    },
+    {
+      "id": "2.5-v06",
+      "obj": "2.5",
+      "set": "vault",
+      "q": "New laptops arrive with trial games, a vendor toolbar, and other programs that employees do not need. Which hardening technique reduces the attack surface here?",
+      "options": ["Install a host-based firewall", "Remove unneeded software", "Enable HIPS on each laptop", "Change default passwords"],
+      "answer": 1,
+      "why": [
+        "A host-based firewall filters network traffic. The extra programs and their flaws stay on the laptop.",
+        "Correct. Every extra program can have flaws. Removing software nobody needs (bloatware) makes the attack surface smaller.",
+        "A HIPS (host-based intrusion prevention system) blocks suspicious actions. It does not remove the extra programs.",
+        "Changing default passwords stops easy logins. It does not deal with unneeded programs."
+      ],
+      "source": {"title": "NIST SP 800-53r5: CM-7 Least Functionality (remove unneeded software)", "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"}
+    },
+    {
+      "id": "2.5-v07",
+      "obj": "2.5",
+      "set": "vault",
+      "q": "Employees often work from hotels and airports on public Wi-Fi. The company wants each laptop to block unwanted inbound connections on any network. Which control fits best?",
+      "options": ["Network segmentation", "Application allow list", "Decommissioning", "Host-based firewall"],
+      "answer": 3,
+      "why": [
+        "Network segmentation splits the company network into zones. It cannot protect a laptop on a hotel network.",
+        "An application allow list controls which programs can run. It does not filter inbound connections.",
+        "Decommissioning safely retires old systems. These laptops are in active use.",
+        "Correct. A host-based firewall runs on the laptop itself, so it filters traffic on any network."
+      ],
+      "source": {"title": "NIST SP 800-41r1, Guidelines on Firewalls and Firewall Policy (host-based firewalls)", "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final"}
+    },
+    {
+      "id": "2.5-v08",
+      "obj": "2.5",
+      "set": "vault",
+      "q": "An audit finds that 30 new laptops were set up without any software that can detect and remove malware. Which hardening technique fixes this gap?",
+      "options": ["Install endpoint protection", "Enable full-disk encryption", "Disable unused ports", "Change default passwords"],
+      "answer": 0,
+      "why": [
+        "Correct. Endpoint protection (antivirus, anti-malware, or EDR: endpoint detection and response) finds and removes malware on each device.",
+        "Full-disk encryption protects data if a laptop is lost or stolen. It does not find or remove malware.",
+        "Disabling unused ports closes network services that are not needed. It does not detect malware.",
+        "Changing default passwords stops easy logins with factory passwords. It does not detect malware."
+      ],
+      "source": {"title": "CIS Controls: Control 10, Malware Defenses", "url": "https://www.cisecurity.org/controls"}
+    },
+    {
+      "id": "4.1-p01",
+      "obj": "4.1",
+      "set": "practice",
+      "q": "A company buys the same smartphone model for all staff and keeps ownership of the phones. Employees may also use the phones for personal apps and photos. Which deployment model is this?",
+      "options": ["BYOD", "CYOD", "MDM", "COPE"],
+      "answer": 3,
+      "why": [
+        "BYOD (bring your own device) means employees use phones they own. Here the company bought the phones.",
+        "CYOD (choose your own device) lets employees pick from a list of approved devices. Here the company chose one model for everyone.",
+        "MDM (mobile device management) is a tool to manage and secure phones. It is used with every deployment model, so it does not say who owns the phone.",
+        "Correct. COPE (corporate-owned, personally enabled) means the company owns the device but allows personal use."
+      ],
+      "source": {"title": "CompTIA SY0-701 Exam Objectives, 4.1 Mobile solutions, deployment models: COPE", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.1-p02",
+      "obj": "4.1",
+      "set": "practice",
+      "q": "Before installing wireless access points in a new office, the team wants to measure signal coverage, find sources of interference, and choose the best AP locations. What should they do first?",
+      "options": ["Run a vulnerability scan", "Do a site survey", "Hold a tabletop exercise", "Do a penetration test"],
+      "answer": 1,
+      "why": [
+        "A vulnerability scan looks for known weaknesses in systems. It does not plan Wi-Fi coverage.",
+        "Correct. A site survey measures the radio environment and coverage to plan where access points (APs) should go.",
+        "A tabletop exercise is a discussion-based practice of an incident response plan. It does not plan Wi-Fi.",
+        "A penetration test simulates a real attack to find weaknesses. It does not plan where APs go."
+      ],
+      "source": {"title": "CompTIA SY0-701 Exam Objectives, 4.1 Wireless devices, installation considerations: Site surveys", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.1-p03",
+      "obj": "4.1",
+      "set": "practice",
+      "q": "Which Wi-Fi security protocol uses SAE (Simultaneous Authentication of Equals) instead of the older pre-shared key method, making offline password guessing much harder?",
+      "options": ["WPA3", "WPA2", "WPS", "RADIUS"],
+      "answer": 0,
+      "why": [
+        "Correct. WPA3 uses SAE. Even if an attacker records the handshake, they cannot use it to guess the password offline.",
+        "WPA2-Personal (Wi-Fi Protected Access 2) uses a pre-shared key. Its handshake can be captured and the password guessed offline.",
+        "WPS (Wi-Fi Protected Setup) is a quick pairing feature with known weaknesses. It does not use SAE.",
+        "RADIUS (Remote Authentication Dial-In User Service) is an authentication server for enterprise Wi-Fi. It is not the SAE method."
+      ],
+      "source": {"title": "Wi-Fi Alliance: Wi-Fi security (WPA3 and SAE)", "url": "https://www.wi-fi.org/discover-wi-fi/security"}
+    },
+    {
+      "id": "4.1-p04",
+      "obj": "4.1",
+      "set": "practice",
+      "q": "A company wants each employee to join the corporate Wi-Fi with their own username and password, checked by a central server, instead of one shared passphrase. Which setup fits best?",
+      "options": ["WPA3-Personal with a long passphrase", "MAC address filtering on each AP", "Hidden SSID with a strong passphrase", "WPA3-Enterprise with a RADIUS server"],
+      "answer": 3,
+      "why": [
+        "WPA3-Personal uses one shared passphrase for everyone. It cannot check each user's own login.",
+        "MAC address filtering allows listed hardware addresses. These are easy to fake, and users do not log in.",
+        "Hiding the SSID (network name) only makes the network less visible. Everyone still shares one passphrase.",
+        "Correct. WPA3-Enterprise uses 802.1X with a RADIUS server, so each user logs in with their own account (AAA: authentication, authorization, accounting)."
+      ],
+      "source": {"title": "RFC 2865, Remote Authentication Dial In User Service (RADIUS)", "url": "https://www.rfc-editor.org/rfc/rfc2865"}
+    },
+    {
+      "id": "4.1-p05",
+      "obj": "4.1",
+      "set": "practice",
+      "q": "Which application security technique checks that user input has the expected type, length, and format before the application uses it?",
+      "options": ["Code signing", "Sandboxing", "Static code analysis", "Input validation"],
+      "answer": 3,
+      "why": [
+        "Code signing proves who made software and that it was not changed. It does not check user input.",
+        "Sandboxing runs code in an isolated area. It does not check what users type.",
+        "Static code analysis reviews source code for flaws without running it. It does not check input when users submit it.",
+        "Correct. Input validation checks that data is the right type, length, and format before the application uses it."
+      ],
+      "source": {"title": "OWASP Cheat Sheet Series: Input Validation", "url": "https://cheatsheetseries.owasp.org/"}
+    },
+    {
+      "id": "4.1-p06",
+      "obj": "4.1",
+      "set": "practice",
+      "q": "Which technique lets users confirm that a software update really comes from the vendor and was not changed after release?",
+      "options": ["Code signing", "Input validation", "Secure cookies", "Sandboxing"],
+      "answer": 0,
+      "why": [
+        "Correct. Code signing uses the vendor's digital signature. If the code changes, the signature check fails.",
+        "Input validation checks data that users enter. It does not prove where software came from.",
+        "Secure cookies protect session data in web browsers. They do not check software updates.",
+        "Sandboxing limits what code can do while it runs. It does not prove who made the code."
+      ],
+      "source": {"title": "CompTIA SY0-701 Exam Objectives, 4.1 Application security: Code signing", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.1-p07",
+      "obj": "4.1",
+      "set": "practice",
+      "q": "A security team uses a CIS Benchmark to write down the hardened settings that every new Windows server must have. No server has received the settings yet. Which secure baseline step is this?",
+      "options": ["Deploy", "Maintain", "Establish", "Monitor"],
+      "answer": 2,
+      "why": [
+        "Deploy means pushing the baseline onto systems, for example with Group Policy. Nothing has been pushed yet.",
+        "Maintain means reviewing and updating the baseline over time. The baseline is only being created now.",
+        "Correct. Establish means defining the secure settings, often starting from a benchmark like CIS.",
+        "Monitoring checks systems over time for problems. The team is writing the baseline, not checking systems."
+      ],
+      "source": {"title": "CIS Benchmarks (secure configuration guides)", "url": "https://www.cisecurity.org/cis-benchmarks"}
+    },
+    {
+      "id": "4.1-p08",
+      "obj": "4.1",
+      "set": "practice",
+      "q": "An analyst receives a suspicious email attachment. She opens it in an isolated virtual machine to watch what it does, without risk to the real network. Which technique is she using?",
+      "options": ["Sandboxing", "Static code analysis", "Code signing", "Input validation"],
+      "answer": 0,
+      "why": [
+        "Correct. Sandboxing runs untrusted code in an isolated environment so it cannot harm real systems.",
+        "Static code analysis reviews code without running it. Here the file is actually run.",
+        "Code signing checks who made the code and whether it changed. It does not let you safely watch behavior.",
+        "Input validation checks data that users enter into an application. It is not used to examine attachments."
+      ],
+      "source": {"title": "NIST CSRC Glossary: sandbox", "url": "https://csrc.nist.gov/glossary"}
+    },
+    {
+      "id": "4.1-v01",
+      "obj": "4.1",
+      "set": "vault",
+      "q": "Employees can pick one of three laptop models from an approved list. The company pays for the laptop and owns it. Which deployment model is this?",
+      "options": ["BYOD", "COPE", "CYOD", "MDM"],
+      "answer": 2,
+      "why": [
+        "BYOD (bring your own device) means the employee owns the device. Here the company buys and owns it.",
+        "COPE (corporate-owned, personally enabled) means the company chooses and owns the device. Here the employee chooses from a list.",
+        "Correct. CYOD (choose your own device) lets employees pick from a list of approved devices that the company provides.",
+        "MDM (mobile device management) is a tool to manage and secure devices. It is not a deployment model, so it does not say who chooses or owns the device."
+      ],
+      "source": {"title": "CompTIA SY0-701 Exam Objectives, 4.1 Mobile solutions, deployment models: CYOD", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.1-v02",
+      "obj": "4.1",
+      "set": "vault",
+      "q": "In wireless planning, what shows signal strength across a floor plan using colors, for example green for strong and red for weak?",
+      "options": ["A network diagram", "A heat map", "A packet capture", "A data flow diagram"],
+      "answer": 1,
+      "why": [
+        "A network diagram shows how devices connect. It does not show signal strength by area.",
+        "Correct. A heat map uses colors on a floor plan to show wireless signal strength in each area.",
+        "A packet capture records network traffic for analysis. It is not a colored floor plan.",
+        "A data flow diagram shows how data moves between systems and processes. It does not show signal strength."
+      ],
+      "source": {"title": "CompTIA SY0-701 Exam Objectives, 4.1 Wireless devices, installation considerations: Heat maps", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.1-v03",
+      "obj": "4.1",
+      "set": "vault",
+      "q": "A water treatment plant uses SCADA controllers that run old software, and the vendor does not allow patches. What is the best way to protect these controllers?",
+      "options": ["Install standard antivirus on each controller", "Apply the office PC baseline to the controllers", "Put them on an isolated, segmented network", "Allow vendor access through a public IP address"],
+      "answer": 2,
+      "why": [
+        "Standard antivirus may not run on controllers and could break them. Vendors often do not support it.",
+        "An office PC baseline is made for workstations. ICS/SCADA (industrial control) systems need their own tested settings.",
+        "Correct. When systems cannot be patched, isolating and segmenting them limits who and what can reach them.",
+        "Opening the controllers to the internet greatly increases the risk of attack."
+      ],
+      "source": {"title": "CompTIA SY0-701 Exam Objectives, 4.1 Hardening targets: ICS/SCADA", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.1-v04",
+      "obj": "4.1",
+      "set": "vault",
+      "q": "Which technique reviews an application's source code for flaws, such as SQL injection, without running the program?",
+      "options": ["Dynamic analysis", "Static code analysis", "Sandboxing", "Code signing"],
+      "answer": 1,
+      "why": [
+        "Dynamic analysis tests the program while it is running. Here the program is not run.",
+        "Correct. Static code analysis reviews source code without running it, to find flaws early.",
+        "Sandboxing runs code in an isolated area to watch what it does. Here the code is not run.",
+        "Code signing proves who made the code and that it was not changed. It does not look for flaws."
+      ],
+      "source": {"title": "CompTIA SY0-701 Exam Objectives, 4.1 Application security: Static code analysis", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.1-v05",
+      "obj": "4.1",
+      "set": "vault",
+      "q": "Which cookie attribute tells the browser to send the cookie only over encrypted HTTPS connections?",
+      "options": ["HttpOnly", "SameSite", "Secure", "Expires"],
+      "answer": 2,
+      "why": [
+        "HttpOnly stops JavaScript from reading the cookie. It does not require HTTPS.",
+        "SameSite limits sending the cookie with cross-site requests, which helps against request forgery. It does not require HTTPS.",
+        "Correct. The Secure attribute makes the browser send the cookie only over HTTPS, so it is not exposed in clear text.",
+        "Expires sets when the cookie is deleted. It does not control encryption."
+      ],
+      "source": {"title": "OWASP Cheat Sheet Series: Session Management (Secure attribute)", "url": "https://cheatsheetseries.owasp.org/"}
+    },
+    {
+      "id": "4.1-v06",
+      "obj": "4.1",
+      "set": "vault",
+      "q": "Which solution lets a company require a screen lock PIN, push approved apps, and remotely wipe lost phones?",
+      "options": ["NAC", "MDM", "VPN", "RADIUS"],
+      "answer": 1,
+      "why": [
+        "NAC (network access control) checks devices before they join the network. It does not wipe phones or push apps.",
+        "Correct. MDM (mobile device management) enforces policies, installs apps, and can remotely wipe devices.",
+        "A VPN (virtual private network) encrypts traffic between a device and the company network. It does not manage phones.",
+        "RADIUS is an authentication server for network logins. It does not control phone settings."
+      ],
+      "source": {"title": "NIST CSRC Glossary: mobile device management", "url": "https://csrc.nist.gov/glossary"}
+    },
+    {
+      "id": "4.1-v07",
+      "obj": "4.1",
+      "set": "vault",
+      "q": "Two years after creating its server baseline, a company reviews it because a new OS version added security settings and new attack techniques were found. The team updates the baseline. Which step is this?",
+      "options": ["Maintain", "Establish", "Deploy", "Decommission"],
+      "answer": 0,
+      "why": [
+        "Correct. Maintain means reviewing and updating the baseline as systems and threats change.",
+        "Establish is creating the first version of the baseline. This baseline already exists.",
+        "Deploy is pushing the baseline onto systems. Here the team is changing the baseline itself.",
+        "Decommissioning retires systems at end of life. It is not a step for keeping a baseline current."
+      ],
+      "source": {"title": "NIST SP 800-128: maintaining baseline configurations", "url": "https://csrc.nist.gov/pubs/sp/800/128/upd1/final"}
+    },
+    {
+      "id": "4.1-v08",
+      "obj": "4.1",
+      "set": "vault",
+      "q": "A sales representative's phone is always visible to other Bluetooth devices, even in busy airports. Which change best reduces the risk from this connection method?",
+      "options": ["Use only cellular data for internet access", "Enable WPA3 on the phone's Wi-Fi settings", "Install a host-based firewall app on the phone", "Turn off discoverable mode when not pairing"],
+      "answer": 3,
+      "why": [
+        "Using only cellular data changes how the phone reaches the internet. Bluetooth stays visible.",
+        "WPA3 protects Wi-Fi connections. It does not affect Bluetooth.",
+        "A firewall app filters IP network traffic. It does not stop Bluetooth discovery or Bluetooth attacks.",
+        "Correct. A discoverable phone can be found and targeted by nearby attackers. Turning off discovery (or Bluetooth) when not needed reduces that risk."
+      ],
+      "source": {"title": "CompTIA SY0-701 Exam Objectives, 4.1 Mobile solutions, connection methods: Bluetooth", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    }
+  ]
+}

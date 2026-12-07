@@ -1,0 +1,1016 @@
+{
+  "domain": "4",
+  "concepts": [
+    {
+      "obj": "4.6",
+      "title": "Managing identities and access",
+      "points": [
+        "**Provisioning** gives a new user the right accounts and access. **De-provisioning** removes them fast when the person leaves. **Identity proofing** checks a person is who they claim to be before an account is made.",
+        "**SSO** means one login for many apps: **SAML** sends signed XML assertions, **OAuth** gives apps access tokens, **LDAP** reads directories. **Federation** trusts logins from a partner organization.",
+        "Access models: **MAC** (labels), **DAC** (owner decides), **RBAC** (job role), **rule-based**, **ABAC** (attributes), **time-of-day restrictions**. Always use **least privilege**. **Attestation** is formal proof: a device proves its hardware is genuine, or a manager confirms access is still needed.",
+        "**MFA** mixes factors: something you know, have, are, or somewhere you are. Prefer long passwords, **password managers**, or **passwordless** login with **security keys**.",
+        "**PAM** tools: **just-in-time permissions**, **password vaulting**, **ephemeral credentials**."
+      ],
+      "example": "When a contractor leaves, HR triggers automatic de-provisioning, and the PAM vault rotates every admin password the contractor used.",
+      "terms": [["SSO", "Single sign-on"], ["SAML", "Security Assertion Markup Language"], ["LDAP", "Lightweight Directory Access Protocol"], ["ABAC", "Attribute-based access control"], ["MFA", "Multifactor authentication"], ["PAM", "Privileged access management"]]
+    },
+    {
+      "obj": "4.7",
+      "title": "Automation and orchestration",
+      "points": [
+        "**Automation** uses scripts to do a task without people. **Orchestration** links many automated tasks and tools into one workflow, often with a **SOAR** platform.",
+        "Use cases: **user and resource provisioning**, **guard rails**, **security groups**, **ticket creation**, **escalation**, enabling/disabling services and access, **continuous integration and testing**, and **API** integrations.",
+        "Benefits: saves time, **enforces baselines**, **standard infrastructure configurations**, **secure scaling**, faster **reaction time**, **workforce multiplier**, and better **employee retention** (less boring work).",
+        "Considerations: **complexity**, **cost**, **single point of failure**, **technical debt**, and **ongoing supportability**."
+      ],
+      "example": "When a phishing email is reported, a SOAR playbook removes it from every inbox, blocks the sender, and opens a ticket in seconds.",
+      "terms": [["SOAR", "Security orchestration, automation, and response"], ["API", "Application programming interface"], ["CI", "Continuous integration"]]
+    },
+    {
+      "obj": "4.8",
+      "title": "Incident response and digital forensics",
+      "points": [
+        "CompTIA's process: **preparation**, **detection**, **analysis**, **containment**, **eradication**, **recovery**, **lessons learned**.",
+        "Practice with **training** and **testing**: a **tabletop exercise** is a discussion only; a **simulation** acts out a realistic attack with real actions.",
+        "**Root cause analysis** finds why an incident happened. **Threat hunting** searches for hidden attackers that alerts missed.",
+        "Forensics: **legal hold** stops deletion of relevant data; **chain of custody** records who handled evidence and when; **acquisition** copies evidence (most volatile first); **preservation** keeps it unchanged; **e-discovery** finds data for legal cases; **reporting** documents findings."
+      ],
+      "example": "During ransomware, the team isolates infected hosts (containment), removes the malware (eradication), restores clean backups (recovery), then meets to improve the plan (lessons learned).",
+      "terms": [["IR", "Incident response"], ["RCA", "Root cause analysis"], ["RAM", "Random access memory"]]
+    },
+    {
+      "obj": "4.9",
+      "title": "Data sources for an investigation",
+      "points": [
+        "**Firewall logs** show allowed and blocked connections (IPs, ports). **IPS/IDS logs** show traffic that matched attack signatures.",
+        "**Endpoint logs** and **OS-specific security logs** (Windows Security log, Linux auth log) show logons, processes, and privilege use. **Application logs** show requests and errors inside an app.",
+        "**Network logs** come from routers, switches, access points, VPNs, and flow data. **Metadata** is data about data, like email headers or file dates.",
+        "**Packet captures** hold full traffic content. **Vulnerability scans** show weaknesses. **Dashboards** and **automated reports** summarize events."
+      ],
+      "example": "An analyst matches a firewall log entry to a web server's application log, then uses a packet capture to see what data left.",
+      "terms": [["IPS", "Intrusion prevention system"], ["IDS", "Intrusion detection system"], ["DNS", "Domain Name System"], ["EDR", "Endpoint detection and response"]]
+    }
+  ],
+  "questions": [
+    {
+      "id": "4.6-p01",
+      "obj": "4.6",
+      "set": "practice",
+      "q": "An employee was fired two weeks ago. Last night, that employee's VPN account was used to log in to the network. Which identity and access management (IAM) process failed?",
+      "options": ["Identity proofing", "Federation", "De-provisioning", "Password vaulting"],
+      "answer": 2,
+      "why": [
+        "Identity proofing checks who a person is before an account is created. The problem here is an old account that stayed active.",
+        "Federation lets users log in with accounts from a trusted partner organization. It does not remove accounts when people leave.",
+        "Correct. De-provisioning disables or removes accounts and access when a person leaves. The VPN account should have been disabled on the day the employee was fired.",
+        "Password vaulting stores and controls shared admin passwords. It does not disable a normal user's account."
+      ],
+      "source": {"title": "NIST SP 800-53r5, AC-2 Account Management", "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"}
+    },
+    {
+      "id": "4.6-p02",
+      "obj": "4.6",
+      "set": "practice",
+      "q": "Before opening an online account, a bank asks a new customer to upload a photo of a government ID and take a live selfie to compare with it. What is the bank doing?",
+      "options": ["Identity proofing", "Attestation", "Provisioning", "Federation"],
+      "answer": 0,
+      "why": [
+        "Correct. Identity proofing confirms that a person really is who they claim to be, often by checking ID documents, before an account is created.",
+        "Attestation is formal proof that something is true, such as a device proving its hardware is genuine. It is not how a new person's identity is checked.",
+        "Provisioning creates the account and gives access. It happens after the identity has been checked.",
+        "Federation trusts logins from another organization. The bank is checking a new person's real identity."
+      ],
+      "source": {"title": "NIST CSRC Glossary: identity proofing", "url": "https://csrc.nist.gov/glossary"}
+    },
+    {
+      "id": "4.6-p03",
+      "obj": "4.6",
+      "set": "practice",
+      "q": "Which standard uses XML-based assertions so that an identity provider can tell a service provider that a user has already logged in?",
+      "options": ["LDAP", "OAuth", "RADIUS", "SAML"],
+      "answer": 3,
+      "why": [
+        "LDAP (Lightweight Directory Access Protocol) is used to search and update a directory of users. It does not send XML login assertions between organizations.",
+        "OAuth is mainly an authorization framework that gives apps access tokens to use APIs. Sending XML login assertions is not its main job.",
+        "RADIUS (Remote Authentication Dial-In User Service) gives central logins for network access, such as Wi-Fi and VPN. It does not use XML assertions.",
+        "Correct. SAML (Security Assertion Markup Language) sends signed XML assertions from the identity provider to the service provider. This enables web single sign-on."
+      ],
+      "source": {"title": "OASIS SAML 2.0 specifications", "url": "https://docs.oasis-open.org/security/saml/v2.0/"}
+    },
+    {
+      "id": "4.6-p04",
+      "obj": "4.6",
+      "set": "practice",
+      "q": "A fitness app asks for permission to read your calendar from another online service. You approve, and the app gets access without ever seeing your password. Which protocol makes this possible?",
+      "options": ["SAML", "OAuth", "LDAP", "RADIUS"],
+      "answer": 1,
+      "why": [
+        "SAML is mainly used for web single sign-on between an identity provider and a service provider. It is not the usual way to let one app use your data in another app.",
+        "Correct. OAuth lets a user give an app limited access to their data in another service using tokens. The app never sees the password. This is called delegated authorization.",
+        "LDAP is used to look up and manage users in a directory. It does not give third-party apps limited access to your data.",
+        "RADIUS gives central logins for network access, like VPN or Wi-Fi. It is not used to share data between web apps."
+      ],
+      "source": {"title": "RFC 6749, The OAuth 2.0 Authorization Framework", "url": "https://www.rfc-editor.org/rfc/rfc6749"}
+    },
+    {
+      "id": "4.6-p05",
+      "obj": "4.6",
+      "set": "practice",
+      "q": "In a hospital, all nurses get the same access to patient charts because of their job. When a nurse becomes a pharmacist, the access changes to match the new job. Which access control model is this?",
+      "options": ["Discretionary access control", "Role-based access control", "Mandatory access control", "Attribute-based access control"],
+      "answer": 1,
+      "why": [
+        "In discretionary access control (DAC), the owner of each file decides who gets access. Here, access is based on the job.",
+        "Correct. Role-based access control (RBAC) gives permissions based on a person's job role. When the role changes, the permissions change.",
+        "Mandatory access control (MAC) uses security labels and clearances set by administrators, such as Secret or Top Secret. Job roles are not the basis here.",
+        "Attribute-based access control (ABAC) combines many attributes, such as department, device, and location. This example uses only the job role."
+      ],
+      "source": {"title": "NIST CSRC Glossary: role-based access control", "url": "https://csrc.nist.gov/glossary"}
+    },
+    {
+      "id": "4.6-p06",
+      "obj": "4.6",
+      "set": "practice",
+      "q": "A government agency labels each file Confidential, Secret, or Top Secret. A user can open a file only if the user's clearance is at that level or higher, and only administrators can change labels. Which access control model is this?",
+      "options": ["Discretionary access control", "Role-based access control", "Rule-based access control", "Mandatory access control"],
+      "answer": 3,
+      "why": [
+        "Discretionary access control lets the file owner decide who gets access. Here, only administrators control the labels.",
+        "Role-based access control gives access by job role. This agency uses labels and clearances instead.",
+        "Rule-based access control applies admin-set rules to every request, such as firewall rules or allowed hours. It does not compare a user's clearance with a file's label.",
+        "Correct. Mandatory access control (MAC) compares a user's clearance with the data's label. Only administrators can change labels, not the owners."
+      ],
+      "source": {"title": "NIST CSRC Glossary: mandatory access control", "url": "https://csrc.nist.gov/glossary"}
+    },
+    {
+      "id": "4.6-p07",
+      "obj": "4.6",
+      "set": "practice",
+      "q": "A database administrator needs admin rights only during a two-hour change window. The company wants the rights given automatically for that window and removed right after. Which privileged access management (PAM) feature fits BEST?",
+      "options": ["Just-in-time permissions", "Password vaulting", "Role-based access control", "Single sign-on"],
+      "answer": 0,
+      "why": [
+        "Correct. Just-in-time permissions give elevated rights only when needed and remove them after a set time. This means no standing admin access.",
+        "Password vaulting stores shared admin passwords securely and controls check-out. By itself, it does not grant and remove rights for a time window.",
+        "Role-based access control gives access by job role. That access stays in place all the time, which is what the company wants to avoid.",
+        "Single sign-on lets users log in once for many apps. It does not limit admin rights to a time window."
+      ],
+      "source": {"title": "CompTIA SY0-701 Objectives 4.6: Privileged access management tools - Just-in-time permissions", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.6-p08",
+      "obj": "4.6",
+      "set": "practice",
+      "q": "Based on current NIST guidance, which password rule gives the MOST protection against password guessing attacks?",
+      "options": ["Forcing a password change every 30 days", "Setting a minimum password age of one day", "Requiring a longer minimum length", "Requiring at least one special character"],
+      "answer": 2,
+      "why": [
+        "Forced frequent changes lead users to pick weak, predictable passwords, like Summer1 and then Summer2. NIST no longer recommends regular forced changes.",
+        "A minimum password age stops users from changing a password many times in a row to get back an old one. It does not make the password harder to guess.",
+        "Correct. Length adds the most strength. NIST SP 800-63B focuses on longer passwords and passphrases instead of complexity rules.",
+        "Special character rules add a little strength, but users follow simple patterns, like adding ! at the end. NIST says length matters more."
+      ],
+      "source": {"title": "NIST SP 800-63B, Section 5.1.1 Memorized Secrets", "url": "https://pages.nist.gov/800-63-3/sp800-63b.html"}
+    },
+    {
+      "id": "4.6-v01",
+      "obj": "4.6",
+      "set": "vault",
+      "q": "Two partner companies want each other's employees to log in to a shared project portal with their own company accounts. They do not want to create new accounts for partner staff. What should they set up?",
+      "options": ["Password vaulting", "Identity proofing", "Account provisioning", "Federation"],
+      "answer": 3,
+      "why": [
+        "Password vaulting stores and controls privileged passwords. It does not let partner users log in with their home accounts.",
+        "Identity proofing checks a person's real identity before an account is created. The goal here is to avoid creating new accounts.",
+        "Account provisioning creates new accounts, which is exactly what the companies want to avoid.",
+        "Correct. Federation creates trust between organizations, so users can log in with their own company identity at a partner's service."
+      ],
+      "source": {"title": "NIST CSRC Glossary: federation", "url": "https://csrc.nist.gov/glossary"}
+    },
+    {
+      "id": "4.6-v02",
+      "obj": "4.6",
+      "set": "vault",
+      "q": "To log in, an employee types a password and then scans a fingerprint. Which two authentication factors are used?",
+      "options": ["Something you know and something you have", "Something you know and something you are", "Something you have and somewhere you are", "Something you are and something you have"],
+      "answer": 1,
+      "why": [
+        "A password is something you know, but a fingerprint is not something you have. Something you have is an object, like a phone or a token.",
+        "Correct. A password is something you know. A fingerprint is a biometric trait, which is something you are.",
+        "No device or location is used here. Somewhere you are means location, such as GPS or IP address.",
+        "The fingerprint is something you are, but the password is not something you have. A password is something you know."
+      ],
+      "source": {"title": "NIST SP 800-63B, Authentication factors", "url": "https://pages.nist.gov/800-63-3/sp800-63b.html"}
+    },
+    {
+      "id": "4.6-v03",
+      "obj": "4.6",
+      "set": "vault",
+      "q": "Every quarter, managers review the access each person on their team has. Any access that the person no longer needs for the current job is removed. Which principle do these reviews MOST directly enforce?",
+      "options": ["Federation", "Single sign-on", "Least privilege", "Identity proofing"],
+      "answer": 2,
+      "why": [
+        "Federation lets users log in with identities from a trusted partner organization. It does not remove access that is no longer needed.",
+        "Single sign-on lets a user log in once to reach many apps. It does not decide how much access a user should have.",
+        "Correct. Least privilege means each person has only the access needed for the current job. Regular access reviews find and remove extra rights.",
+        "Identity proofing checks a person's real identity before an account is created. It does not review access that already exists."
+      ],
+      "source": {"title": "NIST CSRC Glossary: least privilege", "url": "https://csrc.nist.gov/glossary"}
+    },
+    {
+      "id": "4.6-v04",
+      "obj": "4.6",
+      "set": "vault",
+      "q": "Which protocol is used to search and update a directory service that stores users and groups, usually on TCP port 389?",
+      "options": ["LDAP", "SAML", "OAuth", "RADIUS"],
+      "answer": 0,
+      "why": [
+        "Correct. LDAP (Lightweight Directory Access Protocol) reads and changes directory data, like users and groups. It uses port 389, and LDAPS (LDAP over TLS) uses port 636.",
+        "SAML sends XML assertions for web single sign-on. It does not search a directory on port 389.",
+        "OAuth gives apps access tokens for delegated authorization. It is not a directory protocol.",
+        "RADIUS gives central logins for network access and uses UDP ports 1812 and 1813. It is not used to search a directory."
+      ],
+      "source": {"title": "CompTIA SY0-701 Objectives 4.6: Single sign-on - Lightweight Directory Access Protocol (LDAP)", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.6-v05",
+      "obj": "4.6",
+      "set": "vault",
+      "q": "A company keeps shared admin passwords in a secure system. Admins must check out a password to use it, and the system changes the password automatically after it is returned. Which PAM tool is this?",
+      "options": ["Password vaulting", "Just-in-time permissions", "Single sign-on", "Identity proofing"],
+      "answer": 0,
+      "why": [
+        "Correct. Password vaulting stores privileged passwords in a secure vault, controls check-out, logs use, and can change passwords after use.",
+        "Just-in-time permissions add rights to an account only for a short time. They are not about storing and checking out shared passwords.",
+        "Single sign-on lets users log in once for many apps. It does not store or rotate shared admin passwords.",
+        "Identity proofing checks a person's identity before an account is made. It does not manage admin passwords."
+      ],
+      "source": {"title": "CompTIA SY0-701 Objectives 4.6: Privileged access management tools - Password vaulting", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.6-v06",
+      "obj": "4.6",
+      "set": "vault",
+      "q": "A company allows access to its HR app only when the user works in HR, uses a company-managed laptop, and connects from inside the country. Which access control model is this?",
+      "options": ["Mandatory access control", "Role-based access control", "Attribute-based access control", "Discretionary access control"],
+      "answer": 2,
+      "why": [
+        "Mandatory access control compares clearances with data labels. It does not combine device and location details.",
+        "Role-based access control looks only at the job role. This policy also checks the device and the location.",
+        "Correct. Attribute-based access control (ABAC) checks many attributes of the user, the device, and the situation before it allows access.",
+        "Discretionary access control lets the data owner choose who has access. Here, a central policy checks several conditions."
+      ],
+      "source": {"title": "NIST CSRC Glossary: attribute based access control", "url": "https://csrc.nist.gov/glossary"}
+    },
+    {
+      "id": "4.6-v07",
+      "obj": "4.6",
+      "set": "vault",
+      "q": "A payroll system allows logins only Monday to Friday between 7 a.m. and 7 p.m. Any login outside these hours is denied, even for valid users. Which access control is being used?",
+      "options": ["Least privilege", "Time-of-day restrictions", "Discretionary access control", "Role-based access control"],
+      "answer": 1,
+      "why": [
+        "Least privilege means giving users only the access they need for their job. It does not set allowed login hours.",
+        "Correct. Time-of-day restrictions allow or block access based on the day and the time.",
+        "Discretionary access control lets data owners decide who has access. It does not set login hours.",
+        "Role-based access control gives permissions by job role. The rule here is about time, not role."
+      ],
+      "source": {"title": "CompTIA SY0-701 Objectives 4.6: Access controls - Time-of-day restrictions", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.6-v08",
+      "obj": "4.6",
+      "set": "vault",
+      "q": "A company wants employees to sign in without passwords in a way that resists phishing. Each user will plug in a small USB device that uses the FIDO2 passwordless standard. What is this device?",
+      "options": ["Soft authentication token", "SMS one-time passcode", "Password manager", "Security key"],
+      "answer": 3,
+      "why": [
+        "A soft authentication token is an app on a phone or computer that makes one-time codes. It is not a separate USB device.",
+        "An SMS one-time passcode is a code sent by text message. It can be stolen by phishing or SIM swapping, and it is not a USB device.",
+        "A password manager stores and fills in passwords. The goal here is to remove passwords.",
+        "Correct. A security key is a hardware authenticator, often using FIDO2. It allows passwordless, phishing-resistant login."
+      ],
+      "source": {"title": "NIST SP 800-63B, Multi-factor cryptographic device authenticators", "url": "https://pages.nist.gov/800-63-3/sp800-63b.html"}
+    },
+    {
+      "id": "4.7-p01",
+      "obj": "4.7",
+      "set": "practice",
+      "q": "Which term describes connecting many automated tasks across different security tools into one coordinated workflow?",
+      "options": ["Scripting", "Orchestration", "Provisioning", "Guard rails"],
+      "answer": 1,
+      "why": [
+        "Scripting automates a single task with code. By itself, it does not coordinate many tools into one workflow.",
+        "Correct. Orchestration ties many automated tasks and tools together into one workflow, often with a SOAR (security orchestration, automation, and response) platform.",
+        "Provisioning creates accounts or resources. It is one use case of automation, not the coordination of many tasks.",
+        "Guard rails are automated controls that stop unsafe actions or settings. They do not connect many tools into one workflow."
+      ],
+      "source": {"title": "CompTIA SY0-701 Objectives 4.7: Automation and orchestration", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.7-p02",
+      "obj": "4.7",
+      "set": "practice",
+      "q": "A cloud team uses automated policies that block anyone from creating a storage bucket that is open to the public internet. Which automation use case is this?",
+      "options": ["Ticket creation", "Escalation", "Resource provisioning", "Guard rails"],
+      "answer": 3,
+      "why": [
+        "Ticket creation opens a work item when something happens. It does not block risky settings.",
+        "Escalation sends an issue to a higher level or another team. It does not stop an unsafe action.",
+        "Resource provisioning creates servers, storage, or other resources automatically. Here, the policy blocks a risky setting instead.",
+        "Correct. Guard rails are automated limits that stop people from making unsafe changes, such as making storage public."
+      ],
+      "source": {"title": "CompTIA SY0-701 Objectives 4.7: Use cases of automation and scripting - Guard rails", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.7-p03",
+      "obj": "4.7",
+      "set": "practice",
+      "q": "When HR enters a new hire into the HR system, a script automatically creates the user's account, mailbox, and group memberships. Which automation use case is this?",
+      "options": ["User provisioning", "Escalation", "Continuous integration", "Guard rails"],
+      "answer": 0,
+      "why": [
+        "Correct. User provisioning automatically creates accounts and access for new users. Automation makes it fast and consistent.",
+        "Escalation sends an issue to a higher level of support or management. No issue is being escalated here.",
+        "Continuous integration builds and tests code changes automatically. It is not about creating user accounts.",
+        "Guard rails block unsafe actions or settings. This script creates accounts; it does not block anything."
+      ],
+      "source": {"title": "CompTIA SY0-701 Objectives 4.7: Use cases of automation and scripting - User provisioning", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.7-p04",
+      "obj": "4.7",
+      "set": "practice",
+      "q": "Years ago, a team wrote quick, undocumented automation scripts to save time. Now every change to them takes extra work and often breaks something. Which automation consideration does this describe?",
+      "options": ["Workforce multiplier", "Single point of failure", "Technical debt", "Enforcing baselines"],
+      "answer": 2,
+      "why": [
+        "A workforce multiplier is a benefit: automation lets a small team do more work. This scenario describes a cost.",
+        "A single point of failure is one part whose failure stops everything. The problem here is code that is hard to change, not one failing part.",
+        "Correct. Technical debt is the future cost of quick shortcuts. Messy, undocumented scripts become hard and risky to change.",
+        "Enforcing baselines is a benefit: automation keeps systems at an approved secure configuration. It does not describe this problem."
+      ],
+      "source": {"title": "CompTIA SY0-701 Objectives 4.7: Other considerations - Technical debt", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.7-p05",
+      "obj": "4.7",
+      "set": "practice",
+      "q": "Automation lets a security team of three people handle the alert volume that used to need ten people. Which benefit does this show?",
+      "options": ["Enforcing baselines", "Employee retention", "Workforce multiplier", "Standard infrastructure configurations"],
+      "answer": 2,
+      "why": [
+        "Enforcing baselines means keeping systems at an approved configuration. It is not about doing more work with fewer people.",
+        "Employee retention means keeping staff from leaving, often by removing boring tasks. This example is about how much work each person can do.",
+        "Correct. A workforce multiplier lets a small team do the work of a much bigger team.",
+        "Standard infrastructure configurations keep systems built the same way. This example is about team capacity."
+      ],
+      "source": {"title": "CompTIA SY0-701 Objectives 4.7: Benefits - Workforce multiplier", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.7-p06",
+      "obj": "4.7",
+      "set": "practice",
+      "q": "All account changes at a company run through one orchestration server. When that server crashed, no accounts could be created or disabled for a full day. Which consideration did the company overlook?",
+      "options": ["Single point of failure", "Technical debt", "Ongoing supportability", "Employee retention"],
+      "answer": 0,
+      "why": [
+        "Correct. A single point of failure is one component whose failure stops a whole process. Critical automation needs redundancy.",
+        "Technical debt is the future cost of quick shortcuts in code. The problem here is that one server stopped everything.",
+        "Ongoing supportability is the effort to maintain and update automation over time. The outage here came from depending on one server.",
+        "Employee retention is a benefit of automation, because it removes boring work. It does not explain the outage."
+      ],
+      "source": {"title": "CompTIA SY0-701 Objectives 4.7: Other considerations - Single point of failure", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.7-p07",
+      "obj": "4.7",
+      "set": "practice",
+      "q": "A SOAR (security orchestration, automation, and response) playbook opens a help desk ticket for each low-risk alert. If a ticket is still open after four hours, the playbook pages the on-call manager. What is the paging step called?",
+      "options": ["Guard rail", "Ticket creation", "Resource provisioning", "Escalation"],
+      "answer": 3,
+      "why": [
+        "A guard rail blocks unsafe actions or settings. Paging a manager does not block anything.",
+        "Ticket creation is the first step, when the playbook opens the help desk ticket. The paging step comes later.",
+        "Resource provisioning creates servers or other resources. No resources are created here.",
+        "Correct. Escalation sends an unresolved issue to a higher level, such as a manager, after a time limit or other trigger."
+      ],
+      "source": {"title": "CompTIA SY0-701 Objectives 4.7: Use cases of automation and scripting - Escalation", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.7-p08",
+      "obj": "4.7",
+      "set": "practice",
+      "q": "A company uses scripts to build every new server from the same hardened template. Which benefit does this MOST directly provide?",
+      "options": ["Lower complexity for the operations team", "Standard infrastructure configurations", "Better retention of security analysts", "Faster escalation of open tickets"],
+      "answer": 1,
+      "why": [
+        "Automation often adds complexity, because scripts and tools must be built and maintained. Lower complexity is not its main result.",
+        "Correct. Building every server from the same template gives standard, consistent configurations. This reduces mistakes and weak settings.",
+        "Employee retention is about keeping staff by removing boring tasks. It is not the main result of using one template.",
+        "Escalation sends an issue to a higher level. Building servers from a template has nothing to do with escalation."
+      ],
+      "source": {"title": "NIST SP 800-128, Security-Focused Configuration Management (secure baseline configurations)", "url": "https://csrc.nist.gov/pubs/sp/800/128/upd1/final"}
+    },
+    {
+      "id": "4.7-v01",
+      "obj": "4.7",
+      "set": "vault",
+      "q": "An EDR (endpoint detection and response) tool finds malware on a laptop. A script then disables the user's VPN account and stops the remote desktop service on that laptop. Which automation use case is this?",
+      "options": ["Disabling services and access", "Resource provisioning", "Continuous integration and testing", "Ticket creation"],
+      "answer": 0,
+      "why": [
+        "Correct. Automation can quickly turn off access and services when a threat is found. This limits damage within seconds.",
+        "Resource provisioning creates new servers or other resources. Here, access and services are turned off.",
+        "Continuous integration and testing builds and tests code changes. It is not used to respond to malware on a laptop.",
+        "Ticket creation opens a work item for people to handle. The script here directly disables access and a service."
+      ],
+      "source": {"title": "CompTIA SY0-701 Objectives 4.7: Use cases - Enabling/disabling services and access", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.7-v02",
+      "obj": "4.7",
+      "set": "vault",
+      "q": "Developers push code several times a day. Each time, a pipeline automatically builds the code and runs security tests before the change can be merged. Which automation use case is this?",
+      "options": ["Security groups", "Escalation", "Continuous integration and testing", "Resource provisioning"],
+      "answer": 2,
+      "why": [
+        "Security groups control which systems or users can reach a resource. They do not build and test code.",
+        "Escalation sends an issue to a higher level of support. No issue is being escalated here.",
+        "Correct. Continuous integration (CI) automatically builds and tests each code change. Security tests catch problems before release.",
+        "Resource provisioning creates servers and other resources. This pipeline builds and tests code instead."
+      ],
+      "source": {"title": "CompTIA SY0-701 Objectives 4.7: Use cases - Continuous integration and testing", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.7-v03",
+      "obj": "4.7",
+      "set": "vault",
+      "q": "A SOAR platform must send commands to the firewall, the email gateway, and the ticketing system. What MOST commonly makes these connections possible?",
+      "options": ["Manual runbooks", "APIs", "Packet captures", "Security groups"],
+      "answer": 1,
+      "why": [
+        "Manual runbooks are written steps that people follow by hand. They do not let a platform send commands automatically.",
+        "Correct. APIs (application programming interfaces) let different tools talk to each other. SOAR uses them to send commands and read data.",
+        "Packet captures record network traffic for analysis. They do not connect tools together.",
+        "Security groups are rules that control network access to resources. They do not connect a SOAR platform to other tools."
+      ],
+      "source": {"title": "CompTIA SY0-701 Objectives 4.7: Use cases - Integrations and Application programming interfaces (APIs)", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.7-v04",
+      "obj": "4.7",
+      "set": "vault",
+      "q": "Before automation, analysts needed about 40 minutes to block a malicious IP address after an alert. Now a playbook blocks it in 30 seconds. Which benefit does this show?",
+      "options": ["Employee retention", "Enforcing baselines", "Scaling in a secure manner", "Reaction time"],
+      "answer": 3,
+      "why": [
+        "Employee retention means keeping staff by removing boring work. The key change here is the speed of the response.",
+        "Enforcing baselines keeps systems at an approved configuration. This example is about how fast a threat is blocked.",
+        "Scaling in a secure manner means growing systems while keeping security settings. Nothing is growing here.",
+        "Correct. Automation greatly improves reaction time, so threats are blocked in seconds instead of minutes."
+      ],
+      "source": {"title": "CompTIA SY0-701 Objectives 4.7: Benefits - Reaction time", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.7-v05",
+      "obj": "4.7",
+      "set": "vault",
+      "q": "Analysts in a SOC (security operations center) keep quitting because they spend all day closing the same false-positive alerts by hand. Automating this work MOST directly helps with which benefit?",
+      "options": ["Enforcing baselines", "Standard infrastructure configurations", "Scaling in a secure manner", "Employee retention"],
+      "answer": 3,
+      "why": [
+        "Enforcing baselines keeps systems at an approved secure configuration. It does not solve the problem of staff leaving.",
+        "Standard infrastructure configurations keep systems built the same way. The problem here is boring, repeated work.",
+        "Scaling in a secure manner means growing systems safely. The problem here is people leaving their jobs.",
+        "Correct. Automating dull, repeated tasks lets analysts do more interesting work, which helps keep them in their jobs."
+      ],
+      "source": {"title": "CompTIA SY0-701 Objectives 4.7: Benefits - Employee retention", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.7-v06",
+      "obj": "4.7",
+      "set": "vault",
+      "q": "Which of the following is a possible DRAWBACK of automation and orchestration?",
+      "options": ["Faster reaction time", "Added complexity", "Enforced baselines", "Workforce multiplier"],
+      "answer": 1,
+      "why": [
+        "Faster reaction time is a benefit, because threats are handled in seconds.",
+        "Correct. Automation adds complexity. More tools, scripts, and connections must be designed, tested, and maintained.",
+        "Enforced baselines are a benefit, because systems stay at an approved secure configuration.",
+        "A workforce multiplier is a benefit, because a small team can do much more work."
+      ],
+      "source": {"title": "CompTIA SY0-701 Objectives 4.7: Other considerations - Complexity", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.7-v07",
+      "obj": "4.7",
+      "set": "vault",
+      "q": "During a holiday sale, an online store automatically starts 50 new web servers from a hardened image and places them in the correct security groups. Which benefit does this show?",
+      "options": ["Employee retention", "Single point of failure", "Scaling in a secure manner", "Technical debt"],
+      "answer": 2,
+      "why": [
+        "Employee retention is about keeping staff by removing boring work. This example is about adding capacity safely.",
+        "A single point of failure is a risk, not a benefit. It means one part can stop the whole process.",
+        "Correct. Automation can add capacity quickly while every new server keeps the same secure settings.",
+        "Technical debt is a drawback: the future cost of quick shortcuts. It is not a benefit."
+      ],
+      "source": {"title": "CompTIA SY0-701 Objectives 4.7: Benefits - Scaling in a secure manner", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.7-v08",
+      "obj": "4.7",
+      "set": "vault",
+      "q": "The only engineer who understood the company's automation scripts has left. The remaining staff cannot fix or update the scripts. Which consideration should have been planned for?",
+      "options": ["Ongoing supportability", "Workforce multiplier", "Guard rails", "Standard infrastructure configurations"],
+      "answer": 0,
+      "why": [
+        "Correct. Ongoing supportability means planning how automation will be maintained over time, with documentation and more than one skilled person.",
+        "A workforce multiplier is a benefit that lets a small team do more. It does not address who maintains the scripts.",
+        "Guard rails are automated controls that block unsafe actions. They do not help staff maintain scripts.",
+        "Standard infrastructure configurations are a benefit that keeps systems built the same way. They do not solve the missing skills."
+      ],
+      "source": {"title": "CompTIA SY0-701 Objectives 4.7: Other considerations - Ongoing supportability", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.8-p01",
+      "obj": "4.8",
+      "set": "practice",
+      "q": "An analyst confirms that malware on a file server is spreading to other systems. The team unplugs the server from the network but has not removed the malware yet. Which incident response phase is this?",
+      "options": ["Recovery", "Eradication", "Containment", "Lessons learned"],
+      "answer": 2,
+      "why": [
+        "Recovery restores systems to normal operation after the threat is removed. The malware is still on the server.",
+        "Eradication removes the threat, such as deleting the malware. The team has not done that yet.",
+        "Correct. Containment limits the spread and damage, for example by isolating an infected system from the network.",
+        "Lessons learned happens at the end, when the team reviews the incident to improve. The incident is still active."
+      ],
+      "source": {"title": "NIST SP 800-61r2, Containment, Eradication, and Recovery", "url": "https://csrc.nist.gov/pubs/sp/800/61/r2/final"}
+    },
+    {
+      "id": "4.8-p02",
+      "obj": "4.8",
+      "set": "practice",
+      "q": "In the incident response process listed by CompTIA, which phase comes right after eradication?",
+      "options": ["Containment", "Analysis", "Lessons learned", "Recovery"],
+      "answer": 3,
+      "why": [
+        "Containment comes before eradication. You first stop the spread, then remove the threat.",
+        "Analysis comes before containment. It confirms the incident and how serious it is.",
+        "Lessons learned is the final phase. It comes after recovery.",
+        "Correct. The order is preparation, detection, analysis, containment, eradication, recovery, and lessons learned. Recovery follows eradication."
+      ],
+      "source": {"title": "CompTIA SY0-701 Objectives 4.8: Process", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.8-p03",
+      "obj": "4.8",
+      "set": "practice",
+      "q": "Department heads meet in a conference room and talk through, step by step, how they would respond to a ransomware attack. No systems are touched. What type of exercise is this?",
+      "options": ["Tabletop exercise", "Simulation", "Penetration test", "Failover test"],
+      "answer": 0,
+      "why": [
+        "Correct. A tabletop exercise is a discussion-based test of the incident response plan. People talk through the steps without using real systems.",
+        "A simulation acts out a realistic incident, and people take real actions on systems or test environments. This group only talks.",
+        "A penetration test is an authorized attack on systems to find weaknesses. It does not test the response plan by discussion.",
+        "A failover test checks that backup systems take over when the main system fails. It uses real systems, not just discussion."
+      ],
+      "source": {"title": "CompTIA SY0-701 Objectives 4.8: Testing - Tabletop exercise", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.8-p04",
+      "obj": "4.8",
+      "set": "practice",
+      "q": "Which record lists every person who handled a piece of evidence, with dates and times, so the evidence can be trusted in court?",
+      "options": ["Legal hold", "Chain of custody", "Incident response plan", "Root cause analysis"],
+      "answer": 1,
+      "why": [
+        "A legal hold is an order to keep relevant data and stop its deletion. It does not track who handled each item.",
+        "Correct. Chain of custody records who collected, handled, moved, and stored evidence, and when. A gap can make evidence unusable in court.",
+        "An incident response plan describes how the organization will handle incidents. It does not track single pieces of evidence.",
+        "Root cause analysis finds why an incident happened. It is not a record of evidence handling."
+      ],
+      "source": {"title": "NIST CSRC Glossary: chain of custody", "url": "https://csrc.nist.gov/glossary"}
+    },
+    {
+      "id": "4.8-p05",
+      "obj": "4.8",
+      "set": "practice",
+      "q": "A company expects to be sued over a data breach. Its lawyers tell IT to stop the automatic deletion of all related emails and logs. What is this called?",
+      "options": ["Legal hold", "E-discovery", "Chain of custody", "Acquisition"],
+      "answer": 0,
+      "why": [
+        "Correct. A legal hold requires an organization to keep all data related to a legal case and to stop normal deletion.",
+        "E-discovery is the process of finding and handing over electronic data for a legal case. Keeping the data from being deleted is a legal hold.",
+        "Chain of custody records who handled evidence and when. It does not stop data from being deleted.",
+        "Acquisition is making a forensic copy of evidence, such as a disk image. The lawyers asked to stop deletion, not to copy data."
+      ],
+      "source": {"title": "CompTIA SY0-701 Objectives 4.8: Digital forensics - Legal hold", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.8-p06",
+      "obj": "4.8",
+      "set": "practice",
+      "q": "No alerts have fired, but analysts believe an attacker may be hiding in the network. They search logs and endpoints for signs of a known attacker technique. What is this activity?",
+      "options": ["Root cause analysis", "Threat hunting", "Tabletop exercise", "E-discovery"],
+      "answer": 1,
+      "why": [
+        "Root cause analysis finds why a known incident happened. Here, no incident has been found yet.",
+        "Correct. Threat hunting is a proactive search for hidden threats that existing alerts and tools have missed.",
+        "A tabletop exercise is a discussion to practice the response plan. It does not search real systems.",
+        "E-discovery finds electronic data for legal cases. It is not a search for attackers."
+      ],
+      "source": {"title": "CompTIA SY0-701 Objectives 4.8: Threat hunting", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.8-p07",
+      "obj": "4.8",
+      "set": "practice",
+      "q": "After a breach, the team finds that the attacker got in because a VPN appliance was missing a security patch released six months earlier. Which activity found this underlying cause?",
+      "options": ["Threat hunting", "Containment", "E-discovery", "Root cause analysis"],
+      "answer": 3,
+      "why": [
+        "Threat hunting searches for hidden attackers before an alert fires. It is not mainly about explaining why a known breach happened.",
+        "Containment stops the incident from spreading. It does not explain why the incident happened.",
+        "E-discovery finds electronic data for legal cases. It is not used to find the technical cause of a breach.",
+        "Correct. Root cause analysis finds the main reason an incident happened, so it can be fixed and does not happen again."
+      ],
+      "source": {"title": "CompTIA SY0-701 Objectives 4.8: Root cause analysis", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.8-p08",
+      "obj": "4.8",
+      "set": "practice",
+      "q": "During forensic acquisition, which source should be collected FIRST because it is the most volatile?",
+      "options": ["Data on the hard drive", "Offsite backup tapes", "System memory (RAM)", "Logs on a remote server"],
+      "answer": 2,
+      "why": [
+        "Hard drive data stays when power is lost, so it is less volatile than memory. Collect it after RAM.",
+        "Backup tapes are among the least volatile sources. They can be collected last.",
+        "Correct. RAM (random access memory) loses its data when the system is turned off. Collect the most volatile data first.",
+        "Remote logs are stored on disk and change slowly. They are less volatile than memory."
+      ],
+      "source": {"title": "NIST SP 800-86, Guide to Integrating Forensic Techniques (order of volatility)", "url": "https://csrc.nist.gov/pubs/sp/800/86/final"}
+    },
+    {
+      "id": "4.8-v01",
+      "obj": "4.8",
+      "set": "vault",
+      "q": "A SIEM (security information and event management) alert shows many failed logins and then one success on an admin account. An analyst reviews the logs to confirm whether this is a real incident and how serious it is. Which phase is this?",
+      "options": ["Preparation", "Analysis", "Containment", "Recovery"],
+      "answer": 1,
+      "why": [
+        "Preparation happens before any incident, for example building the team and tools. Here, an alert is already being reviewed.",
+        "Correct. In analysis, the team checks the alert, confirms it is a real incident, and judges its scope and impact.",
+        "Containment limits damage, such as disabling the account. The analyst is still confirming the incident.",
+        "Recovery restores normal operations after the threat is removed. The incident is not even confirmed yet."
+      ],
+      "source": {"title": "NIST SP 800-61r2, Detection and Analysis", "url": "https://csrc.nist.gov/pubs/sp/800/61/r2/final"}
+    },
+    {
+      "id": "4.8-v02",
+      "obj": "4.8",
+      "set": "vault",
+      "q": "Building an incident response team, buying forensic tools, and writing the incident response plan all belong to which phase?",
+      "options": ["Preparation", "Detection", "Eradication", "Lessons learned"],
+      "answer": 0,
+      "why": [
+        "Correct. Preparation gets people, tools, and plans ready before an incident happens.",
+        "Detection is noticing that an incident may be happening, for example through alerts. It does not build the team or plan.",
+        "Eradication removes the threat during an incident. It does not prepare tools in advance.",
+        "Lessons learned reviews a finished incident to improve. Building the first team and plan happens in preparation."
+      ],
+      "source": {"title": "NIST SP 800-61r2, Preparation", "url": "https://csrc.nist.gov/pubs/sp/800/61/r2/final"}
+    },
+    {
+      "id": "4.8-v03",
+      "obj": "4.8",
+      "set": "vault",
+      "q": "The security team runs a realistic fake ransomware attack in a test environment. Responders must detect it and take real actions in real time. What type of test is this?",
+      "options": ["Tabletop exercise", "Root cause analysis", "Lessons learned meeting", "Simulation"],
+      "answer": 3,
+      "why": [
+        "A tabletop exercise is a discussion only. People talk through the steps without taking real actions.",
+        "Root cause analysis finds why a real incident happened. It is not a test of the team.",
+        "A lessons learned meeting reviews a real incident after it ends. It is not a live test.",
+        "Correct. A simulation acts out a realistic incident so responders practice real actions under time pressure."
+      ],
+      "source": {"title": "CompTIA SY0-701 Objectives 4.8: Testing - Simulation", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.8-v04",
+      "obj": "4.8",
+      "set": "vault",
+      "q": "After isolating infected PCs, the team deletes the malware, removes the attacker's backdoor accounts, and patches the exploited flaw. Which phase is this?",
+      "options": ["Containment", "Recovery", "Eradication", "Detection"],
+      "answer": 2,
+      "why": [
+        "Containment isolates systems to stop the spread. That already happened before these steps.",
+        "Recovery restores systems to normal use, for example from clean backups. It comes after the threat is removed.",
+        "Correct. Eradication removes the threat and its causes, such as malware, attacker accounts, and the exploited weakness.",
+        "Detection is noticing a possible incident. The team is well past that point."
+      ],
+      "source": {"title": "NIST SP 800-61r2, Containment, Eradication, and Recovery", "url": "https://csrc.nist.gov/pubs/sp/800/61/r2/final"}
+    },
+    {
+      "id": "4.8-v05",
+      "obj": "4.8",
+      "set": "vault",
+      "q": "A court orders a company to find and hand over all electronic records about a contract dispute. What is this process called?",
+      "options": ["Chain of custody", "Legal hold", "Threat hunting", "E-discovery"],
+      "answer": 3,
+      "why": [
+        "Chain of custody records who handled evidence and when. It is not the process of finding and handing over records.",
+        "A legal hold keeps relevant data from being deleted. Finding and handing over the data is e-discovery.",
+        "Threat hunting searches for hidden attackers in a network. It is not a legal process.",
+        "Correct. E-discovery (electronic discovery) is finding, collecting, and producing electronic data for a legal case."
+      ],
+      "source": {"title": "CompTIA SY0-701 Objectives 4.8: Digital forensics - E-discovery", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.8-v06",
+      "obj": "4.8",
+      "set": "vault",
+      "q": "A forensic analyst makes a bit-by-bit image of a seized drive using a write blocker. Then the analyst hashes the original and the copy and confirms the hashes match. Which forensic goal does this MOST directly support?",
+      "options": ["Legal hold", "E-discovery", "Preservation", "Forensic reporting"],
+      "answer": 2,
+      "why": [
+        "A legal hold stops normal deletion of data for a legal case. It is not about proving a copy is unchanged.",
+        "E-discovery finds and hands over electronic data for legal cases. The hash check here protects evidence integrity.",
+        "Correct. Preservation keeps evidence unchanged. A write blocker prevents changes, and matching hashes prove the copy is exact.",
+        "Forensic reporting documents the findings of the investigation. It comes after the evidence is collected and analyzed."
+      ],
+      "source": {"title": "NIST SP 800-86, Guide to Integrating Forensic Techniques (data integrity)", "url": "https://csrc.nist.gov/pubs/sp/800/86/final"}
+    },
+    {
+      "id": "4.8-v07",
+      "obj": "4.8",
+      "set": "vault",
+      "q": "Two weeks after an incident is closed, the team meets to discuss what went well, what went wrong, and how to improve the response plan. Which phase is this?",
+      "options": ["Lessons learned", "Recovery", "Preparation", "Analysis"],
+      "answer": 0,
+      "why": [
+        "Correct. Lessons learned is the final phase. The team reviews the incident and updates plans and controls to improve.",
+        "Recovery restores systems to normal operation. It happens before the incident is closed.",
+        "Preparation builds the team, tools, and plan ahead of time. The review meeting itself is lessons learned, even though it improves preparation.",
+        "Analysis confirms and scopes an incident while it is happening. This meeting happens after the incident is closed."
+      ],
+      "source": {"title": "NIST SP 800-61r2, Post-Incident Activity (lessons learned)", "url": "https://csrc.nist.gov/pubs/sp/800/61/r2/final"}
+    },
+    {
+      "id": "4.8-v08",
+      "obj": "4.8",
+      "set": "vault",
+      "q": "Which digital forensics activity creates a copy of evidence, such as a disk image or memory dump, from a suspect system?",
+      "options": ["Reporting", "Acquisition", "Legal hold", "E-discovery"],
+      "answer": 1,
+      "why": [
+        "Reporting documents what was found in the investigation. It does not create copies of evidence.",
+        "Correct. Acquisition is collecting evidence, such as imaging a drive or dumping memory, in a forensically sound way.",
+        "A legal hold stops normal deletion of data for a legal case. It does not create forensic images.",
+        "E-discovery finds and hands over electronic data for legal cases. Making a forensic image of a system is acquisition."
+      ],
+      "source": {"title": "NIST SP 800-86, Guide to Integrating Forensic Techniques (data collection)", "url": "https://csrc.nist.gov/pubs/sp/800/86/final"}
+    },
+    {
+      "id": "4.9-p01",
+      "obj": "4.9",
+      "set": "practice",
+      "q": "An analyst wants to know if a workstation connected to a suspicious IP address on TCP port 4444 last night, and whether the connection was allowed or blocked. Which data source is BEST?",
+      "options": ["Firewall logs", "Vulnerability scans", "Application logs", "Dashboards"],
+      "answer": 0,
+      "why": [
+        "Correct. Firewall logs record connections with source, destination, port, and whether each one was allowed or blocked.",
+        "Vulnerability scans list weaknesses on systems. They do not record past connections.",
+        "Application logs record events inside an app, such as errors or user actions. They do not show all network connections from a workstation.",
+        "Dashboards show summaries and trends. To see a single connection and its result, the analyst needs the raw firewall log."
+      ],
+      "source": {"title": "NIST SP 800-92, Guide to Computer Security Log Management (firewall logs)", "url": "https://csrc.nist.gov/pubs/sp/800/92/final"}
+    },
+    {
+      "id": "4.9-p02",
+      "obj": "4.9",
+      "set": "practice",
+      "q": "An investigator studies an email's headers to see the sending server, the time it was sent, and the path it took. What type of data is the investigator using?",
+      "options": ["Packet capture", "Metadata", "Vulnerability scan", "IPS/IDS log"],
+      "answer": 1,
+      "why": [
+        "A packet capture records full network traffic. Email headers are stored with the message itself.",
+        "Correct. Metadata is data about other data. Email headers describe the message: who sent it, when, and through which servers.",
+        "A vulnerability scan finds weaknesses on systems. It does not describe an email.",
+        "An IPS/IDS (intrusion prevention or detection system) log records suspicious network traffic. It is not the email's own header data."
+      ],
+      "source": {"title": "NIST CSRC Glossary: metadata", "url": "https://csrc.nist.gov/glossary"}
+    },
+    {
+      "id": "4.9-p03",
+      "obj": "4.9",
+      "set": "practice",
+      "q": "A network sensor was recording all traffic during a suspicious session. The analyst needs to see the full payload to learn exactly what data left the network. Which source should the analyst review?",
+      "options": ["Firewall logs", "Automated reports", "Packet captures", "Endpoint logs"],
+      "answer": 2,
+      "why": [
+        "Firewall logs show connection details, such as IP addresses and ports. They do not store the content of the data sent.",
+        "Automated reports summarize events on a schedule. They do not contain full traffic content.",
+        "Correct. Packet captures store full network packets, including the payload, so the analyst can see what was sent.",
+        "Endpoint logs show activity on a host, such as processes and logins. They do not hold the full network payload."
+      ],
+      "source": {"title": "NIST SP 800-86, Guide to Integrating Forensic Techniques (network traffic data)", "url": "https://csrc.nist.gov/pubs/sp/800/86/final"}
+    },
+    {
+      "id": "4.9-p04",
+      "obj": "4.9",
+      "set": "practice",
+      "q": "Which data source records that network traffic matched a known attack signature, such as an SQL injection pattern, and whether the traffic was blocked?",
+      "options": ["DHCP server logs", "File metadata", "Vulnerability scans", "IPS/IDS logs"],
+      "answer": 3,
+      "why": [
+        "DHCP (Dynamic Host Configuration Protocol) logs show which IP address was given to which device. They do not detect attacks.",
+        "File metadata describes a file, such as its author and dates. It does not record network attacks.",
+        "Vulnerability scans find weaknesses that could be attacked. They do not record live attack traffic.",
+        "Correct. An IPS/IDS (intrusion prevention or detection system) compares traffic to attack signatures. Its logs show matches and whether traffic was blocked."
+      ],
+      "source": {"title": "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems", "url": "https://csrc.nist.gov/pubs/sp/800/94/final"}
+    },
+    {
+      "id": "4.9-p05",
+      "obj": "4.9",
+      "set": "practice",
+      "q": "An analyst suspects someone logged in to a Windows server at 2 a.m. with a stolen admin account. Where should the analyst look for the logon events, such as event ID 4624?",
+      "options": ["Firewall logs", "Vulnerability scan results", "Packet captures", "OS-specific security logs"],
+      "answer": 3,
+      "why": [
+        "Firewall logs show network connections that were allowed or blocked. They do not record Windows account logons.",
+        "Vulnerability scan results list weaknesses. They do not show who logged in.",
+        "Packet captures record network traffic. Logon records with event IDs are kept by the operating system.",
+        "Correct. The Windows Security log is an OS-specific security log. It records successful logons (event ID 4624) and failed logons (event ID 4625)."
+      ],
+      "source": {"title": "NIST SP 800-92, Guide to Computer Security Log Management (operating system logs)", "url": "https://csrc.nist.gov/pubs/sp/800/92/final"}
+    },
+    {
+      "id": "4.9-p06",
+      "obj": "4.9",
+      "set": "practice",
+      "q": "During an investigation, the team wants to know if the breached web server had known, unpatched weaknesses that an attacker could have used. Which data source helps MOST?",
+      "options": ["Email header metadata", "DNS query logs", "Vulnerability scans", "Packet captures"],
+      "answer": 2,
+      "why": [
+        "Email header metadata shows how a message was sent. It does not show weaknesses on a web server.",
+        "DNS (Domain Name System) query logs show which domain names were looked up. They do not list missing patches.",
+        "Correct. Vulnerability scans list known weaknesses, such as missing patches, so the team can see how the attacker may have gotten in.",
+        "Packet captures record traffic. They may show an attack, but they do not list all known weaknesses on the server."
+      ],
+      "source": {"title": "NIST SP 800-115, Technical Guide to Information Security Testing (vulnerability scanning)", "url": "https://csrc.nist.gov/pubs/sp/800/115/final"}
+    },
+    {
+      "id": "4.9-p07",
+      "obj": "4.9",
+      "set": "practice",
+      "q": "A SOC manager wants one screen that shows live alert counts, the most-attacked hosts, and trends over time. What is this?",
+      "options": ["Packet capture", "Dashboard", "Syslog server", "File metadata"],
+      "answer": 1,
+      "why": [
+        "A packet capture holds raw network traffic. It is not a visual summary.",
+        "Correct. A dashboard shows key data in charts and counts on one screen, often updated live.",
+        "A syslog server collects log messages from many devices. It stores logs, but it is not a visual summary screen.",
+        "File metadata describes a file, such as its dates and author. It does not show live alert trends."
+      ],
+      "source": {"title": "CompTIA SY0-701 Objectives 4.9: Data sources - Dashboards", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.9-p08",
+      "obj": "4.9",
+      "set": "practice",
+      "q": "A web app shows errors after a user typed odd characters into its search box. The analyst wants to see the exact requests the app received and the errors it returned. Which source is BEST?",
+      "options": ["Application logs", "Firewall logs", "Network logs", "Vulnerability scans"],
+      "answer": 0,
+      "why": [
+        "Correct. Application logs record what the app did, including requests, inputs, and errors.",
+        "Firewall logs show which connections were allowed or blocked. They do not record the app's errors.",
+        "Network logs, such as router or flow logs, show traffic details. They do not show the app's internal errors.",
+        "Vulnerability scans list weaknesses. They do not record what happened during this user's session."
+      ],
+      "source": {"title": "OWASP Cheat Sheet Series: Logging Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/"}
+    },
+    {
+      "id": "4.9-v01",
+      "obj": "4.9",
+      "set": "vault",
+      "q": "An analyst wants to see which processes started on a laptop, which files they changed, and which USB devices were plugged in. Which data source is BEST?",
+      "options": ["Firewall logs", "IPS/IDS logs", "Network logs", "Endpoint logs"],
+      "answer": 3,
+      "why": [
+        "Firewall logs show network connections. They do not show processes or USB devices on a laptop.",
+        "IPS/IDS logs show suspicious network traffic. They do not track process and file activity on a host.",
+        "Network logs come from devices like routers and switches. They do not see what happens inside a laptop.",
+        "Correct. Endpoint logs, for example from an EDR (endpoint detection and response) agent, record processes, file changes, and devices on the host."
+      ],
+      "source": {"title": "NIST SP 800-92, Guide to Computer Security Log Management (host-based logs)", "url": "https://csrc.nist.gov/pubs/sp/800/92/final"}
+    },
+    {
+      "id": "4.9-v02",
+      "obj": "4.9",
+      "set": "vault",
+      "q": "Several hosts may have contacted a malware command-and-control domain. The analyst wants to find which hosts looked up that domain name. Which source is BEST?",
+      "options": ["DNS query logs", "Vulnerability scans", "Application logs", "Dashboards"],
+      "answer": 0,
+      "why": [
+        "Correct. DNS (Domain Name System) query logs show which device asked for which domain name, and when.",
+        "Vulnerability scans show weaknesses on systems. They do not show domain lookups.",
+        "Application logs record events inside one app. They do not usually show every host's domain lookups.",
+        "Dashboards show summaries. The analyst needs the detailed DNS records to find each host."
+      ],
+      "source": {"title": "NIST SP 800-92, Guide to Computer Security Log Management (network logs)", "url": "https://csrc.nist.gov/pubs/sp/800/92/final"}
+    },
+    {
+      "id": "4.9-v03",
+      "obj": "4.9",
+      "set": "vault",
+      "q": "Every Monday morning, a security tool emails the compliance team a summary of failed logins and policy violations from the past week. No analyst has to create it. What is this data source?",
+      "options": ["Packet capture", "Automated report", "Live dashboard", "Vulnerability scan"],
+      "answer": 1,
+      "why": [
+        "A packet capture records raw network traffic. It is not a scheduled summary.",
+        "Correct. An automated report is created and sent on a schedule without manual work. It summarizes events for review.",
+        "A live dashboard shows data on a screen in real time. This summary is created and emailed once a week.",
+        "A vulnerability scan finds weaknesses on systems. It does not summarize failed logins."
+      ],
+      "source": {"title": "CompTIA SY0-701 Objectives 4.9: Data sources - Automated reports", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "4.9-v04",
+      "obj": "4.9",
+      "set": "vault",
+      "q": "An investigator needs to know when a leaked document was created and last changed, and which user account wrote it. What should be examined?",
+      "options": ["Firewall logs", "IPS/IDS logs", "File metadata", "Packet captures"],
+      "answer": 2,
+      "why": [
+        "Firewall logs show network connections. They do not store a document's author or dates.",
+        "IPS/IDS logs show suspicious network traffic. They do not describe a document.",
+        "Correct. File metadata is data about the file, such as its author, creation date, and last modified date.",
+        "Packet captures record network traffic. They do not hold the author and dates of a file stored on a system."
+      ],
+      "source": {"title": "NIST CSRC Glossary: metadata", "url": "https://csrc.nist.gov/glossary"}
+    },
+    {
+      "id": "4.9-v05",
+      "obj": "4.9",
+      "set": "vault",
+      "q": "A firewall log shows this line repeated 2,000 times in five minutes: DENY TCP 203.0.113.50:51123 -> 10.0.0.5:3389. What does this MOST likely show?",
+      "options": ["Successful remote desktop logins from the internet", "Blocked attempts to reach RDP on an internal host", "Data leaving the network over a web connection", "Normal DNS lookups from an internal server"],
+      "answer": 1,
+      "why": [
+        "The action is DENY, so the connections were blocked. No login succeeded.",
+        "Correct. Port 3389 is RDP (Remote Desktop Protocol). An outside address tried many times to reach an internal host, and the firewall denied it.",
+        "Web traffic usually uses ports 80 or 443, and this traffic is coming in, not going out. This is not data leaving the network.",
+        "DNS uses port 53, not 3389. Also, this traffic comes from outside the network."
+      ],
+      "source": {"title": "NIST SP 800-92, Guide to Computer Security Log Management (firewall logs)", "url": "https://csrc.nist.gov/pubs/sp/800/92/final"}
+    },
+    {
+      "id": "4.9-v06",
+      "obj": "4.9",
+      "set": "vault",
+      "q": "An IDS alert says a host sent a known exploit to a server, but the analyst thinks it may be a false positive. The IDS also saved the full packets from that session. Which source would BEST confirm what was actually sent?",
+      "options": ["Dashboards", "Vulnerability scans", "Automated reports", "Packet captures"],
+      "answer": 3,
+      "why": [
+        "Dashboards show summaries of alerts. They do not show the real traffic content needed to check one alert.",
+        "Vulnerability scans show weaknesses on systems. They cannot show what a host sent.",
+        "Automated reports summarize events on a schedule. They do not contain the actual packets.",
+        "Correct. Packet captures contain the real traffic, so the analyst can check if the exploit was really sent."
+      ],
+      "source": {"title": "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems", "url": "https://csrc.nist.gov/pubs/sp/800/94/final"}
+    },
+    {
+      "id": "4.9-v07",
+      "obj": "4.9",
+      "set": "vault",
+      "q": "An analyst must find which user accounts connected through the company's remote access VPN last weekend, from which public IP addresses, and for how long. Which data source is BEST?",
+      "options": ["Full packet captures", "Web application logs", "VPN concentrator logs", "Vulnerability scan results"],
+      "answer": 2,
+      "why": [
+        "Full packet captures take a lot of space, and VPN traffic is encrypted. They are a poor way to list who connected and for how long.",
+        "Web application logs record requests to one web app. They do not record VPN sessions.",
+        "Correct. VPN concentrator logs are network logs. They record each remote access session: the user account, the public IP address, and the start and end times.",
+        "Vulnerability scan results list weaknesses on systems. They do not record who connected."
+      ],
+      "source": {"title": "NIST SP 800-92, Guide to Computer Security Log Management (remote access software logs)", "url": "https://csrc.nist.gov/pubs/sp/800/92/final"}
+    },
+    {
+      "id": "4.9-v08",
+      "obj": "4.9",
+      "set": "vault",
+      "q": "An analyst suspects that someone used the sudo command on a Linux server last night to get root (admin) rights. Which data source BEST shows when this happened and which account did it?",
+      "options": ["OS-specific security logs", "Network flow logs", "DHCP server logs", "Vulnerability scan results"],
+      "answer": 0,
+      "why": [
+        "Correct. Linux records sudo use and logins in its own security logs, such as /var/log/auth.log or /var/log/secure. These are OS-specific security logs.",
+        "Network flow logs show which hosts talked and how much data moved. They do not record commands run on a server.",
+        "DHCP (Dynamic Host Configuration Protocol) server logs show which IP address each device received. They do not record the use of admin rights.",
+        "Vulnerability scan results list weaknesses on a system. They do not record who used admin rights or when."
+      ],
+      "source": {"title": "NIST SP 800-92, Guide to Computer Security Log Management (operating system logs)", "url": "https://csrc.nist.gov/pubs/sp/800/92/final"}
+    }
+  ]
+}

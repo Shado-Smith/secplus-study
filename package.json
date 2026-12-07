@@ -1,0 +1,7 @@
+{
+  "name": "secplus-study",
+  "private": true,
+  "type": "module",
+  "description": "Static PWA. No build step. package.json only lets Node run the tests in tools/.",
+  "scripts": { "test": "node tools/test-core.mjs && node tools/test-sync.mjs && python3 -I tools/validate.py data/questions/*.json" }
+}

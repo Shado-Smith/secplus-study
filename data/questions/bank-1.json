@@ -1,0 +1,781 @@
+{
+  "domain": "2",
+  "concepts": [
+    {
+      "obj": "2.1",
+      "title": "Who attacks, and why",
+      "points": [
+        "**Nation-state** actors have the most money and skill. They want long, hidden access (an **APT**) for **espionage** or **war**.",
+        "**Organized crime** wants **financial gain** through ransomware, fraud, **blackmail**, and **data exfiltration** (stealing data to sell).",
+        "**Hacktivists** act on **philosophical/political beliefs**. **Unskilled attackers** use tools made by others, often for **disruption/chaos**. **Ethical** hackers find flaws to get them fixed.",
+        "**Insider threats** misuse access they already have, often for **revenge** or money. **Shadow IT** is staff using unapproved tech: usually not malicious, but risky.",
+        "Compare actors by **internal/external**, **resources/funding**, and **level of sophistication/capability**."
+      ],
+      "example": "A government-backed group hides in an energy company's network for two years, quietly copying designs. Big budget, high skill, goal of espionage: a nation-state APT.",
+      "terms": [["APT", "Advanced persistent threat"], ["IT", "Information technology (as in shadow IT)"]]
+    },
+    {
+      "obj": "2.2",
+      "title": "How attacks get in",
+      "points": [
+        "**Message-based** vectors are email, **SMS**, and **IM**. Attacks also hide in **files** and **images**, or arrive by **voice call** or **removable device** (USB drive).",
+        "Weak spots: **vulnerable software** (**client-based** or **agentless**), **unsupported systems**, **unsecure networks** (wireless, wired, Bluetooth), **open service ports**, and **default credentials**.",
+        "**Supply chain**: attackers come in through trusted **MSPs**, vendors, and suppliers.",
+        "Human vectors: **phishing**, **vishing** (voice), **smishing** (SMS), **pretexting**, **impersonation**, **BEC**, and **misinformation/disinformation**.",
+        "Web tricks: **watering hole** (infect a site the targets visit), **brand impersonation**, and **typosquatting** (look-alike domain names)."
+      ],
+      "example": "An attacker registers 'examp1ebank.com' (a 1 instead of an l) and emails customers a fake login page. That is typosquatting, brand impersonation, and phishing together.",
+      "terms": [["SMS", "Short Message Service (text messages)"], ["IM", "Instant messaging"], ["MSP", "Managed service provider"], ["BEC", "Business email compromise"], ["USB", "Universal Serial Bus"]]
+    },
+    {
+      "obj": "2.3",
+      "title": "Where weaknesses hide",
+      "points": [
+        "**Application**: **buffer overflow** (too much data for a memory area), **memory injection**, **race conditions** (**TOC/TOU**), and **malicious updates**. **OS-based** flaws are similar.",
+        "**Web-based**: **SQLi** sends database commands through input fields. **XSS** puts scripts in a site that run in visitors' browsers.",
+        "**Hardware**: **firmware** flaws, and **end-of-life** or **legacy** devices with no patches. **Virtualization**: **VM escape** and **resource reuse**.",
+        "**Mobile**: **side loading** (apps from outside the official store) and **jailbreaking** (removing the OS limits).",
+        "Also: **misconfiguration**, **cryptographic** weaknesses, **cloud-specific** issues, **supply chain** providers, and **zero-day** flaws with no patch yet."
+      ],
+      "example": "A login form sends ' OR 1=1 -- straight to the database, and the attacker logs in with no password. That is SQL injection. Parameterized queries prevent it.",
+      "terms": [["SQLi", "Structured Query Language injection"], ["XSS", "Cross-site scripting"], ["TOC/TOU", "Time-of-check / time-of-use"], ["VM", "Virtual machine"], ["OS", "Operating system"]]
+    }
+  ],
+  "questions": [
+    {
+      "id": "2.1-p01",
+      "obj": "2.1",
+      "set": "practice",
+      "q": "Which threat actor usually has the most money and skill, and is most often linked to advanced persistent threats (APTs)?",
+      "options": ["Hacktivist", "Nation-state", "Unskilled attacker", "Shadow IT"],
+      "answer": 1,
+      "why": [
+        "Hacktivists attack for political or social causes. They rarely have the funding to stay hidden in a network for years.",
+        "Correct. Nation-state actors are backed by governments, so they have large budgets and high skill. They run long, hidden APT campaigns.",
+        "Unskilled attackers use tools made by other people. They have little money and little skill.",
+        "Shadow IT is staff using technology without IT approval. It is a risk, but it is not a skilled, funded attacker."
+      ],
+      "source": {"title": "NIST CSRC Glossary: advanced persistent threat", "url": "https://csrc.nist.gov/glossary"}
+    },
+    {
+      "id": "2.1-p02",
+      "obj": "2.1",
+      "set": "practice",
+      "q": "A group changes a cosmetics company's home page to show messages against animal testing. They do not ask for money. Which threat actor is MOST likely responsible?",
+      "options": ["Organized crime", "Nation-state", "Insider threat", "Hacktivist"],
+      "answer": 3,
+      "why": [
+        "Organized crime wants money. This group asked for nothing.",
+        "Nation-states usually want secret, long-term access, not a public protest message.",
+        "An insider threat is a person with authorized access. Nothing here shows the attackers work for the company.",
+        "Correct. Hacktivists attack to promote a political or social cause, often by defacing websites."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 2.1: Threat actors - Hacktivist", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "2.1-p03",
+      "obj": "2.1",
+      "set": "practice",
+      "q": "The marketing team starts using a free online file-sharing service without asking IT, and uploads customer lists to it. What does this BEST describe?",
+      "options": ["Shadow IT", "Hacktivist", "Unskilled attacker", "Organized crime"],
+      "answer": 0,
+      "why": [
+        "Correct. Shadow IT is when staff use apps or services that IT has not approved. IT cannot protect what it does not know about.",
+        "A hacktivist attacks for a political or social cause. The marketing team is not attacking anyone.",
+        "An unskilled attacker runs ready-made attack tools. The team is just using an unapproved service.",
+        "Organized crime is a criminal group that wants money. This is staff using unapproved technology."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 2.1: Threat actors - Shadow IT", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "2.1-p04",
+      "obj": "2.1",
+      "set": "practice",
+      "q": "What is the MAIN motivation of most organized crime groups?",
+      "options": ["Philosophical beliefs", "Espionage", "Financial gain", "Revenge"],
+      "answer": 2,
+      "why": [
+        "Philosophical or political beliefs drive hacktivists, not crime groups.",
+        "Espionage (spying) is the main goal of nation-state actors.",
+        "Correct. Organized crime groups attack to make money, for example with ransomware, fraud, or selling stolen data.",
+        "Revenge usually drives one angry person, such as an unhappy employee."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 2.1: Motivations - Financial gain", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "2.1-p05",
+      "obj": "2.1",
+      "set": "practice",
+      "q": "Which threat actor has little technical skill and mostly runs attack tools and scripts that other people created?",
+      "options": ["Nation-state", "Organized crime", "Unskilled attacker", "Insider threat"],
+      "answer": 2,
+      "why": [
+        "Nation-states have high skill and often build their own custom tools.",
+        "Organized crime groups are well funded and often skilled. They can buy or build strong tools.",
+        "Correct. An unskilled attacker uses ready-made tools without really understanding how they work.",
+        "An insider threat is defined by having authorized access, not by skill level."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 2.1: Threat actors - Unskilled attacker", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "2.1-p06",
+      "obj": "2.1",
+      "set": "practice",
+      "q": "An employee is angry about not getting a promotion. Before leaving the company, the employee deletes important project files. Which motivation BEST fits?",
+      "options": ["Espionage", "Revenge", "War", "Ethical"],
+      "answer": 1,
+      "why": [
+        "Espionage is secret spying to collect information. The employee destroyed files instead.",
+        "Correct. The employee wanted to hurt the company because of a personal grudge. That is revenge.",
+        "War describes attacks between countries in a conflict, not one person's anger.",
+        "Ethical motivation means trying to help, such as reporting a flaw. Deleting files causes harm."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 2.1: Motivations - Revenge", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "2.1-p07",
+      "obj": "2.1",
+      "set": "practice",
+      "q": "When comparing threat actors, which attribute tells you whether the actor already has authorized access inside the organization?",
+      "options": ["Level of sophistication", "Resources/funding", "Motivation", "Internal/external"],
+      "answer": 3,
+      "why": [
+        "Level of sophistication describes how skilled the actor is, not where the actor is.",
+        "Resources/funding describes how much money and time the actor has.",
+        "Motivation explains why the actor attacks, not whether the actor has access.",
+        "Correct. Internal actors, like employees, already have access. External actors must break in from outside."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 2.1: Attributes of actors - Internal/external", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "2.1-p08",
+      "obj": "2.1",
+      "set": "practice",
+      "q": "A security researcher finds a flaw in a popular app. The researcher privately tells the vendor so it can be fixed, and asks for nothing in return. Which motivation is this?",
+      "options": ["Ethical", "Blackmail", "Disruption/chaos", "Data exfiltration"],
+      "answer": 0,
+      "why": [
+        "Correct. The researcher acts to improve security and protect users. That is an ethical motivation.",
+        "Blackmail means threatening harm unless the victim pays or obeys. The researcher asked for nothing.",
+        "Disruption/chaos means wanting to break things or cause trouble. The researcher helped fix the problem.",
+        "Data exfiltration means stealing data out of a system. No data was taken."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 2.1: Motivations - Ethical", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "2.1-v01",
+      "obj": "2.1",
+      "set": "vault",
+      "q": "During an armed conflict between two countries, hackers shut down the power grid control systems in one of them. Which motivation BEST describes this attack?",
+      "options": ["Blackmail", "Revenge", "War", "Financial gain"],
+      "answer": 2,
+      "why": [
+        "Blackmail needs a demand, such as 'pay or we leak this'. No demand was made.",
+        "Revenge is a personal grudge, usually held by one person or a small group.",
+        "Correct. Attacking another country's critical systems as part of a conflict is cyber warfare.",
+        "Nothing in this attack earns the hackers money."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 2.1: Motivations - War", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "2.1-v02",
+      "obj": "2.1",
+      "set": "vault",
+      "q": "Attackers steal a CEO's private emails. They tell the CEO they will publish the emails unless the CEO does what they ask. Which motivation is this?",
+      "options": ["Blackmail", "Espionage", "Ethical", "War"],
+      "answer": 0,
+      "why": [
+        "Correct. Blackmail is threatening to expose damaging information unless the victim gives the attacker what they want.",
+        "Espionage is secret spying. These attackers openly made a threat.",
+        "Ethical motivation is about helping, such as reporting flaws. Threatening someone is not ethical.",
+        "War is a conflict between countries. This is a threat against one person."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 2.1: Motivations - Blackmail", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "2.1-v03",
+      "obj": "2.1",
+      "set": "vault",
+      "q": "Which motivation describes an attacker's goal of copying sensitive data out of a network to a place the attacker controls?",
+      "options": ["Service disruption", "Revenge", "Philosophical beliefs", "Data exfiltration"],
+      "answer": 3,
+      "why": [
+        "Service disruption means stopping a system from working, not stealing data from it.",
+        "Revenge is a reason to attack (a grudge). It does not describe moving data out.",
+        "Philosophical beliefs are a cause the attacker supports. They do not describe stealing data.",
+        "Correct. Data exfiltration is the unauthorized transfer of data out of a system."
+      ],
+      "source": {"title": "NIST CSRC Glossary: exfiltration", "url": "https://csrc.nist.gov/glossary"}
+    },
+    {
+      "id": "2.1-v04",
+      "obj": "2.1",
+      "set": "vault",
+      "q": "A threat report says one group 'has a government budget and can keep an operation running for years.' Which threat actor attribute is the report describing?",
+      "options": ["Internal/external", "Resources/funding", "Level of sophistication", "Motivation"],
+      "answer": 1,
+      "why": [
+        "Internal/external describes whether the actor is inside or outside the organization.",
+        "Correct. Resources/funding is how much money, people, and time an actor can spend on attacks.",
+        "Level of sophistication describes skill. The report talks about money and time.",
+        "Motivation is why the actor attacks. The report describes what the actor can afford."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 2.1: Attributes of actors - Resources/funding", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "2.1-v05",
+      "obj": "2.1",
+      "set": "vault",
+      "q": "A database administrator uses their normal work access to copy customer records, then sells them online. Which threat actor is this?",
+      "options": ["Insider threat", "Hacktivist", "Nation-state", "Shadow IT"],
+      "answer": 0,
+      "why": [
+        "Correct. An insider threat is a person who misuses access they were given, such as an employee or contractor.",
+        "A hacktivist attacks for a cause. This person stole data to make money.",
+        "A nation-state is a government-backed group. This is one employee acting alone.",
+        "Shadow IT is using unapproved technology, usually without bad intent. This was deliberate theft."
+      ],
+      "source": {"title": "NIST CSRC Glossary: insider threat", "url": "https://csrc.nist.gov/glossary"}
+    },
+    {
+      "id": "2.1-v06",
+      "obj": "2.1",
+      "set": "vault",
+      "q": "A nation-state actor secretly collects another country's military and trade secrets. Which motivation does this describe?",
+      "options": ["Disruption/chaos", "Ethical", "Revenge", "Espionage"],
+      "answer": 3,
+      "why": [
+        "Disruption/chaos means causing loud, visible damage. Spying needs to stay quiet.",
+        "Ethical motivation is about improving security, not stealing secrets.",
+        "Revenge is a personal grudge. This is planned spying by a government.",
+        "Correct. Espionage means spying: secretly collecting secret information from a rival."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 2.1: Motivations - Espionage", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "2.1-v07",
+      "obj": "2.1",
+      "set": "vault",
+      "q": "Attackers flood an online game's servers so players cannot log in. They ask for nothing and post online that they did it 'just to watch it burn.' Which motivation BEST fits?",
+      "options": ["Financial gain", "Disruption/chaos", "Espionage", "Ethical"],
+      "answer": 1,
+      "why": [
+        "The attackers asked for no money and gained none.",
+        "Correct. Attacking only to cause trouble and confusion is a disruption/chaos motivation.",
+        "Espionage is quiet spying. This attack was loud and took no secrets.",
+        "Ethical motivation is about helping. Knocking players offline helps no one."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 2.1: Motivations - Disruption/chaos", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "2.1-v08",
+      "obj": "2.1",
+      "set": "vault",
+      "q": "Which threat actor is MOST likely to run ransomware like a business, with a help desk for victims and a way to launder payments?",
+      "options": ["Hacktivist", "Unskilled attacker", "Organized crime", "Shadow IT"],
+      "answer": 2,
+      "why": [
+        "Hacktivists want attention for a cause, not a steady income.",
+        "Unskilled attackers lack the skill and structure to run a business-like operation.",
+        "Correct. Organized crime groups are structured like companies and focus on making money.",
+        "Shadow IT is unapproved technology used by staff. It is not a criminal group."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 2.1: Threat actors - Organized crime", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "2.2-p01",
+      "obj": "2.2",
+      "set": "practice",
+      "q": "An employee gets a text message: 'Your package is on hold. Pay a $1.99 fee here,' followed by a link. Which attack is this?",
+      "options": ["Vishing", "Watering hole", "Typosquatting", "Smishing"],
+      "answer": 3,
+      "why": [
+        "Vishing is phishing by voice call. This came as a text message.",
+        "A watering hole attack infects a website the victims already visit. This was a direct text.",
+        "Typosquatting uses a misspelled domain name. Nothing here says the link is misspelled; the key is the text message.",
+        "Correct. Smishing is phishing sent by SMS (Short Message Service), which means a text message."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 2.2: Human vectors/social engineering - Smishing", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "2.2-p02",
+      "obj": "2.2",
+      "set": "practice",
+      "q": "Which attack compromises a website that a target group often visits, so the group's members get infected when they browse it?",
+      "options": ["Typosquatting", "Watering hole", "Brand impersonation", "Pretexting"],
+      "answer": 1,
+      "why": [
+        "Typosquatting registers a look-alike domain. It does not hack the real site people visit.",
+        "Correct. In a watering hole attack, the attacker poisons a trusted site and waits for the targets to come.",
+        "Brand impersonation copies a known company's look on a fake site or message. Here, the real site is infected.",
+        "Pretexting is inventing a story to trick someone into giving information."
+      ],
+      "source": {"title": "NIST CSRC Glossary: watering hole attack", "url": "https://csrc.nist.gov/glossary"}
+    },
+    {
+      "id": "2.2-p03",
+      "obj": "2.2",
+      "set": "practice",
+      "q": "An attacker takes over a real supplier's email account. From it, the attacker asks the finance team to send future payments to a new bank account. Which attack is this?",
+      "options": ["Vishing", "Watering hole", "Business email compromise", "Typosquatting"],
+      "answer": 2,
+      "why": [
+        "Vishing uses phone calls. This attack used email.",
+        "A watering hole attack infects a website. This was an email from a hacked account.",
+        "Correct. Business email compromise (BEC) uses a real or spoofed business email account to trick staff into sending money.",
+        "Typosquatting uses a look-alike domain. Here, the attacker used the supplier's real account."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 2.2: Human vectors/social engineering - Business email compromise", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "2.2-p04",
+      "obj": "2.2",
+      "set": "practice",
+      "q": "A new security camera is added to the network. It still uses the factory username 'admin' and password 'admin'. Which attack surface does this create?",
+      "options": ["Default credentials", "Open service ports", "Unsupported systems", "Supply chain"],
+      "answer": 0,
+      "why": [
+        "Correct. Factory usernames and passwords are published online, so attackers try them first.",
+        "Open service ports are network services left reachable. The problem here is the unchanged login.",
+        "Unsupported systems no longer get vendor updates. This camera is new.",
+        "Supply chain risk comes from third parties such as vendors. The weakness here is a login the company never changed."
+      ],
+      "source": {"title": "MITRE ATT&CK: T1078.001 Valid Accounts: Default Accounts", "url": "https://attack.mitre.org/"}
+    },
+    {
+      "id": "2.2-p05",
+      "obj": "2.2",
+      "set": "practice",
+      "q": "What is typosquatting?",
+      "options": [
+        "Infecting a website that a target group often visits",
+        "Registering a misspelled version of a real domain name",
+        "Making up a believable story to get someone to share information",
+        "Spreading false information to change what people believe"
+      ],
+      "answer": 1,
+      "why": [
+        "That is a watering hole attack. It uses the real site, not a fake domain.",
+        "Correct. Typosquatting (also called URL hijacking) uses domains like 'gooogle.com' to catch people who mistype an address.",
+        "That is pretexting. It uses a story, not a domain name.",
+        "That is misinformation or disinformation. It is about false content, not domain names."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 2.2: Human vectors/social engineering - Typosquatting", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "2.2-p06",
+      "obj": "2.2",
+      "set": "practice",
+      "q": "An attacker leaves several USB flash drives labeled 'Salaries 2026' in a company parking lot, hoping employees will plug them in. Which threat vector is this?",
+      "options": ["Image-based", "Unsecure wireless network", "Removable device", "Voice call"],
+      "answer": 2,
+      "why": [
+        "Image-based vectors hide malicious code inside pictures. The key here is the physical USB drive.",
+        "An unsecure wireless network is attacked over Wi-Fi. This attack needs someone to plug in a device.",
+        "Correct. USB drives are removable devices. Malware on them can run when someone plugs one in.",
+        "Voice call attacks use the phone. No call was made."
+      ],
+      "source": {"title": "MITRE ATT&CK: T1091 Replication Through Removable Media", "url": "https://attack.mitre.org/"}
+    },
+    {
+      "id": "2.2-p07",
+      "obj": "2.2",
+      "set": "practice",
+      "q": "Which type of software needs no program installed on the user's device, so a flaw in the central service can affect every user at once?",
+      "options": ["Agentless", "Client-based", "Sideloaded", "Legacy"],
+      "answer": 0,
+      "why": [
+        "Correct. Agentless software runs without an installed client. If the central service has a flaw, all users are exposed.",
+        "Client-based software is installed on each device. Each copy must be updated and can be attacked on that device.",
+        "Sideloaded software is installed from outside an official app store. It is still installed on the device.",
+        "Legacy software is old software. The term does not say whether anything is installed."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 2.2: Vulnerable software - Client-based vs. agentless", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "2.2-p08",
+      "obj": "2.2",
+      "set": "practice",
+      "q": "Which threat vector involves attacking an organization through a trusted third party, such as a managed service provider (MSP), vendor, or supplier?",
+      "options": ["Watering hole", "Open service ports", "Default credentials", "Supply chain"],
+      "answer": 3,
+      "why": [
+        "A watering hole attack infects a website the targets visit. It does not use a trusted business partner.",
+        "Open service ports are network services left reachable. They are not about third-party partners.",
+        "Default credentials are factory logins that were never changed. They are not a third-party relationship.",
+        "Correct. Supply chain attacks abuse the trust between a company and its MSPs, vendors, or suppliers."
+      ],
+      "source": {"title": "MITRE ATT&CK: T1199 Trusted Relationship", "url": "https://attack.mitre.org/"}
+    },
+    {
+      "id": "2.2-v01",
+      "obj": "2.2",
+      "set": "vault",
+      "q": "A caller says they are from the bank's fraud team. They ask the user to read out the one-time code the bank just sent to the user's phone. Which attack is this?",
+      "options": ["Vishing", "Smishing", "Watering hole", "Typosquatting"],
+      "answer": 0,
+      "why": [
+        "Correct. Vishing is voice phishing: tricking someone during a phone call.",
+        "Smishing uses fake text messages. Here the text came from the real bank; the trick happened on the call.",
+        "A watering hole attack infects a website the victims visit. No website is involved.",
+        "Typosquatting uses a misspelled domain name. This attack is a phone call."
+      ],
+      "source": {"title": "MITRE ATT&CK: T1566.004 Phishing: Spearphishing Voice", "url": "https://attack.mitre.org/"}
+    },
+    {
+      "id": "2.2-v02",
+      "obj": "2.2",
+      "set": "vault",
+      "q": "A caller tells the help desk: 'I'm the new regional manager. I'm at the airport, locked out, and my client meeting starts in ten minutes.' What is this made-up situation an example of?",
+      "options": ["Typosquatting", "Watering hole", "Pretexting", "Brand impersonation"],
+      "answer": 2,
+      "why": [
+        "Typosquatting uses look-alike domain names. No domain is involved.",
+        "A watering hole attack infects a website. This is a phone conversation.",
+        "Correct. Pretexting is inventing a believable story (a pretext) to get someone to help or share information.",
+        "Brand impersonation copies a company's logo and style. The caller is pretending to be a person and uses a story."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 2.2: Human vectors/social engineering - Pretexting", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "2.2-v03",
+      "obj": "2.2",
+      "set": "vault",
+      "q": "A group spreads false stories on social media on purpose to make people distrust an election. Which term BEST describes this?",
+      "options": ["Watering hole", "Disinformation", "Pretexting", "Typosquatting"],
+      "answer": 1,
+      "why": [
+        "A watering hole attack infects a website to spread malware, not false stories.",
+        "Correct. Disinformation is false information spread on purpose to mislead people. Misinformation is false information shared by mistake.",
+        "Pretexting uses a made-up story to trick one person into sharing information. This targets public opinion.",
+        "Typosquatting registers misspelled domain names. It is not about false stories."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 2.2: Human vectors/social engineering - Misinformation/disinformation", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "2.2-v04",
+      "obj": "2.2",
+      "set": "vault",
+      "q": "An external scan shows that a server accepts Telnet (port 23) and SMB (port 445) connections from the internet, but nobody needs them. Which attack surface is this?",
+      "options": ["Default credentials", "Removable device", "Supply chain", "Open service ports"],
+      "answer": 3,
+      "why": [
+        "Default credentials are unchanged factory logins. The scan found reachable services, not passwords.",
+        "A removable device is something like a USB drive. This exposure is over the network.",
+        "Supply chain risk comes from third parties. This is the company's own server setting.",
+        "Correct. Every open port runs a service that attackers can probe. Ports that are not needed should be closed."
+      ],
+      "source": {"title": "CIS Controls: Control 4, Secure Configuration of Enterprise Assets and Software (disable unnecessary services)", "url": "https://www.cisecurity.org/controls"}
+    },
+    {
+      "id": "2.2-v05",
+      "obj": "2.2",
+      "set": "vault",
+      "q": "Which threat vector describes an operating system or application that its vendor no longer supports with security patches?",
+      "options": ["Default credentials", "Open service ports", "Client-based software", "Unsupported systems"],
+      "answer": 3,
+      "why": [
+        "Default credentials are factory logins that were never changed. They are not about vendor support.",
+        "Open service ports are network services left reachable. They are not about patch support.",
+        "Client-based software is installed on each device. It can still be fully supported by its vendor.",
+        "Correct. Unsupported systems and applications get no new security fixes, so every new flaw stays open."
+      ],
+      "source": {"title": "NIST SP 800-40r4, Guide to Enterprise Patch Management Planning (unsupported software)", "url": "https://csrc.nist.gov/pubs/sp/800/40/r4/final"}
+    },
+    {
+      "id": "2.2-v06",
+      "obj": "2.2",
+      "set": "vault",
+      "q": "Attackers hide malicious script code inside an SVG picture. When a user opens the picture in a web browser, the script runs. Which threat vector is this?",
+      "options": ["Image-based", "Voice call", "Removable device", "Open service ports"],
+      "answer": 0,
+      "why": [
+        "Correct. Image-based vectors hide malicious code or data inside picture files.",
+        "Voice call attacks use the phone to trick people. This attack uses a picture file.",
+        "Removable devices are things like USB drives. Nothing was plugged in.",
+        "Open service ports are reachable network services. Here, the user opened the picture."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 2.2: Image-based", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "2.2-v07",
+      "obj": "2.2",
+      "set": "vault",
+      "q": "In the SY0-701 objectives, wireless, wired, and Bluetooth connections are examples of which threat vector?",
+      "options": ["Message-based", "Supply chain", "Unsecure networks", "Human vectors"],
+      "answer": 2,
+      "why": [
+        "Message-based vectors are email, SMS (text messages), and instant messaging.",
+        "Supply chain vectors are MSPs (managed service providers), vendors, and suppliers.",
+        "Correct. Unsecure networks include wireless, wired, and Bluetooth links that lack strong protection.",
+        "Human vectors are social engineering methods such as phishing and pretexting."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 2.2: Unsecure networks", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "2.2-v08",
+      "obj": "2.2",
+      "set": "vault",
+      "q": "Attackers build a fake online store that copies a famous shoe company's logo, colors, and product photos. They advertise huge discounts to collect card numbers. Which attack is this?",
+      "options": ["Watering hole", "Brand impersonation", "Business email compromise", "Vishing"],
+      "answer": 1,
+      "why": [
+        "A watering hole attack infects a real site that victims already trust. This site is fake.",
+        "Correct. Brand impersonation copies a well-known company's look to make a fake site or message seem real.",
+        "Business email compromise uses a real or spoofed business email account. This attack uses a fake website.",
+        "Vishing uses phone calls. This attack uses a website."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 2.2: Human vectors/social engineering - Brand impersonation", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "2.3-p01",
+      "obj": "2.3",
+      "set": "practice",
+      "q": "Which vulnerability happens when a program writes more data into a memory area than the area can hold?",
+      "options": ["Race condition", "SQL injection", "Buffer overflow", "Resource reuse"],
+      "answer": 2,
+      "why": [
+        "A race condition is a timing problem between two actions, not too much data in memory.",
+        "SQL injection puts database commands into input fields. It targets a database, not memory size.",
+        "Correct. A buffer overflow writes past the end of a memory buffer. It can crash the program or let attackers run code.",
+        "Resource reuse is when memory or storage is given to a new user without being cleared."
+      ],
+      "source": {"title": "NIST CSRC Glossary: buffer overflow", "url": "https://csrc.nist.gov/glossary"}
+    },
+    {
+      "id": "2.3-p02",
+      "obj": "2.3",
+      "set": "practice",
+      "q": "An analyst finds that someone typed \"' UNION SELECT username, password FROM users --\" into a web store's search box. Which attack is this?",
+      "options": ["SQL injection", "Cross-site scripting", "Buffer overflow", "Memory injection"],
+      "answer": 0,
+      "why": [
+        "Correct. The input contains database (SQL) commands. The attacker hopes the site runs them and returns user passwords.",
+        "Cross-site scripting (XSS) injects script code such as JavaScript, not database commands.",
+        "A buffer overflow sends too much data to overflow memory. This input is a database query.",
+        "Memory injection puts code into a running process's memory. This input targets the database."
+      ],
+      "source": {"title": "OWASP Cheat Sheet Series: SQL Injection Prevention Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/"}
+    },
+    {
+      "id": "2.3-p03",
+      "obj": "2.3",
+      "set": "practice",
+      "q": "An attacker posts a forum comment that contains a hidden script. Every user who views the comment runs the script, which sends their session cookie to the attacker. Which vulnerability is this?",
+      "options": ["SQL injection", "Race condition", "VM escape", "Cross-site scripting"],
+      "answer": 3,
+      "why": [
+        "SQL injection targets the database behind a site. Here, the code runs in other users' browsers.",
+        "A race condition is a timing flaw between a check and a use. This is injected script code.",
+        "VM escape is breaking out of a virtual machine. This happens in a web browser.",
+        "Correct. Cross-site scripting (XSS) lets attackers put scripts into a trusted site, and the scripts run in visitors' browsers."
+      ],
+      "source": {"title": "OWASP Cheat Sheet Series: Cross Site Scripting Prevention Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/"}
+    },
+    {
+      "id": "2.3-p04",
+      "obj": "2.3",
+      "set": "practice",
+      "q": "What is a time-of-check/time-of-use (TOC/TOU) race condition?",
+      "options": [
+        "Writing more data into a memory buffer than it can hold",
+        "A resource changes after it is checked but before it is used",
+        "Placing malicious code inside a trusted process's memory",
+        "A guest virtual machine breaking out to reach the host hypervisor"
+      ],
+      "answer": 1,
+      "why": [
+        "That describes a buffer overflow, not a timing problem.",
+        "Correct. In a TOC/TOU race condition, an attacker changes the resource in the short gap between the check and the use.",
+        "That describes memory injection, not a timing problem.",
+        "That describes VM escape, which is a virtualization vulnerability."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 2.3: Application - Race conditions (TOC/TOU)", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "2.3-p05",
+      "obj": "2.3",
+      "set": "practice",
+      "q": "Which vulnerability lets an attacker break out of a guest virtual machine (VM) and reach the hypervisor or other VMs on the same host?",
+      "options": ["VM escape", "Resource reuse", "Jailbreaking", "Side loading"],
+      "answer": 0,
+      "why": [
+        "Correct. VM escape breaks the isolation between a VM and its host. The attacker may then control other VMs.",
+        "Resource reuse leaks old data when memory or storage is reassigned. It does not break out of a VM.",
+        "Jailbreaking removes the restrictions on a mobile device's operating system, not a VM.",
+        "Side loading means installing apps from outside the official app store."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 2.3: Virtualization - VM escape", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "2.3-p06",
+      "obj": "2.3",
+      "set": "practice",
+      "q": "An employee downloads an app's installation file from a website and installs it on a company phone, skipping the official app store. What is this called?",
+      "options": ["Jailbreaking", "Malicious update", "Zero-day", "Side loading"],
+      "answer": 3,
+      "why": [
+        "Jailbreaking removes the phone's built-in security limits to get full control. The employee only installed one app from outside the store.",
+        "A malicious update is a harmful update from a trusted source. This was a new app from a website.",
+        "A zero-day is a flaw with no patch yet. The scenario describes how the app was installed.",
+        "Correct. Side loading means installing apps from outside the official app store, which skips the store's security checks."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 2.3: Mobile device - Side loading", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "2.3-p07",
+      "obj": "2.3",
+      "set": "practice",
+      "q": "What is a zero-day vulnerability?",
+      "options": [
+        "A flaw in hardware that no longer gets vendor support",
+        "A flaw that attackers find before the vendor has a fix",
+        "A security setting that an administrator left unsafe",
+        "A flaw caused by two processes racing to use a resource"
+      ],
+      "answer": 1,
+      "why": [
+        "That describes end-of-life hardware. Its flaws may be well known.",
+        "Correct. A zero-day is unknown to the vendor or has no fix yet, so defenders have had 'zero days' to patch it.",
+        "That describes a misconfiguration, which is a setup mistake.",
+        "That describes a race condition, which is a timing flaw."
+      ],
+      "source": {"title": "NIST CSRC Glossary: zero day attack", "url": "https://csrc.nist.gov/glossary"}
+    },
+    {
+      "id": "2.3-p08",
+      "obj": "2.3",
+      "set": "practice",
+      "q": "A cloud storage bucket that holds customer invoices was set to allow public read access by mistake. Which type of vulnerability is this?",
+      "options": ["Zero-day", "Firmware", "Misconfiguration", "Cryptographic"],
+      "answer": 2,
+      "why": [
+        "A zero-day is an unknown software flaw. This is a wrong setting chosen by a person.",
+        "Firmware flaws are in the low-level code of hardware. Storage permissions are a setting.",
+        "Correct. A misconfiguration is an insecure setting, such as public access on data that should be private.",
+        "Cryptographic vulnerabilities are weak or broken encryption. The problem here is the access setting."
+      ],
+      "source": {"title": "OWASP Top 10: Security Misconfiguration", "url": "https://owasp.org/Top10/"}
+    },
+    {
+      "id": "2.3-v01",
+      "obj": "2.3",
+      "set": "vault",
+      "q": "Attackers break into a software company's build server and add a backdoor to the next official update. Customers' systems install it automatically. Which vulnerability is this?",
+      "options": ["Race condition", "Malicious update", "Memory injection", "Resource reuse"],
+      "answer": 1,
+      "why": [
+        "A race condition is a timing flaw between a check and a use. This is a poisoned update.",
+        "Correct. A malicious update looks legitimate and comes from a trusted source, but it carries harmful code.",
+        "Memory injection puts code into a running process's memory. Here, the harmful code arrived inside an update.",
+        "Resource reuse leaks old data when memory or storage is reassigned. It does not involve updates."
+      ],
+      "source": {"title": "MITRE ATT&CK: T1195.002 Supply Chain Compromise: Compromise Software Supply Chain", "url": "https://attack.mitre.org/"}
+    },
+    {
+      "id": "2.3-v02",
+      "obj": "2.3",
+      "set": "vault",
+      "q": "A company's network switches no longer receive firmware updates because the manufacturer stopped supporting that model. Which vulnerability does this describe?",
+      "options": ["Zero-day", "Misconfiguration", "Side loading", "End-of-life"],
+      "answer": 3,
+      "why": [
+        "A zero-day is an unknown flaw with no fix yet. Here, the problem is that no fixes are coming at all.",
+        "A misconfiguration is a wrong setting. The switches may be set up correctly and still be unpatched.",
+        "Side loading is installing mobile apps from outside the official store.",
+        "Correct. End-of-life hardware no longer gets vendor updates, so new flaws are never fixed."
+      ],
+      "source": {"title": "NIST SP 800-40r4, Guide to Enterprise Patch Management Planning (end-of-life assets)", "url": "https://csrc.nist.gov/pubs/sp/800/40/r4/final"}
+    },
+    {
+      "id": "2.3-v03",
+      "obj": "2.3",
+      "set": "vault",
+      "q": "Which term describes removing the manufacturer's restrictions on an iPhone's operating system to get full root-level control?",
+      "options": ["Side loading", "VM escape", "Jailbreaking", "Memory injection"],
+      "answer": 2,
+      "why": [
+        "Side loading is installing apps from outside the official store. It does not remove the operating system's restrictions.",
+        "VM escape is breaking out of a virtual machine to reach its host.",
+        "Correct. Jailbreaking removes the vendor's built-in limits, so the user (or malware) gets full control of the device.",
+        "Memory injection puts code into a running process's memory."
+      ],
+      "source": {"title": "CompTIA SY0-701 objectives 2.3: Mobile device - Jailbreaking", "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"}
+    },
+    {
+      "id": "2.3-v04",
+      "obj": "2.3",
+      "set": "vault",
+      "q": "A cloud provider gives a new customer's VM some memory that another customer used before. The memory was not cleared, so the old data can be read. Which vulnerability is this?",
+      "options": ["Resource reuse", "VM escape", "Race condition", "Buffer overflow"],
+      "answer": 0,
+      "why": [
+        "Correct. Resource reuse happens when shared memory or storage is reassigned without being wiped first.",
+        "VM escape means breaking out of a VM to reach the host. Here, the data was simply left behind.",
+        "A race condition is a timing flaw between a check and a use.",
+        "A buffer overflow writes too much data into memory. Here, old data was never removed."
+      ],
+      "source": {"title": "NIST SP 800-53r5: SC-4 Information in Shared System Resources", "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"}
+    },
+    {
+      "id": "2.3-v05",
+      "obj": "2.3",
+      "set": "vault",
+      "q": "An application stores user passwords using MD5, an old hash function with known weaknesses, and adds no salt. Which type of vulnerability is this?",
+      "options": ["Memory injection", "Race condition", "Cryptographic", "Resource reuse"],
+      "answer": 2,
+      "why": [
+        "Memory injection puts malicious code into a running process's memory. The problem here is weak hashing.",
+        "A race condition is a timing flaw. Nothing here depends on timing.",
+        "Correct. Using weak or outdated cryptography, like unsalted MD5, is a cryptographic vulnerability.",
+        "Resource reuse leaks data left behind in reassigned memory or storage."
+      ],
+      "source": {"title": "OWASP Cheat Sheet Series: Password Storage Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/"}
+    },
+    {
+      "id": "2.3-v06",
+      "obj": "2.3",
+      "set": "vault",
+      "q": "Which vulnerability involves an attacker placing malicious code into the memory of a trusted running process, so the code runs as part of that process?",
+      "options": ["SQL injection", "Memory injection", "Side loading", "Cross-site scripting"],
+      "answer": 1,
+      "why": [
+        "SQL injection puts database commands into input fields. It does not target a process's memory.",
+        "Correct. Memory injection (also called process injection) hides malicious code inside a legitimate process, which helps it avoid detection.",
+        "Side loading means installing apps from outside the official app store.",
+        "Cross-site scripting puts scripts into web pages that run in users' browsers."
+      ],
+      "source": {"title": "MITRE ATT&CK: T1055 Process Injection", "url": "https://attack.mitre.org/"}
+    },
+    {
+      "id": "2.3-v07",
+      "obj": "2.3",
+      "set": "vault",
+      "q": "Researchers find a flaw in a laptop's UEFI (the low-level code that starts the computer). It lets malware survive a full disk wipe and operating system reinstall. Which type of vulnerability is this?",
+      "options": ["Firmware", "Misconfiguration", "Cross-site scripting", "Side loading"],
+      "answer": 0,
+      "why": [
+        "Correct. UEFI is firmware stored on a chip on the motherboard. Malware there is not removed by wiping the disk.",
+        "A misconfiguration is a wrong setting. This is a flaw in the code itself.",
+        "Cross-site scripting is a web vulnerability that runs scripts in browsers.",
+        "Side loading is installing mobile apps from outside the official store."
+      ],
+      "source": {"title": "MITRE ATT&CK: T1542.001 Pre-OS Boot: System Firmware", "url": "https://attack.mitre.org/"}
+    },
+    {
+      "id": "2.3-v08",
+      "obj": "2.3",
+      "set": "vault",
+      "q": "A company learns that network cards it bought through a reseller had extra spy chips added before they were delivered. Which type of vulnerability is this?",
+      "options": ["Cloud-specific", "Zero-day", "Misconfiguration", "Supply chain"],
+      "answer": 3,
+      "why": [
+        "Cloud-specific vulnerabilities affect cloud services. These are physical cards bought for the company's own systems.",
+        "A zero-day is an unknown software flaw. This is tampering with hardware before delivery.",
+        "A misconfiguration is a wrong setting. The cards were changed before the company received them.",
+        "Correct. A party in the supply chain tampered with the hardware. This is a hardware provider risk."
+      ],
+      "source": {"title": "MITRE ATT&CK: T1195.003 Supply Chain Compromise: Compromise Hardware Supply Chain", "url": "https://attack.mitre.org/"}
+    }
+  ]
+}
