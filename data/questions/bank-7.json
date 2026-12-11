@@ -1,0 +1,1197 @@
+{
+ "domain": "3 and 5",
+ "concepts": [
+  {
+   "obj": "3.4",
+   "title": "Staying online: resilience and recovery",
+   "points": [
+    "**High availability**: **load balancing** spreads requests across separate servers. **Clustering** joins servers into one system, so one can take over if another fails.",
+    "Recovery sites: **hot** (ready now, costs most), **warm** (some hardware, needs data loaded), **cold** (space and power only, cheapest, slowest). **Geographic dispersion** keeps one disaster from hitting every site.",
+    "**Platform diversity** (different systems/vendors) and **multi-cloud** (several providers) stop one flaw or outage from stopping everything. **Capacity planning** covers **people**, **technology**, and **infrastructure**.",
+    "Backups: plan **frequency**, **onsite/offsite** copies, and **encryption**. **Snapshots** save one moment; **replication** copies data to another system; **journaling** logs each change so it can be replayed.",
+    "Power: a **UPS** gives instant, short battery power; a **generator** gives long-term power. Test with **tabletop exercises**, **failover**, **simulation**, and **parallel processing** (backup and main systems do the same real work)."
+   ],
+   "example": "A bank keeps a hot site in another region. In a tabletop exercise, leaders find that nobody knows who approves the switch to it.",
+   "terms": [
+    [
+     "UPS",
+     "Uninterruptible power supply"
+    ],
+    [
+     "HA",
+     "High availability"
+    ]
+   ]
+  },
+  {
+   "obj": "5.1",
+   "title": "Security governance: documents, structures, roles",
+   "points": [
+    "**Policies** are high-level, required rules from management: **AUP**, information security, business continuity, disaster recovery, incident response, **SDLC**, change management.",
+    "**Standards** set specific, required rules (password, access control, physical security, encryption). **Procedures** give the step-by-step 'how' (change management, onboarding/offboarding, **playbooks**). **Guidelines** are advice, not required.",
+    "Policies must meet **external considerations** (regulatory, legal, industry, local/regional, national, global) and need regular **monitoring and revision**.",
+    "Structures: **boards**, **committees**, **government entities**. Decisions can be **centralized** (one central team) or **decentralized** (local units decide).",
+    "Data roles: the **owner** is accountable and classifies data. The **controller** decides why and how personal data is used; the **processor** handles it for the controller. The **custodian/steward** does daily care."
+   ],
+   "example": "Policy: all laptops must be encrypted. Standard: use full-disk AES-256. Procedure: the exact steps IT follows to encrypt each new laptop.",
+   "terms": [
+    [
+     "AUP",
+     "Acceptable use policy"
+    ],
+    [
+     "SDLC",
+     "Software development lifecycle"
+    ],
+    [
+     "AES",
+     "Advanced Encryption Standard"
+    ]
+   ]
+  },
+  {
+   "obj": "5.2",
+   "title": "Managing risk: measure it, then respond",
+   "points": [
+    "Steps: **identify** risks, **assess** them (ad hoc, recurring, one-time, or continuous), **analyze**, respond, and **report**.",
+    "**Qualitative** analysis rates **likelihood** and **impact** as high/medium/low. **Quantitative** uses money: **SLE** = asset value × **exposure factor**; **ALE** = SLE × **ARO**.",
+    "A **risk register** lists each risk with its **risk owner**, **key risk indicators**, and **risk threshold**. **Risk appetite** is **expansionary**, **neutral**, or **conservative**; **risk tolerance** is how far from it you can still accept.",
+    "Responses: **transfer** (e.g. insurance), **accept** (with an **exemption** or **exception**), **avoid** (stop the activity), **mitigate** (add controls).",
+    "**Business impact analysis**: **RTO** = max downtime, **RPO** = max data loss (in time), **MTTR** = average repair time, **MTBF** = average time between failures."
+   ],
+   "example": "Each stolen laptop costs $2,000 (SLE) and 5 are stolen a year (ARO 5), so ALE = $10,000. A $3,000-a-year control that halves thefts saves $5,000, so it is worth it.",
+   "terms": [
+    [
+     "SLE",
+     "Single loss expectancy"
+    ],
+    [
+     "ALE",
+     "Annualized loss expectancy"
+    ],
+    [
+     "ARO",
+     "Annualized rate of occurrence"
+    ],
+    [
+     "KRI",
+     "Key risk indicator"
+    ],
+    [
+     "RTO / RPO",
+     "Recovery time objective / Recovery point objective"
+    ],
+    [
+     "MTTR / MTBF",
+     "Mean time to repair / Mean time between failures"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "3.4-p01",
+   "obj": "3.4",
+   "set": "practice",
+   "q": "Which type of recovery site already has working hardware, network links, and up-to-date data, so a company can move to it within minutes or hours?",
+   "options": [
+    "Cold site",
+    "Warm site",
+    "Hot site",
+    "Offsite backup storage"
+   ],
+   "answer": 2,
+   "why": [
+    "A cold site has space, power, and cooling, but little or no equipment. It can take days or weeks to bring online.",
+    "A warm site has some hardware and network links, but data must be loaded first. Recovery takes hours to days.",
+    "A hot site is a fully ready copy of the main site, with current data. It gives the fastest recovery, but it costs the most.",
+    "Offsite backup storage only keeps copies of data in another place. It has no systems ready to run the business."
+   ],
+   "source": {
+    "title": "NIST CSRC Glossary: hot site",
+    "url": "https://csrc.nist.gov/glossary"
+   }
+  },
+  {
+   "id": "3.4-p02",
+   "obj": "3.4",
+   "set": "practice",
+   "q": "An online store puts three identical web servers behind one device. The device sends each new customer request to whichever server is least busy. What is this?",
+   "options": [
+    "Load balancing",
+    "Clustering",
+    "Replication",
+    "Journaling"
+   ],
+   "answer": 0,
+   "why": [
+    "Load balancing spreads incoming requests across several active servers. If one server fails, the others keep serving customers.",
+    "Clustering links servers so they act as one system, often sharing storage. A device that hands out requests to separate servers is a load balancer.",
+    "Replication copies data from one system to another. It does not split customer traffic between servers.",
+    "Journaling records each data change in a log so it can be replayed. It does not split traffic."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 3.4: High availability - Load balancing vs. clustering",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "3.4-p03",
+   "obj": "3.4",
+   "set": "practice",
+   "q": "Which backup method writes every data change to a log, so the changes can be replayed to rebuild data up to the moment of a failure?",
+   "options": [
+    "Snapshot",
+    "Offsite backup",
+    "Replication",
+    "Journaling"
+   ],
+   "answer": 3,
+   "why": [
+    "A snapshot saves data as it was at one point in time. Changes made after the snapshot are not in it.",
+    "An offsite backup is a copy kept in another location. It describes where the copy is, not a log of every change.",
+    "Replication keeps a second copy of data on another system. It is not a change log that you replay.",
+    "Journaling records each change in a journal (log). After a crash, the journal is replayed to bring the data up to date."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 3.4: Backups - Journaling",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "3.4-p04",
+   "obj": "3.4",
+   "set": "practice",
+   "q": "Utility power to a data center fails. The servers keep running with no break until the backup diesel generator starts and takes over. What powered the servers during that short gap?",
+   "options": [
+    "Diesel generator",
+    "Uninterruptible power supply (UPS)",
+    "Surge protection strip",
+    "Dual power supplies per server"
+   ],
+   "answer": 1,
+   "why": [
+    "The generator gives long-term power, but it needs time to start. It took over only after the gap.",
+    "A UPS uses batteries to give power the moment utility power fails. It bridges the gap until a generator starts or systems shut down safely.",
+    "A surge protector blocks power spikes. It cannot supply power when utility power is gone.",
+    "Two power supplies in a server protect against one supply breaking. Both still need outside power to work."
+   ],
+   "source": {
+    "title": "NIST SP 800-53r5, PE-11 Emergency Power",
+    "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+   }
+  },
+  {
+   "id": "3.4-p05",
+   "obj": "3.4",
+   "set": "practice",
+   "q": "A company's disaster recovery team wants a cheap first test of its new plan. Team members sit together and talk through each step of a regional power outage, using only the written plan. No systems are switched or changed. What type of test is this?",
+   "options": [
+    "Failover test",
+    "Simulation",
+    "Parallel processing",
+    "Tabletop exercise"
+   ],
+   "answer": 3,
+   "why": [
+    "A failover test really switches work to backup systems. Here, nothing is switched over.",
+    "A simulation acts out an event in a more realistic way, such as a fake attack that people must really respond to. This test is only a discussion.",
+    "Parallel processing runs the backup systems with the same real work as the main systems. No systems are used in this test.",
+    "A tabletop exercise is a discussion-based test. People talk through their roles in a scenario, which is cheap and finds gaps in the plan."
+   ],
+   "source": {
+    "title": "NIST CSRC Glossary: tabletop exercise",
+    "url": "https://csrc.nist.gov/glossary"
+   }
+  },
+  {
+   "id": "3.4-p06",
+   "obj": "3.4",
+   "set": "practice",
+   "q": "Why does a company place its main data center and its backup data center in different regions, far apart?",
+   "options": [
+    "So a single regional disaster cannot hit both sites",
+    "So both sites can share the same local power grid",
+    "So the company can take backups less often",
+    "So all data stays under one local privacy law"
+   ],
+   "answer": 0,
+   "why": [
+    "Geographic dispersion means spreading sites far apart. A hurricane, flood, or regional power cut then cannot affect every site at once.",
+    "Sharing one power grid would be a weakness. A single grid failure could stop both sites.",
+    "Distance between sites does not change how often backups are needed. Backup frequency depends on how much data loss the business can accept.",
+    "Sites in different regions may fall under different laws, not one. Keeping data under one law is not the goal of dispersion."
+   ],
+   "source": {
+    "title": "NIST SP 800-53r5, CP-7(1) Alternate Processing Site: Separation from Primary Site",
+    "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+   }
+  },
+  {
+   "id": "3.4-p07",
+   "obj": "3.4",
+   "set": "practice",
+   "q": "A company runs its customer portal on two different public cloud providers at the same time. When one provider has a major outage, the portal keeps working on the other. What does this describe?",
+   "options": [
+    "Hybrid cloud",
+    "Cold site",
+    "Multi-cloud systems",
+    "Clustering"
+   ],
+   "answer": 2,
+   "why": [
+    "A hybrid cloud mixes private (on-premises) systems with a public cloud. Here, both platforms are public cloud providers.",
+    "A cold site is an empty recovery building with power and space. It would not keep the portal running during an outage.",
+    "Multi-cloud means using more than one cloud provider. An outage at one provider does not stop the whole service.",
+    "Clustering joins servers so they act as one system. By itself, it does not protect against a whole provider going down."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 3.4: Multi-cloud systems",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "3.4-p08",
+   "obj": "3.4",
+   "set": "practice",
+   "q": "A hospital cross-trains its staff and keeps a list of on-call contractors, so critical work continues if many employees are sick at the same time. Which part of capacity planning is this?",
+   "options": [
+    "Technology",
+    "People",
+    "Infrastructure",
+    "Platform diversity"
+   ],
+   "answer": 1,
+   "why": [
+    "Technology planning makes sure systems and software can handle more load. This plan is about staff.",
+    "Capacity planning for people makes sure there are enough trained workers to keep critical work going. Cross-training and backup contractors do this.",
+    "Infrastructure planning covers buildings, power, cooling, and network capacity. It does not cover staff.",
+    "Platform diversity means using different operating systems or vendors. It is about technology, not staff."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 3.4: Capacity planning - People",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "3.4-v01",
+   "obj": "3.4",
+   "set": "vault",
+   "q": "A small company pays a low monthly fee for an empty building with power, cooling, and network connections, but no servers. After a disaster, it would need weeks to buy and set up equipment. What type of site is this?",
+   "options": [
+    "Hot site",
+    "Warm site",
+    "Mirrored site",
+    "Cold site"
+   ],
+   "answer": 3,
+   "why": [
+    "A hot site is fully equipped with current data and can take over quickly. It is the most expensive option.",
+    "A warm site already has some hardware and network links in place. It needs hours to days, not weeks.",
+    "A mirrored site runs an exact, live copy of the main site. It can take over almost at once.",
+    "A cold site gives only space, power, and basic connections. It is the cheapest option, but recovery is the slowest."
+   ],
+   "source": {
+    "title": "NIST CSRC Glossary: cold site",
+    "url": "https://csrc.nist.gov/glossary"
+   }
+  },
+  {
+   "id": "3.4-v02",
+   "obj": "3.4",
+   "set": "vault",
+   "q": "Which backup feature saves the exact state of a system or virtual machine at one point in time, so it can be rolled back quickly after a bad change?",
+   "options": [
+    "Journaling",
+    "Snapshot",
+    "Replication",
+    "Offsite backup"
+   ],
+   "answer": 1,
+   "why": [
+    "Journaling logs each change so it can be replayed. It is not a quick picture of a whole system at one moment.",
+    "A snapshot saves the state of a system or storage volume at one point in time. It is common with virtual machines and allows a fast roll back.",
+    "Replication copies changes to another system as they happen. A bad change would be copied too, so it does not help roll back.",
+    "An offsite backup is a copy stored in another location. It is slower to restore and is not made for a quick roll back."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 3.4: Backups - Snapshots",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "3.4-v03",
+   "obj": "3.4",
+   "set": "vault",
+   "q": "Which high availability method links two or more servers, often with shared storage, so they act as one system and one server takes over if another fails?",
+   "options": [
+    "Clustering",
+    "Load balancing",
+    "Snapshot",
+    "Replication"
+   ],
+   "answer": 0,
+   "why": [
+    "Clustering joins servers into one logical system. If one server (node) fails, another node in the cluster takes over its work.",
+    "Load balancing uses a separate device to spread requests across servers that do not depend on each other. It does not make them one system.",
+    "A snapshot is a point-in-time copy of data. It does not keep a service running when a server fails.",
+    "Replication copies data to another system. By itself, it does not make servers act as one or take over work."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 3.4: High availability - Load balancing vs. clustering",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "3.4-v04",
+   "obj": "3.4",
+   "set": "vault",
+   "q": "During a planned weekend test, the IT team turns off the main firewall on purpose to check that traffic moves to the standby firewall automatically. What type of test is this?",
+   "options": [
+    "Tabletop exercise",
+    "Simulation",
+    "Failover",
+    "Parallel processing"
+   ],
+   "answer": 2,
+   "why": [
+    "A tabletop exercise is only a discussion. Here, the team really turns off a device.",
+    "A simulation acts out an event, such as a fake phishing attack, to see how people and processes respond. This test checks one thing: switching to a standby device.",
+    "A failover test makes the main system stop on purpose to prove that the backup takes over. That is exactly what the team is checking.",
+    "Parallel processing runs recovery systems alongside the main systems at the same time. Here, the main device is turned off."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 3.4: Testing - Fail over",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "3.4-v05",
+   "obj": "3.4",
+   "set": "vault",
+   "q": "To prove its backup systems can do the job, a bank runs the same real transactions on its backup systems and its main systems at the same time. The main systems stay online, and the results are compared. What type of test is this?",
+   "options": [
+    "Parallel processing",
+    "Failover",
+    "Tabletop exercise",
+    "Simulation"
+   ],
+   "answer": 0,
+   "why": [
+    "In a parallel processing test, the backup systems process the same real work as the main systems, at the same time. The results show if the backup works, and the business never stops.",
+    "A failover test stops the main system so work moves to the backup. Here, the main systems keep running.",
+    "A tabletop exercise is a discussion around a table. No systems process any work.",
+    "A simulation acts out a pretend event to test how people respond. It does not run real work on two sets of systems."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 3.4: Testing - Parallel processing",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "3.4-v06",
+   "obj": "3.4",
+   "set": "vault",
+   "q": "A company keeps its only backup drives in the same server room as its servers. A fire destroys the room, and all data is lost. Which change would BEST have prevented this total loss?",
+   "options": [
+    "Taking backups more often",
+    "Encrypting the backup drives",
+    "Adding a UPS to the server room",
+    "Keeping a backup copy offsite"
+   ],
+   "answer": 3,
+   "why": [
+    "More frequent backups reduce how much recent data is lost. But the copies would still burn in the same room.",
+    "Encryption keeps backup data secret if the drives are stolen. It does not protect them from fire.",
+    "A UPS gives short-term power during an outage. It does nothing to save data from a fire.",
+    "An offsite copy is stored in a different location. A fire, flood, or theft at the main site cannot destroy both copies."
+   ],
+   "source": {
+    "title": "NIST SP 800-53r5, CP-6 Alternate Storage Site",
+    "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+   }
+  },
+  {
+   "id": "3.4-v07",
+   "obj": "3.4",
+   "set": "vault",
+   "q": "A company backs up its order database once a day at midnight. The database fails at 6 p.m., and 18 hours of orders are lost. Which change would MOST directly reduce this kind of loss?",
+   "options": [
+    "Encrypting each backup",
+    "Increasing the backup frequency",
+    "Moving the backups onsite",
+    "Testing restores once a year"
+   ],
+   "answer": 1,
+   "why": [
+    "Encryption keeps backups confidential. It does not change how much recent data is missing.",
+    "Backing up more often, such as every hour, means less new data exists since the last backup. Less data is lost when a failure happens.",
+    "Where backups are kept does not change how much new data was created since the last one. Onsite storage also adds risk from local disasters.",
+    "Restore tests prove that backups work, which is good practice. They do not shorten the time between backups."
+   ],
+   "source": {
+    "title": "NIST SP 800-53r5, CP-9 System Backup",
+    "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+   }
+  },
+  {
+   "id": "3.4-v08",
+   "obj": "3.4",
+   "set": "vault",
+   "q": "What is the MAIN resilience benefit of platform diversity, such as running some servers on Linux and others on Windows?",
+   "options": [
+    "It lets a company use one vendor for all support",
+    "It makes systems cheaper and easier to manage",
+    "One flaw cannot take down every system at once",
+    "It keeps every copy of data in one secure place"
+   ],
+   "answer": 2,
+   "why": [
+    "Using one vendor is the opposite of platform diversity. Diversity means using different vendors or technologies.",
+    "Diversity usually makes systems harder and more costly to manage, because staff must support more platforms.",
+    "With different platforms, a vulnerability or failure in one platform does not affect the others. Some systems keep running.",
+    "Keeping all data in one place creates a single point of failure. Platform diversity is about using different technologies."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 3.4: Platform diversity",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.1-p01",
+   "obj": "5.1",
+   "set": "practice",
+   "q": "New employees must read and sign a document that says they may not use company laptops for online gambling or to install unapproved software. What is this document?",
+   "options": [
+    "Non-disclosure agreement (NDA)",
+    "Acceptable use policy (AUP)",
+    "Password standard",
+    "Change management policy"
+   ],
+   "answer": 1,
+   "why": [
+    "An NDA is an agreement to keep company information secret. It does not list allowed and banned uses of company devices.",
+    "An AUP explains how employees may and may not use company systems, networks, and devices. Users usually sign it when they join.",
+    "A password standard sets rules for passwords, such as minimum length. It does not cover gambling or software use.",
+    "A change management policy controls how changes to systems are requested and approved. It is not about how employees use devices."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.1: Policies - Acceptable use policy (AUP)",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.1-p02",
+   "obj": "5.1",
+   "set": "practice",
+   "q": "Which governance document gives recommended advice and best practices that employees are encouraged, but not required, to follow?",
+   "options": [
+    "Policy",
+    "Standard",
+    "Procedure",
+    "Guideline"
+   ],
+   "answer": 3,
+   "why": [
+    "A policy is a required, high-level statement from management. Staff must follow it.",
+    "A standard sets specific, required rules, such as a minimum password length. It is mandatory.",
+    "A procedure gives required step-by-step instructions for a task. It is not optional advice.",
+    "A guideline gives helpful advice and best practices. It is recommended, not mandatory, so staff can use judgment."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.1: Guidelines",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.1-p03",
+   "obj": "5.1",
+   "set": "practice",
+   "q": "A company document says every password must be at least 15 characters long and must be checked against a list of known breached passwords. What type of governance document is this?",
+   "options": [
+    "Standard",
+    "Guideline",
+    "Playbook",
+    "Acceptable use policy (AUP)"
+   ],
+   "answer": 0,
+   "why": [
+    "A standard gives specific, mandatory rules, such as an exact password length. Password standards are a common example.",
+    "A guideline is optional advice. These password rules are required, not optional.",
+    "A playbook is a step-by-step response guide for one type of incident. It does not set password rules.",
+    "An AUP covers how users may use company systems in general. Exact password settings belong in a password standard."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.1: Standards - Password",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.1-p04",
+   "obj": "5.1",
+   "set": "practice",
+   "q": "At a hospital, the head of the billing department is accountable for patient billing data. She decides how the data is classified and approves who may access it. Which role does she have?",
+   "options": [
+    "Data custodian",
+    "Data processor",
+    "Data owner",
+    "Data subject"
+   ],
+   "answer": 2,
+   "why": [
+    "A data custodian does the daily technical care of data, such as backups and applying permissions. The custodian follows the owner's decisions.",
+    "A data processor handles personal data on behalf of a controller, often as an outside company. It does not set classification or access.",
+    "The data owner is a senior person accountable for the data. The owner classifies it and decides who may access it.",
+    "A data subject is the person the data is about, such as the patient. The subject does not manage the data."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.1: Roles and responsibilities - Owners",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.1-p05",
+   "obj": "5.1",
+   "set": "practice",
+   "q": "Under privacy laws such as the EU's General Data Protection Regulation (GDPR), which role decides why and how personal data is processed?",
+   "options": [
+    "Data controller",
+    "Data processor",
+    "Data custodian",
+    "Data steward"
+   ],
+   "answer": 0,
+   "why": [
+    "The data controller decides the purpose (why) and the means (how) of processing personal data. It carries the main legal responsibility.",
+    "A data processor only processes personal data for the controller and follows its instructions. It does not choose the purpose.",
+    "A data custodian handles daily technical care of data, such as backups and access settings. It does not set the purpose.",
+    "A data steward looks after data quality, labels, and correct use. It does not decide why the data is collected."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.1: Roles and responsibilities - Controllers",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.1-p06",
+   "obj": "5.1",
+   "set": "practice",
+   "q": "Which type of procedure gives security analysts step-by-step actions for responding to one specific type of incident, such as a reported phishing email?",
+   "options": [
+    "Guideline",
+    "Information security policy",
+    "Playbook",
+    "Acceptable use policy (AUP)"
+   ],
+   "answer": 2,
+   "why": [
+    "A guideline is optional advice. Analysts need required steps for this type of event.",
+    "An information security policy is a high-level statement of management's security goals. It does not list response steps.",
+    "A playbook is a written, step-by-step procedure for one type of event. It helps every analyst respond in the same, correct way.",
+    "An AUP tells users how they may use company systems. It does not guide analysts through an incident."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.1: Procedures - Playbooks",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.1-p07",
+   "obj": "5.1",
+   "set": "practice",
+   "q": "In a centralized security governance structure, who makes the main security decisions?",
+   "options": [
+    "Each business unit decides for itself",
+    "A government agency decides for the company",
+    "Each employee picks the controls for their own devices",
+    "One central team decides for the whole organization"
+   ],
+   "answer": 3,
+   "why": [
+    "Business units deciding for themselves describes decentralized governance.",
+    "Government entities make laws and regulations that companies must follow. They do not make a company's internal security decisions.",
+    "Letting each person choose controls would mean no real governance. It leads to inconsistent and weak security.",
+    "In centralized governance, one central group sets security rules for everyone. This gives consistency, but can be slower to fit local needs."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.1: Types of governance structures - Centralized/decentralized",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.1-p08",
+   "obj": "5.1",
+   "set": "practice",
+   "q": "After a breach, a company finds that its incident response policy still lists staff who left two years ago. It now reviews all security policies every year and after major changes. Which governance element does this improve?",
+   "options": [
+    "Onboarding",
+    "Monitoring and revision",
+    "Risk transfer",
+    "Data classification"
+   ],
+   "answer": 1,
+   "why": [
+    "Onboarding is the process of bringing in new staff, such as creating accounts and giving training. It is not about reviewing policies.",
+    "Monitoring and revision means checking governance documents regularly and updating them. This keeps policies correct as people, laws, and technology change.",
+    "Risk transfer moves a risk to another party, such as an insurer. It does not keep policies up to date.",
+    "Data classification labels data by how sensitive it is. It does not fix out-of-date policies."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.1: Monitoring and revision",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.1-v01",
+   "obj": "5.1",
+   "set": "vault",
+   "q": "When an employee leaves the company, HR and IT follow a set list of steps: disable accounts, collect the laptop and badge, and remove virtual private network (VPN) access on the last day. What is this?",
+   "options": [
+    "Offboarding procedure",
+    "Onboarding procedure",
+    "Acceptable use policy (AUP)",
+    "Encryption standard"
+   ],
+   "answer": 0,
+   "why": [
+    "An offboarding procedure lists the steps to remove a leaving employee's access and collect company property. It stops former staff from keeping access.",
+    "An onboarding procedure covers new employees joining, such as creating accounts and giving training.",
+    "An AUP sets rules for how staff use company systems while they work there. It is not a list of exit steps.",
+    "An encryption standard sets the required encryption methods and key sizes. It does not cover staff leaving."
+   ],
+   "source": {
+    "title": "NIST SP 800-53r5, PS-4 Personnel Termination",
+    "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+   }
+  },
+  {
+   "id": "5.1-v02",
+   "obj": "5.1",
+   "set": "vault",
+   "q": "Which governance document is a high-level statement from management that says what the organization will do and why, without technical details or step-by-step instructions?",
+   "options": [
+    "Procedure",
+    "Standard",
+    "Policy",
+    "Playbook"
+   ],
+   "answer": 2,
+   "why": [
+    "A procedure gives the detailed steps to complete a task. It is the 'how', not the high-level 'what and why'.",
+    "A standard sets specific, required technical rules that support a policy, such as which encryption to use.",
+    "A policy is a high-level, required statement of management's goals and rules. Standards and procedures then add the details.",
+    "A playbook is a step-by-step guide for responding to one kind of event. It is a type of procedure."
+   ],
+   "source": {
+    "title": "NIST CSRC Glossary: security policy",
+    "url": "https://csrc.nist.gov/glossary"
+   }
+  },
+  {
+   "id": "5.1-v03",
+   "obj": "5.1",
+   "set": "vault",
+   "q": "A database administrator backs up the customer database every night, applies the access rights that the sales director approved, and keeps the server patched. Which data role does the administrator have?",
+   "options": [
+    "Data owner",
+    "Data custodian",
+    "Data controller",
+    "Data subject"
+   ],
+   "answer": 1,
+   "why": [
+    "The data owner, here the sales director, is accountable for the data and approves access. The administrator only carries out those decisions.",
+    "A data custodian does the daily hands-on care of data, such as backups, patching, and applying permissions, based on the owner's rules.",
+    "A data controller decides why and how personal data is processed. The administrator does not set those goals.",
+    "A data subject is a person the data describes, such as a customer. The administrator is managing the data."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.1: Roles and responsibilities - Custodians/stewards",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.1-v04",
+   "obj": "5.1",
+   "set": "vault",
+   "q": "A clothing retailer hires an outside email marketing company to send newsletters to the retailer's customers. The marketing company uses the customer list only as the retailer instructs. What role does the marketing company have?",
+   "options": [
+    "Data controller",
+    "Data owner",
+    "Data custodian",
+    "Data processor"
+   ],
+   "answer": 3,
+   "why": [
+    "The retailer is the data controller, because it decides why and how the customer data is used.",
+    "A data owner is a senior person inside the organization who is accountable for the data. The outside company is not.",
+    "A data custodian does daily technical care of data, such as backups and access settings. Using personal data for another company, on its instructions, is the processor role.",
+    "A data processor handles personal data on behalf of the controller and follows only its instructions. Outside service providers are common processors."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.1: Roles and responsibilities - Processors",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.1-v05",
+   "obj": "5.1",
+   "set": "vault",
+   "q": "Which governance structure is a group of senior leaders, often elected by shareholders, that sets the organization's overall direction and holds executives accountable for managing risk?",
+   "options": [
+    "Committee",
+    "Government entity",
+    "Board",
+    "Data custodian"
+   ],
+   "answer": 2,
+   "why": [
+    "A committee is a smaller group, often set up by the board, that focuses on one area such as audit or security. It is not elected by shareholders.",
+    "A government entity makes laws and regulations from outside the company. It is not part of the company's leadership.",
+    "A board, such as a board of directors, is the top governance body. It sets direction and oversees executives, including how they handle security risk.",
+    "A data custodian looks after data day to day. It is a technical role, not a leadership group."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.1: Types of governance structures - Boards",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.1-v06",
+   "obj": "5.1",
+   "set": "vault",
+   "q": "A global company lets each country office choose its own security tools and write its own local security rules, with little control from headquarters. Which governance structure is this?",
+   "options": [
+    "Decentralized",
+    "Centralized",
+    "Government entity",
+    "Committee"
+   ],
+   "answer": 0,
+   "why": [
+    "In decentralized governance, local units make their own security decisions. They can act quickly, but rules may differ between offices.",
+    "In centralized governance, one central team decides for the whole company. Here, headquarters has little control.",
+    "A government entity is an outside body that makes laws. It does not describe how the company shares decision power.",
+    "A committee is a group that oversees one area. The scenario is about where decisions are made, not about one group."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.1: Types of governance structures - Centralized/decentralized",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.1-v07",
+   "obj": "5.1",
+   "set": "vault",
+   "q": "Which process requires that changes to systems be documented, reviewed for impact, approved, and given a backout plan before they are made?",
+   "options": [
+    "Incident response",
+    "Business continuity",
+    "Acceptable use",
+    "Change management"
+   ],
+   "answer": 3,
+   "why": [
+    "Incident response handles security events, such as attacks, after they happen. It does not approve planned changes.",
+    "Business continuity keeps critical functions running during a disruption. It is not about approving routine changes.",
+    "Acceptable use sets rules for how staff use company systems. It does not control changes to systems.",
+    "Change management makes sure changes are documented, reviewed, approved, and can be undone. This lowers the risk of outages caused by changes."
+   ],
+   "source": {
+    "title": "NIST SP 800-53r5, CM-3 Configuration Change Control",
+    "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+   }
+  },
+  {
+   "id": "5.1-v08",
+   "obj": "5.1",
+   "set": "vault",
+   "q": "A new national law requires companies to report certain data breaches to a government agency within 72 hours. The security team updates its incident response policy to meet this rule. What drove this change?",
+   "options": [
+    "Industry best practice",
+    "Regulatory requirement",
+    "Internal guideline",
+    "Committee preference"
+   ],
+   "answer": 1,
+   "why": [
+    "Industry best practices come from industry groups and are often voluntary. This rule comes from a national law.",
+    "A regulatory requirement is a rule set by law or a government body. Companies must follow it or face penalties, so policies must be updated.",
+    "An internal guideline is optional advice written by the company itself. This rule comes from outside and is required.",
+    "A committee might approve the update, but its preference did not create the need. The new law did."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.1: External considerations - Regulatory",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.2-p01",
+   "obj": "5.2",
+   "set": "practice",
+   "q": "A server is worth $20,000. If a flood hits, the company expects to lose 40% of the server's value. What is the single loss expectancy (SLE)?",
+   "options": [
+    "$20,000",
+    "$12,000",
+    "$800",
+    "$8,000"
+   ],
+   "answer": 3,
+   "why": [
+    "$20,000 is the full asset value (AV). SLE uses only the part that would be lost.",
+    "$12,000 is the value left after the flood (60%), not the loss.",
+    "$800 comes from a math mistake (4% instead of 40%). 40% of $20,000 is $8,000.",
+    "SLE = asset value × exposure factor. $20,000 × 40% = $8,000 lost each time a flood happens."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.2: Risk analysis - Single loss expectancy (SLE)",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.2-p02",
+   "obj": "5.2",
+   "set": "practice",
+   "q": "Which formula gives the annualized loss expectancy (ALE)? (SLE = single loss expectancy, ARO = annualized rate of occurrence, AV = asset value, EF = exposure factor)",
+   "options": [
+    "AV × EF",
+    "SLE × ARO",
+    "SLE ÷ ARO",
+    "ARO × EF"
+   ],
+   "answer": 1,
+   "why": [
+    "AV × EF gives the single loss expectancy (SLE), the loss from one event. It is not the yearly loss.",
+    "ALE = SLE × ARO. It multiplies the loss from one event by the number of times a year the event is expected.",
+    "Dividing SLE by ARO has no meaning in risk analysis. ALE multiplies the two values.",
+    "ARO × EF combines how often an event happens with a percentage. It leaves out the money value, so it gives no loss amount."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.2: Risk analysis - Annualized loss expectancy (ALE)",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.2-p03",
+   "obj": "5.2",
+   "set": "practice",
+   "q": "A company buys a cyber insurance policy, so the insurer will pay most of the costs if a data breach happens. Which risk management strategy is this?",
+   "options": [
+    "Transfer",
+    "Accept",
+    "Avoid",
+    "Mitigate"
+   ],
+   "answer": 0,
+   "why": [
+    "Transfer moves the financial impact of a risk to another party, such as an insurance company. The risk itself still exists.",
+    "Accept means the company knowingly lives with the risk and does nothing more. Here, it pays to move the cost elsewhere.",
+    "Avoid means stopping the risky activity completely. The company still runs the same systems.",
+    "Mitigate means adding controls, such as multifactor authentication (MFA) or patches, to lower the risk. Insurance does not lower the chance of a breach."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.2: Risk management strategies - Transfer",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.2-p04",
+   "obj": "5.2",
+   "set": "practice",
+   "q": "Which type of risk analysis rates likelihood and impact with words such as high, medium, and low, instead of money values?",
+   "options": [
+    "Quantitative",
+    "Annualized loss expectancy",
+    "Qualitative",
+    "Exposure factor"
+   ],
+   "answer": 2,
+   "why": [
+    "Quantitative analysis uses numbers and money values, such as SLE and ALE. These ratings are words, not dollar amounts.",
+    "Annualized loss expectancy (ALE) is a money value for the expected yearly loss. It belongs to quantitative analysis.",
+    "Qualitative analysis uses ratings such as high, medium, and low, often shown on a heat map. It is fast, but more subjective.",
+    "Exposure factor is the percentage of an asset lost in one event. It is a number used in quantitative analysis."
+   ],
+   "source": {
+    "title": "NIST SP 800-30r1, Guide for Conducting Risk Assessments (qualitative assessment)",
+    "url": "https://csrc.nist.gov/pubs/sp/800/30/r1/final"
+   }
+  },
+  {
+   "id": "5.2-p05",
+   "obj": "5.2",
+   "set": "practice",
+   "q": "In a business impact analysis (BIA), which metric sets the longest time a system can be down before the business suffers unacceptable harm?",
+   "options": [
+    "Recovery point objective (RPO)",
+    "Recovery time objective (RTO)",
+    "Mean time between failures (MTBF)",
+    "Mean time to repair (MTTR)"
+   ],
+   "answer": 1,
+   "why": [
+    "RPO is the most data, measured in time, that can be lost. It is about data, not downtime.",
+    "RTO is the target for how quickly a system must be restored after an outage. Going past it causes unacceptable harm.",
+    "MTBF is the average time a device runs between failures. It measures reliability, not acceptable downtime.",
+    "MTTR is the average time it really takes to repair something. It is a measured value, not a business limit for downtime."
+   ],
+   "source": {
+    "title": "NIST CSRC Glossary: recovery time objective",
+    "url": "https://csrc.nist.gov/glossary"
+   }
+  },
+  {
+   "id": "5.2-p06",
+   "obj": "5.2",
+   "set": "practice",
+   "q": "In a risk register, what is the risk owner?",
+   "options": [
+    "A metric that warns early that a risk is growing",
+    "The level at which a risk must get attention",
+    "The insurer that pays if the risk happens",
+    "The person accountable for managing one risk"
+   ],
+   "answer": 3,
+   "why": [
+    "This describes a key risk indicator (KRI). A KRI is a number, not a person.",
+    "This describes a risk threshold. It is a limit that triggers action, not a person.",
+    "An insurer is used when a risk is transferred. It is not the risk owner listed in the register.",
+    "A risk owner is the person accountable for watching a specific risk and making sure it is handled. Every risk in the register should have one."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.2: Risk register - Risk owners",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.2-p07",
+   "obj": "5.2",
+   "set": "practice",
+   "q": "A bank's board says it prefers low-risk choices, even if this means new products launch more slowly. Which type of risk appetite is this?",
+   "options": [
+    "Expansionary",
+    "Neutral",
+    "Conservative",
+    "Risk tolerance"
+   ],
+   "answer": 2,
+   "why": [
+    "An expansionary appetite accepts more risk to grow fast and win new chances. This bank wants the opposite.",
+    "A neutral appetite balances risk and reward. This bank clearly prefers lower risk over speed.",
+    "A conservative risk appetite means taking little risk, even if growth is slower. Banks and other regulated firms often choose it.",
+    "Risk tolerance is how far results may move away from the appetite and still be accepted. It is not a type of risk appetite."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.2: Risk appetite - Conservative",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.2-p08",
+   "obj": "5.2",
+   "set": "practice",
+   "q": "An old lab machine cannot be patched because the vendor no longer supports it. Management signs a formal approval to keep using it for six more months, with no new controls, while a replacement is bought. Which strategy is this?",
+   "options": [
+    "Accept (exception)",
+    "Avoid",
+    "Transfer",
+    "Mitigate"
+   ],
+   "answer": 0,
+   "why": [
+    "Management knowingly accepts the risk for a limited time. A documented exception lets the machine break the patching rule until it is replaced.",
+    "Avoiding the risk would mean stopping use of the machine now. The company keeps using it.",
+    "Transferring the risk would move its cost to another party, such as an insurer. Nothing is moved here.",
+    "Mitigating would mean adding controls, such as isolating the machine on the network. The stem says no new controls are added."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.2: Risk management strategies - Accept (Exception)",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.2-v01",
+   "obj": "5.2",
+   "set": "vault",
+   "q": "Each ransomware attack would cost a company $50,000 (SLE). Past records show about one attack every five years. What is the annualized loss expectancy (ALE)?",
+   "options": [
+    "$50,000",
+    "$250,000",
+    "$10,000",
+    "$5,000"
+   ],
+   "answer": 2,
+   "why": [
+    "$50,000 is the SLE, the cost of one attack. One attack every five years makes the yearly loss smaller.",
+    "$250,000 comes from multiplying by 5. Once every five years is an ARO of 0.2, not 5.",
+    "The ARO is 1 attack in 5 years, or 0.2. ALE = SLE × ARO = $50,000 × 0.2 = $10,000 per year.",
+    "$5,000 would mean one attack every ten years (ARO 0.1). Here the ARO is 0.2."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.2: Risk analysis - Annualized rate of occurrence (ARO)",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.2-v02",
+   "obj": "5.2",
+   "set": "vault",
+   "q": "A game company plans a feature that would collect children's exact locations. After a risk review, it cancels the feature completely. Which risk management strategy is this?",
+   "options": [
+    "Avoid",
+    "Mitigate",
+    "Accept",
+    "Transfer"
+   ],
+   "answer": 0,
+   "why": [
+    "Avoiding a risk means stopping, or never starting, the activity that creates it. Canceling the feature removes the risk.",
+    "Mitigating would mean building the feature but adding controls to lower the risk. The feature was canceled.",
+    "Accepting would mean launching the feature and living with the risk. The company did not launch it.",
+    "Transferring would mean moving the cost to someone else, such as an insurer. Here, the activity is simply stopped."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.2: Risk management strategies - Avoid",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.2-v03",
+   "obj": "5.2",
+   "set": "vault",
+   "q": "A risk assessment shows a high chance of account takeover on the company's remote access service. The company adds multifactor authentication (MFA) for all remote users. Which risk management strategy is this?",
+   "options": [
+    "Accept",
+    "Transfer",
+    "Avoid",
+    "Mitigate"
+   ],
+   "answer": 3,
+   "why": [
+    "Accepting would mean doing nothing more and living with the risk. Here, the company adds a control.",
+    "Transferring would move the cost of the risk to another party, such as an insurer. MFA does not do that.",
+    "Avoiding would mean shutting down remote access completely. Remote access is still offered.",
+    "Mitigating means adding controls to lower the likelihood or impact of a risk. MFA makes account takeover much harder."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.2: Risk management strategies - Mitigate",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.2-v04",
+   "obj": "5.2",
+   "set": "vault",
+   "q": "Managers say that after any outage, the company can afford to lose no more than 15 minutes of online order data. Which business impact analysis metric are they setting?",
+   "options": [
+    "Recovery time objective (RTO)",
+    "Recovery point objective (RPO)",
+    "Mean time to repair (MTTR)",
+    "Annualized rate of occurrence (ARO)"
+   ],
+   "answer": 1,
+   "why": [
+    "RTO is how long a system may be down before it must be restored. This limit is about lost data, not downtime.",
+    "RPO is the most data loss, measured in time, that the business can accept. A 15-minute RPO means data must be backed up or copied at least every 15 minutes.",
+    "MTTR is the average time it takes to repair a failed system. It does not limit data loss.",
+    "ARO is how many times a year a risk is expected to happen. It is not about data loss after an outage."
+   ],
+   "source": {
+    "title": "NIST CSRC Glossary: recovery point objective",
+    "url": "https://csrc.nist.gov/glossary"
+   }
+  },
+  {
+   "id": "5.2-v05",
+   "obj": "5.2",
+   "set": "vault",
+   "q": "Which metric shows the average time a device works before it fails, and is used to compare how reliable devices are?",
+   "options": [
+    "Mean time to repair (MTTR)",
+    "Recovery time objective (RTO)",
+    "Recovery point objective (RPO)",
+    "Mean time between failures (MTBF)"
+   ],
+   "answer": 3,
+   "why": [
+    "MTTR is the average time needed to fix a device after it fails. It measures repair speed, not reliability.",
+    "RTO is the business's target for how fast a system must be restored. It is not a property of the hardware.",
+    "RPO is the most data loss, measured in time, that the business can accept. It is not a hardware measurement.",
+    "MTBF is the average time a device works between failures. A higher MTBF means a more reliable device."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.2: Business impact analysis - Mean time between failures (MTBF)",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.2-v06",
+   "obj": "5.2",
+   "set": "vault",
+   "q": "Every week, the security team reports the number of unpatched critical servers to leadership, to show early if patching risk is growing. What is this weekly number an example of?",
+   "options": [
+    "Risk owner",
+    "Key risk indicator (KRI)",
+    "Risk appetite",
+    "Exposure factor"
+   ],
+   "answer": 1,
+   "why": [
+    "A risk owner is the person accountable for a risk. The weekly count is a metric, not a person.",
+    "A KRI is a metric that gives early warning that a risk is rising. A growing number of unpatched servers is a clear warning sign.",
+    "Risk appetite is how much risk the organization is willing to take overall. It is a leadership position, not a weekly count.",
+    "Exposure factor is the percentage of an asset's value lost in one incident. It is not a trend metric."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.2: Risk register - Key risk indicators",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.2-v07",
+   "obj": "5.2",
+   "set": "vault",
+   "q": "A company uses automated tools that check its systems for new risks all the time and update a live risk dashboard. Which type of risk assessment is this?",
+   "options": [
+    "Continuous",
+    "One-time",
+    "Ad hoc",
+    "Recurring"
+   ],
+   "answer": 0,
+   "why": [
+    "A continuous assessment runs all the time, often with automated tools. Risk information is always up to date.",
+    "A one-time assessment is done once, for example before a merger or a new project. It is not ongoing.",
+    "An ad hoc assessment is done only when needed, often after a sudden event. It is not constant.",
+    "A recurring assessment repeats on a schedule, such as every quarter or every year. It is not constant."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.2: Risk assessment - Continuous",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.2-v08",
+   "obj": "5.2",
+   "set": "vault",
+   "q": "In quantitative risk analysis, what does the exposure factor (EF) measure?",
+   "options": [
+    "How many times each year a risk is expected to happen",
+    "The total loss expected from a risk each year",
+    "The percentage of an asset's value lost in one event",
+    "The average time needed to repair a failed system"
+   ],
+   "answer": 2,
+   "why": [
+    "This describes the annualized rate of occurrence (ARO). EF is about how much is lost, not how often.",
+    "This describes the annualized loss expectancy (ALE), which equals SLE × ARO.",
+    "EF is the percentage of an asset's value that one incident would destroy. For example, a fire that ruins half a building has an EF of 50%.",
+    "This describes mean time to repair (MTTR), a business impact analysis metric. It is not part of loss calculations."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.2: Risk analysis - Exposure factor",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  }
+ ]
+}

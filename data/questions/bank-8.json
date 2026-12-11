@@ -1,0 +1,1573 @@
+{
+ "domain": "5",
+ "concepts": [
+  {
+   "obj": "5.3",
+   "title": "Managing third-party (vendor) risk",
+   "points": [
+    "Choose vendors with **due diligence** (check security, finances, breach history). Watch for a **conflict of interest** in the person who makes the choice.",
+    "Assess vendors with **questionnaires**, **evidence of internal audits**, **independent assessments**, **penetration testing**, and **supply chain analysis** (their own suppliers). A **right-to-audit clause** lets you check them yourself.",
+    "Agreements: **SLA** = measurable service levels. **MSA** = general terms for future work. **SOW/WO** = one specific job. **NDA** = keep secrets. **MOU** = informal intent. **MOA** = more formal duties. **BPA** = partnership terms.",
+    "After signing, keep up **vendor monitoring**. Before any test, agree on **rules of engagement** (scope, times, contacts)."
+   ],
+   "example": "Before signing, a bank sends a payroll vendor a security questionnaire, asks for an outside audit report, and adds a right-to-audit clause to the contract.",
+   "terms": [
+    [
+     "SLA",
+     "Service-level agreement"
+    ],
+    [
+     "MSA",
+     "Master service agreement"
+    ],
+    [
+     "SOW / WO",
+     "Statement of work / Work order"
+    ],
+    [
+     "NDA",
+     "Non-disclosure agreement"
+    ],
+    [
+     "MOU / MOA",
+     "Memorandum of understanding / of agreement"
+    ],
+    [
+     "BPA",
+     "Business partners agreement"
+    ]
+   ]
+  },
+  {
+   "obj": "5.4",
+   "title": "Security compliance and privacy",
+   "points": [
+    "**Compliance reporting** is **internal** (management, board) or **external** (regulators, customers, partners).",
+    "**Non-compliance** can bring **fines**, **sanctions**, **reputational damage**, **loss of license**, and **contractual impacts**.",
+    "**Compliance monitoring** uses **due diligence/due care**, **attestation and acknowledgement** (people sign that they know a rule), internal and external checks, and **automation**.",
+    "Privacy roles: the **data subject** is the person the data is about. The **controller** decides why and how data is used. The **processor** handles data for the controller.",
+    "Privacy laws can be **local/regional, national, or global**. Keep a **data inventory**, follow **retention** rules, and respect the **right to be forgotten** (erasure)."
+   ],
+   "example": "A clinic uses a cloud email service. The clinic is the controller, the cloud company is the processor, and the patients are the data subjects.",
+   "terms": [
+    [
+     "GDPR",
+     "General Data Protection Regulation (EU privacy law)"
+    ]
+   ]
+  },
+  {
+   "obj": "5.5",
+   "title": "Audits, assessments, and penetration tests",
+   "points": [
+    "**Attestation** is a formal statement, often from an auditor, that something is true (for example, that controls work).",
+    "**Internal**: **compliance** audits, the **audit committee** (board members who oversee audits), and **self-assessments**. **External**: **regulatory** audits and **examinations**, **assessments**, and **independent third-party audits**.",
+    "Penetration test types: **physical** (doors, badges), **offensive** (red team attacks), **defensive** (blue team detects and responds), **integrated** (both teams work together).",
+    "How much testers know: **known environment** (full details), **partially known environment** (some details), **unknown environment** (almost nothing, like an outside attacker).",
+    "**Reconnaissance**: **passive** uses public sources and does not touch the target. **Active** touches it, for example with port scans."
+   ],
+   "example": "Testers get only a company name. They read its job posts (passive), then scan its public servers (active). This is an unknown environment test.",
+   "terms": [
+    [
+     "SOC",
+     "Security operations center (the blue team's home)"
+    ]
+   ]
+  },
+  {
+   "obj": "5.6",
+   "title": "Security awareness programs",
+   "points": [
+    "**Phishing campaigns** send safe, fake phishing emails to train and measure staff. Teach users to **recognize** signs (urgency, odd sender, links that do not match) and to **report** suspicious messages.",
+    "**Anomalous behavior**: **risky** (a deliberate unsafe choice), **unexpected** (an unusual pattern, like a 3 a.m. login from another country), **unintentional** (a mistake).",
+    "Training topics: **policy/handbooks**, **situational awareness**, **insider threat**, **password management**, **removable media and cables**, **social engineering**, **operational security**, **hybrid/remote work**.",
+    "Program steps: **development** (plan), **execution** (deliver), then **reporting and monitoring**, both **initial** (first results) and **recurring** (trends over time)."
+   ],
+   "example": "The first phishing test shows 20% of staff click. After short training and monthly tests, clicks fall to 4% and reports go up.",
+   "terms": [
+    [
+     "OPSEC",
+     "Operational security"
+    ],
+    [
+     "VPN",
+     "Virtual private network"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "5.3-p01",
+   "obj": "5.3",
+   "set": "practice",
+   "q": "A cloud provider's contract promises 99.9% uptime and says critical outages will be fixed within four hours, or the customer gets a refund. Which type of agreement is this?",
+   "options": [
+    "Non-disclosure agreement (NDA)",
+    "Memorandum of understanding (MOU)",
+    "Service-level agreement (SLA)",
+    "Business partners agreement (BPA)"
+   ],
+   "answer": 2,
+   "why": [
+    "An NDA makes a party keep information secret. It says nothing about uptime or repair times.",
+    "An MOU is an informal statement that two parties intend to work together. It does not set uptime targets or refunds.",
+    "An SLA sets measurable service levels, such as uptime and repair times. It often adds a penalty or refund when they are missed.",
+    "A BPA sets how two business partners share work, profits, and duties. It does not define service levels."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.3: Agreement types - Service-level agreement (SLA)",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.3-p02",
+   "obj": "5.3",
+   "set": "practice",
+   "q": "Before signing with a payroll vendor, a company adds a contract term that lets it inspect the vendor's security controls and records. What is this term called?",
+   "options": [
+    "Non-disclosure agreement",
+    "Rules of engagement",
+    "Right-to-audit clause",
+    "Work order"
+   ],
+   "answer": 2,
+   "why": [
+    "A non-disclosure agreement keeps shared information secret. It does not give the right to inspect the vendor.",
+    "Rules of engagement set what penetration testers may and may not do during a test. They do not give a customer audit rights.",
+    "A right-to-audit clause gives the customer the legal right to check (audit) the vendor's controls, or to have someone else check them.",
+    "A work order describes one specific job to be done. It does not give inspection rights."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.3: Vendor assessment - Right-to-audit clause",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.3-p03",
+   "obj": "5.3",
+   "set": "practice",
+   "q": "Which agreement is an informal, usually non-binding statement that two organizations intend to work together toward a shared goal?",
+   "options": [
+    "Master service agreement (MSA)",
+    "Memorandum of understanding (MOU)",
+    "Service-level agreement (SLA)",
+    "Statement of work (SOW)"
+   ],
+   "answer": 1,
+   "why": [
+    "An MSA is a binding contract with general terms for future work between a customer and a vendor.",
+    "An MOU records shared intent and basic expectations. It is less formal than a contract and usually not legally binding.",
+    "An SLA is a binding agreement on measurable service levels, such as uptime.",
+    "A SOW describes one specific job: its tasks, deliverables, and timeline."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.3: Agreement types - Memorandum of understanding (MOU)",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.3-p04",
+   "obj": "5.3",
+   "set": "practice",
+   "q": "A company signs one contract with a consulting firm that covers payment terms, liability, and confidentiality for all future projects. Each new project then gets its own short document. What is the main contract?",
+   "options": [
+    "Master service agreement (MSA)",
+    "Statement of work (SOW)",
+    "Service-level agreement (SLA)",
+    "Memorandum of agreement (MOA)"
+   ],
+   "answer": 0,
+   "why": [
+    "An MSA sets the general legal and business terms once. Later projects reuse it, so each needs only a short document.",
+    "The SOW is the short document for each project. It describes that one job's tasks and deliverables.",
+    "An SLA sets measurable service levels, such as uptime. It is not the general framework contract.",
+    "An MOA lists each party's duties toward a shared goal. It is not a commercial framework for many paid projects."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.3: Agreement types - Master service agreement (MSA)",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.3-p05",
+   "obj": "5.3",
+   "set": "practice",
+   "q": "Before choosing a new cloud backup vendor, the security team reviews the vendor's breach history, financial health, and security certifications. What is this process called?",
+   "options": [
+    "Due diligence",
+    "Vendor monitoring",
+    "Rules of engagement",
+    "Conflict of interest"
+   ],
+   "answer": 0,
+   "why": [
+    "Due diligence is checking a vendor carefully before you sign, so you understand the risks of using it.",
+    "Vendor monitoring happens after the contract is signed, to watch the vendor over time. This vendor has not been chosen yet.",
+    "Rules of engagement are limits for a penetration test, such as targets and test hours.",
+    "A conflict of interest is a personal interest that could bias a decision. The team is researching the vendor, not a bias."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.3: Vendor selection - Due diligence",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.3-p06",
+   "obj": "5.3",
+   "set": "practice",
+   "q": "The manager who will choose a new software vendor owns shares in one of the companies that sent a bid. Which vendor selection concern does this raise?",
+   "options": [
+    "Conflict of interest",
+    "Supply chain analysis",
+    "Right-to-audit clause",
+    "Independent assessment"
+   ],
+   "answer": 0,
+   "why": [
+    "The manager could make money if that company wins, so the choice may not be fair. This is a conflict of interest.",
+    "Supply chain analysis looks at the vendor's own suppliers and parts. It is not about the buyer's personal interests.",
+    "A right-to-audit clause is a contract term that lets the customer check the vendor. It does not fix a biased decision maker.",
+    "An independent assessment is a review of the vendor by an outside party. The problem here is the manager's personal stake."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.3: Vendor selection - Conflict of interest",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.3-p07",
+   "obj": "5.3",
+   "set": "practice",
+   "q": "Before a penetration test, the client and the testing firm sign a document that lists the IP ranges in scope, the allowed testing hours, and who to call if a system goes down. What is this document?",
+   "options": [
+    "Memorandum of understanding",
+    "Service-level agreement",
+    "Non-disclosure agreement",
+    "Rules of engagement"
+   ],
+   "answer": 3,
+   "why": [
+    "An MOU (memorandum of understanding) is an informal statement of intent to work together. It is not a detailed test plan.",
+    "An SLA (service-level agreement) sets service levels, like uptime, for an ongoing service. It does not set test limits.",
+    "An NDA (non-disclosure agreement) keeps information secret. Testers often sign one, but it does not list targets and test hours.",
+    "Rules of engagement define how a test is run: what can be tested, when, how, and who to contact if something goes wrong."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.3: Rules of engagement",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.3-p08",
+   "obj": "5.3",
+   "set": "practice",
+   "q": "A company learns that its HR software vendor keeps the company's data with a small hosting company that was recently breached. Which vendor assessment looks at risks like this, which come from the vendor's own suppliers?",
+   "options": [
+    "Self-assessment",
+    "Penetration testing",
+    "Conflict of interest review",
+    "Supply chain analysis"
+   ],
+   "answer": 3,
+   "why": [
+    "A self-assessment is when an organization rates its own controls. It does not examine the vendor's suppliers.",
+    "Penetration testing tries to break into systems. It does not show which suppliers the vendor depends on.",
+    "A conflict of interest review checks for personal bias in a decision. It does not check suppliers.",
+    "Supply chain analysis checks the vendor's suppliers, parts, and services, because a weak link there can reach you."
+   ],
+   "source": {
+    "title": "NIST SP 800-53r5: Supply Chain Risk Management (SR) control family",
+    "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+   }
+  },
+  {
+   "id": "5.3-v01",
+   "obj": "5.3",
+   "set": "vault",
+   "q": "A design agency will see a company's unreleased product plans. The company wants the agency to be legally bound to keep those plans secret. Which agreement should it use?",
+   "options": [
+    "Work order (WO)",
+    "Service-level agreement (SLA)",
+    "Memorandum of agreement (MOA)",
+    "Non-disclosure agreement (NDA)"
+   ],
+   "answer": 3,
+   "why": [
+    "A work order describes a specific job to be done. It does not create a duty to keep plans secret.",
+    "An SLA sets service targets, such as response times. It does not protect secrets.",
+    "An MOA lists each party's duties toward a shared goal. It is not mainly about secrecy.",
+    "An NDA is a legal promise not to share confidential information with others."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.3: Agreement types - Non-disclosure agreement (NDA)",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.3-v02",
+   "obj": "5.3",
+   "set": "vault",
+   "q": "A document says a vendor will install 40 cameras at one warehouse by 30 June. It lists the exact deliverables and gives the price for this job only. What is this document?",
+   "options": [
+    "Memorandum of understanding (MOU)",
+    "Master service agreement (MSA)",
+    "Statement of work (SOW)",
+    "Business partners agreement (BPA)"
+   ],
+   "answer": 2,
+   "why": [
+    "An MOU is an informal statement of intent. It does not list exact deliverables and a price.",
+    "An MSA sets general terms for many future jobs. It does not describe one camera project.",
+    "A SOW (also called a work order) describes one specific job: tasks, deliverables, deadline, and price.",
+    "A BPA sets how business partners share work and profits. This is a single paid job."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.3: Agreement types - Work order (WO)/statement of work (SOW)",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.3-v03",
+   "obj": "5.3",
+   "set": "vault",
+   "q": "Two companies agree to sell a combined product together. They need a document that says how profits are shared and what each company is responsible for. Which agreement fits BEST?",
+   "options": [
+    "Service-level agreement (SLA)",
+    "Business partners agreement (BPA)",
+    "Non-disclosure agreement (NDA)",
+    "Work order (WO)"
+   ],
+   "answer": 1,
+   "why": [
+    "An SLA sets the service levels a provider must meet. It does not split profits.",
+    "A BPA defines a business partnership, including how profits, ownership, and duties are shared.",
+    "An NDA only covers keeping information secret. It does not cover profits or duties.",
+    "A work order covers one specific job, not a long-term partnership."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.3: Agreement types - Business partners agreement (BPA)",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.3-v04",
+   "obj": "5.3",
+   "set": "vault",
+   "q": "A company has more than 200 small vendors. It wants an efficient way to collect basic information about each vendor's security controls. Which method is BEST?",
+   "options": [
+    "Supply chain analysis",
+    "Penetration tests",
+    "On-site audits",
+    "Security questionnaires"
+   ],
+   "answer": 3,
+   "why": [
+    "Supply chain analysis looks at the vendors' own suppliers. It is not the quick, basic check described here.",
+    "Penetration tests are deep and costly, and each one needs permission. Testing 200 vendors this way is not efficient.",
+    "Visiting each vendor in person takes a lot of time and money. It does not scale to 200 small vendors.",
+    "Questionnaires ask each vendor the same security questions. They scale well to many vendors at low cost."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.3: Questionnaires",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.3-v05",
+   "obj": "5.3",
+   "set": "vault",
+   "q": "Two years after signing a contract, a company still checks its hosting vendor's SLA (service-level agreement) reports, breach news, and audit results every quarter. What is this activity?",
+   "options": [
+    "Conflict of interest review",
+    "Due diligence",
+    "Vendor monitoring",
+    "Supply chain analysis"
+   ],
+   "answer": 2,
+   "why": [
+    "A conflict of interest review looks for personal bias in a decision, not at vendor performance.",
+    "Due diligence is mainly the careful check done before choosing and signing with a vendor.",
+    "Vendor monitoring is the ongoing check of a vendor after the contract starts, because risk changes over time.",
+    "Supply chain analysis studies the vendor's own suppliers. These quarterly checks look at the vendor itself."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.3: Vendor monitoring",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.3-v06",
+   "obj": "5.3",
+   "set": "vault",
+   "q": "A software vendor will not accept a right-to-audit clause. Instead, it shares a report from an outside audit firm that tested its security controls last year. What is the vendor providing?",
+   "options": [
+    "A self-assessment",
+    "An independent assessment",
+    "A vendor questionnaire",
+    "A memorandum of agreement"
+   ],
+   "answer": 1,
+   "why": [
+    "A self-assessment is done by the vendor itself, not by an outside firm.",
+    "An outside firm with no stake in the result reviewed the controls. That makes it an independent assessment.",
+    "A questionnaire holds answers that the vendor writes itself. This report was made by an outside audit firm.",
+    "An MOA (memorandum of agreement) lists the duties of each party. It is not a report on security controls."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.3: Vendor assessment - Independent assessments",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.3-v07",
+   "obj": "5.3",
+   "set": "vault",
+   "q": "Two city agencies sign a document to share threat information. It lists each agency's specific duties and is more detailed than a letter of intent, but it is not a paid service contract. Which agreement is this?",
+   "options": [
+    "Master service agreement (MSA)",
+    "Memorandum of agreement (MOA)",
+    "Service-level agreement (SLA)",
+    "Work order (WO)"
+   ],
+   "answer": 1,
+   "why": [
+    "An MSA is a commercial contract with general terms for paid work between a customer and a vendor.",
+    "An MOA goes beyond an MOU (memorandum of understanding). It spells out what each party agrees to do for a shared goal.",
+    "An SLA sets measurable service levels that a provider must meet.",
+    "A work order asks a vendor to do one specific, usually paid, job."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.3: Agreement types - Memorandum of agreement (MOA)",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.3-v08",
+   "obj": "5.3",
+   "set": "vault",
+   "q": "With the vendor's written permission, a company hires testers to try to break into the vendor's systems that store the company's data. Which vendor assessment method is this?",
+   "options": [
+    "Penetration testing",
+    "Security questionnaire",
+    "Supply chain analysis",
+    "Evidence of internal audits"
+   ],
+   "answer": 0,
+   "why": [
+    "A penetration test actively tries to exploit weaknesses, as an attacker would, to prove real risk.",
+    "A questionnaire only asks the vendor questions. Nobody tries to break in.",
+    "Supply chain analysis looks at the vendor's suppliers. It does not attack the vendor's systems.",
+    "Evidence of internal audits is proof of the vendor's own audit work. It is not an active attack test."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.3: Vendor assessment - Penetration testing",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.4-p01",
+   "obj": "5.4",
+   "set": "practice",
+   "q": "An online shop collects customer data and decides how it will be used. It pays a cloud company to store and process that data for the shop. What is the cloud company's privacy role?",
+   "options": [
+    "Data controller",
+    "Data processor",
+    "Data subject",
+    "Data owner"
+   ],
+   "answer": 1,
+   "why": [
+    "The shop is the controller, because it decides why and how the data is used.",
+    "A processor handles personal data on behalf of the controller and follows the controller's instructions.",
+    "The data subjects are the customers, because the data is about them.",
+    "A data owner is a person in an organization who is accountable for a set of data. The cloud company only processes data for the shop."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.4: Privacy - Controller vs. processor",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.4-p02",
+   "obj": "5.4",
+   "set": "practice",
+   "q": "A customer asks a company to show her all the personal data it holds about her. In privacy terms, what is the customer?",
+   "options": [
+    "Data processor",
+    "Data subject",
+    "Data custodian",
+    "Data controller"
+   ],
+   "answer": 1,
+   "why": [
+    "A processor handles data for a controller. The customer is not handling the data.",
+    "The data subject is the person the personal data is about. Privacy laws give data subjects rights over that data.",
+    "A custodian stores and protects data day to day, often in IT. The customer does neither.",
+    "The controller decides why and how data is used. That is the company, not the customer."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.4: Privacy - Data subject",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.4-p03",
+   "obj": "5.4",
+   "set": "practice",
+   "q": "A former customer in the European Union asks an online store to delete all of his personal data. Which privacy concept supports this request?",
+   "options": [
+    "Data inventory",
+    "Data retention",
+    "Right to be forgotten",
+    "Legal hold"
+   ],
+   "answer": 2,
+   "why": [
+    "A data inventory is a list of what data an organization holds and where. It is not a personal right.",
+    "Data retention sets how long data must be kept. It does not give the customer a right to deletion.",
+    "The right to be forgotten lets a person ask an organization to erase their personal data, as in the EU's GDPR (General Data Protection Regulation).",
+    "A legal hold stops data from being deleted because of a lawsuit. It works against deletion, not for it."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.4: Privacy - Right to be forgotten",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.4-p04",
+   "obj": "5.4",
+   "set": "practice",
+   "q": "After failing required security inspections several times, a pharmacy loses the government permission it needs to operate. Which consequence of non-compliance is this?",
+   "options": [
+    "Loss of license",
+    "Fines",
+    "Contractual impacts",
+    "Reputational damage"
+   ],
+   "answer": 0,
+   "why": [
+    "A license is official permission to do business. Losing it means the pharmacy can no longer legally operate.",
+    "A fine is a money penalty. The pharmacy lost its permission to operate, not just money.",
+    "Contractual impacts come from breaking a contract with a customer or partner. This penalty came from the government.",
+    "Reputational damage is lost trust from customers and the public. Here the main result is a legal loss of permission."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.4: Consequences of non-compliance - Loss of license",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.4-p05",
+   "obj": "5.4",
+   "set": "practice",
+   "q": "Each year, every employee must sign a form confirming they have read the acceptable use policy and will follow it. Which compliance monitoring practice is this?",
+   "options": [
+    "Data inventory",
+    "Automation",
+    "External compliance reporting",
+    "Attestation and acknowledgement"
+   ],
+   "answer": 3,
+   "why": [
+    "A data inventory lists the data an organization holds. It has nothing to do with staff signing policies.",
+    "Automation uses tools to check compliance without manual work. Here, people sign forms.",
+    "External reporting sends compliance results to outside parties, such as regulators. These forms stay inside the company.",
+    "Signing a statement that you read a policy and will follow it is acknowledgement and attestation. It creates a record that people were informed."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.4: Compliance monitoring - Attestation and acknowledgement",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.4-p06",
+   "obj": "5.4",
+   "set": "practice",
+   "q": "Every quarter, the CISO (chief information security officer) presents the company's compliance status to its board of directors. Which type of compliance reporting is this?",
+   "options": [
+    "External reporting",
+    "Internal reporting",
+    "Regulatory examination",
+    "Independent third-party audit"
+   ],
+   "answer": 1,
+   "why": [
+    "External reporting goes to outside groups, such as regulators, customers, or partners.",
+    "The report goes to people inside the organization, such as the board and management. That is internal reporting.",
+    "A regulatory examination is done by a government regulator. It is not a report from the CISO to the board.",
+    "An independent third-party audit is done by an outside firm. Here the company's own CISO reports."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.4: Compliance reporting - Internal",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.4-p07",
+   "obj": "5.4",
+   "set": "practice",
+   "q": "A company uses a tool that checks all of its cloud servers every hour against required security settings. It sends an alert when a server no longer matches. Which part of compliance monitoring does this show?",
+   "options": [
+    "Automation",
+    "Acknowledgement",
+    "External reporting",
+    "Sanctions"
+   ],
+   "answer": 0,
+   "why": [
+    "A tool checks compliance all the time without manual work. This is automated compliance monitoring.",
+    "Acknowledgement is a person confirming they know a rule. No person is signing anything here.",
+    "External reporting means sending results to outside parties. This tool sends alerts inside the company.",
+    "Sanctions are penalties for non-compliance. They are a consequence, not a way to monitor."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.4: Compliance monitoring - Automation",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.4-p08",
+   "obj": "5.4",
+   "set": "practice",
+   "q": "As a penalty for breaking data protection rules, a government bans a company from selling its products in that country for three years. Which consequence of non-compliance is this?",
+   "options": [
+    "Reputational damage",
+    "Fines",
+    "Contractual impacts",
+    "Sanctions"
+   ],
+   "answer": 3,
+   "why": [
+    "Reputational damage is lost public trust. The government's ban is a formal penalty.",
+    "A fine is a money penalty. This penalty is a ban, not a payment.",
+    "Contractual impacts come from breaking a contract with a customer or partner. This penalty came from a government.",
+    "Sanctions are penalties or restrictions from a government or regulator, such as a ban on doing business."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.4: Consequences of non-compliance - Sanctions",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.4-v01",
+   "obj": "5.4",
+   "set": "vault",
+   "q": "A regulator orders a payment company to pay $2 million because it ignored required card security rules. Which consequence of non-compliance is this?",
+   "options": [
+    "Fines",
+    "Contractual impacts",
+    "Loss of license",
+    "Reputational damage"
+   ],
+   "answer": 0,
+   "why": [
+    "A fine is a money penalty ordered by a regulator or court for breaking rules.",
+    "Contractual impacts come from breaking terms in a contract with a customer or partner, not from a regulator's order.",
+    "Loss of license means losing permission to operate. The company only has to pay money here.",
+    "Reputational damage is lost trust. It may follow, but the penalty described is a money payment."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.4: Consequences of non-compliance - Fines",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.4-v02",
+   "obj": "5.4",
+   "set": "vault",
+   "q": "A large customer ends its contract with a software vendor because the vendor failed to meet the security requirements written into that contract. Which consequence of non-compliance is this?",
+   "options": [
+    "Loss of license",
+    "Contractual impacts",
+    "Sanctions",
+    "Fines"
+   ],
+   "answer": 1,
+   "why": [
+    "A license is permission from an authority to operate. The vendor lost a customer, not its legal permission.",
+    "The vendor broke the security terms of a contract, so the customer ended it. That is a contractual impact.",
+    "Sanctions are penalties from a government or regulator. Here a customer acted, not a government.",
+    "A fine is a money penalty from a regulator or court. No payment was ordered."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.4: Consequences of non-compliance - Contractual impacts",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.4-v03",
+   "obj": "5.4",
+   "set": "vault",
+   "q": "To prepare for new privacy laws, a company builds a list of every type of personal data it holds, where it is stored, and why it is kept. What is this list called?",
+   "options": [
+    "Data masking",
+    "Data retention policy",
+    "Right to be forgotten",
+    "Data inventory"
+   ],
+   "answer": 3,
+   "why": [
+    "Data masking hides parts of data, such as showing only the last 4 digits. It does not list data.",
+    "A retention policy sets how long data is kept. It is not a list of all the data.",
+    "The right to be forgotten is a person's right to have their data erased.",
+    "A data inventory records what data exists, where it lives, and why. You cannot protect data you do not know you have."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.4: Privacy - Data inventory and retention",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.4-v04",
+   "obj": "5.4",
+   "set": "vault",
+   "q": "A company's privacy policy says it deletes job application files 12 months after it makes a hiring decision. Which privacy concept does this rule show?",
+   "options": [
+    "Attestation",
+    "Data inventory",
+    "Right to be forgotten",
+    "Data retention"
+   ],
+   "answer": 3,
+   "why": [
+    "Attestation is a formal statement that something is true. It does not set how long data is kept.",
+    "A data inventory lists what data exists and where. It does not set how long to keep it.",
+    "The right to be forgotten starts when a person asks for erasure. Here, the company's own rule sets the time limit.",
+    "Data retention rules set how long data is kept and when it must be deleted. Keeping personal data only as long as needed is a key privacy rule."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.4: Privacy - Data inventory and retention",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.4-v05",
+   "obj": "5.4",
+   "set": "vault",
+   "q": "A small online store based in Canada sells to customers in Europe and the United States. Which statement about its privacy legal obligations is MOST accurate?",
+   "options": [
+    "Privacy laws only apply to large firms, not small stores",
+    "It only needs Canada's law, because it is based there",
+    "It may have to follow the laws where its customers live",
+    "It can pick one country's law and ignore all the others"
+   ],
+   "answer": 2,
+   "why": [
+    "Many privacy laws apply to small businesses too. Being small does not remove the duty to protect personal data.",
+    "Laws such as GDPR protect people in their region, wherever the company is based. Home-country law alone is not enough.",
+    "Privacy laws can be local/regional, national, or global in reach. Laws like the EU's GDPR (General Data Protection Regulation) protect people in that region even when the company is abroad.",
+    "A company cannot choose which law applies. Each law applies to the people and places it covers."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.4: Privacy - Legal implications (local/regional, national, global)",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.4-v06",
+   "obj": "5.4",
+   "set": "vault",
+   "q": "A university decides which student records to collect, why it collects them, and how long to use them. A software company runs the records system for the university. What is the university's privacy role?",
+   "options": [
+    "Data subject",
+    "Data processor",
+    "Data controller",
+    "Data custodian"
+   ],
+   "answer": 2,
+   "why": [
+    "The students are the data subjects, because the data is about them.",
+    "The software company is the processor. It handles data for the university and follows its instructions.",
+    "The controller decides the purpose and means of processing personal data. The university makes those decisions.",
+    "A custodian looks after stored data day to day. Deciding why data is used is the controller's job."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.4: Privacy - Controller vs. processor",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.4-v07",
+   "obj": "5.4",
+   "set": "vault",
+   "q": "A bank sends a yearly report to its national regulator showing that it meets required security controls. Which type of compliance reporting is this?",
+   "options": [
+    "Acknowledgement",
+    "Internal reporting",
+    "External reporting",
+    "Automation"
+   ],
+   "answer": 2,
+   "why": [
+    "Acknowledgement is a person confirming they know and accept a rule, such as by signing a policy.",
+    "Internal reporting goes to people inside the bank, such as managers or the board.",
+    "The report goes to an outside party, the regulator. That makes it external compliance reporting.",
+    "Automation means tools check compliance without manual work. It is not about who receives a report."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.4: Compliance reporting - External",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.4-v08",
+   "obj": "5.4",
+   "set": "vault",
+   "q": "News reports reveal that a fitness app broke privacy rules. No fine is issued, but many users delete the app and move to a competitor. Which consequence of non-compliance is this?",
+   "options": [
+    "Reputational damage",
+    "Sanctions",
+    "Loss of license",
+    "Contractual impacts"
+   ],
+   "answer": 0,
+   "why": [
+    "Users lost trust and left. Harm to an organization's good name is reputational damage.",
+    "Sanctions are penalties from a government or regulator. No authority acted here.",
+    "Loss of license means losing official permission to operate. The app can still operate.",
+    "Contractual impacts come from breaking a contract term. Users simply chose to leave."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.4: Consequences of non-compliance - Reputational damage",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.5-p01",
+   "obj": "5.5",
+   "set": "practice",
+   "q": "Before a penetration test, the testers receive network diagrams, source code, and administrator accounts. Which type of test environment is this?",
+   "options": [
+    "Partially known environment",
+    "Known environment",
+    "Unknown environment",
+    "Passive reconnaissance"
+   ],
+   "answer": 1,
+   "why": [
+    "In a partially known environment, testers get only some information, such as IP ranges.",
+    "In a known environment test, testers get full details about the systems before they start, so they can test deeply.",
+    "In an unknown environment, testers get little or no information, like an outside attacker.",
+    "Passive reconnaissance is gathering public information without touching the target. It is not a test environment type."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.5: Penetration testing - Known environment",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.5-p02",
+   "obj": "5.5",
+   "set": "practice",
+   "q": "In the first stage of a test, a tester studies the company's website, job postings, and employees' social media profiles. She does not touch any company system. What is she doing?",
+   "options": [
+    "Integrated testing",
+    "Active reconnaissance",
+    "Defensive testing",
+    "Passive reconnaissance"
+   ],
+   "answer": 3,
+   "why": [
+    "Integrated testing has attack and defense teams working together. It is not about collecting public information.",
+    "Active reconnaissance touches the target, for example with port scans or ping sweeps.",
+    "Defensive testing is the blue team's work to detect and respond to attacks.",
+    "Passive reconnaissance gathers information from public sources without contacting the target's systems."
+   ],
+   "source": {
+    "title": "NIST SP 800-115: Target identification and analysis (reconnaissance)",
+    "url": "https://csrc.nist.gov/pubs/sp/800/115/final"
+   }
+  },
+  {
+   "id": "5.5-p03",
+   "obj": "5.5",
+   "set": "practice",
+   "q": "An outside auditor reviews a company's controls and then signs a formal statement that they work as the company described. What is this statement called?",
+   "options": [
+    "Self-assessment",
+    "Attestation",
+    "Rules of engagement",
+    "Reconnaissance"
+   ],
+   "answer": 1,
+   "why": [
+    "A self-assessment is done by the organization itself, not by an outside auditor.",
+    "An attestation is a formal statement, often from an independent auditor, that something is true, such as controls working.",
+    "Rules of engagement set the limits of a penetration test before it starts.",
+    "Reconnaissance is gathering information about a target, the first step of a penetration test."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.5: Attestation",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.5-p04",
+   "obj": "5.5",
+   "set": "practice",
+   "q": "Which group, usually made up of members of the board of directors, oversees an organization's internal and external audits?",
+   "options": [
+    "Audit committee",
+    "Change advisory board",
+    "Incident response team",
+    "Red team"
+   ],
+   "answer": 0,
+   "why": [
+    "The audit committee oversees audits, reviews their results, and makes sure problems get fixed.",
+    "A change advisory board approves changes to systems. It does not oversee audits.",
+    "An incident response team handles security incidents, such as malware outbreaks.",
+    "A red team plays the attacker in security exercises. It does not oversee audits."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.5: Internal - Audit committee",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.5-p05",
+   "obj": "5.5",
+   "set": "practice",
+   "q": "Staff from a national banking regulator visit a bank to check whether it follows the security rules that the law requires. Which type of audit is this?",
+   "options": [
+    "Regulatory audit",
+    "Self-assessment",
+    "Internal compliance audit",
+    "Defensive penetration test"
+   ],
+   "answer": 0,
+   "why": [
+    "A regulatory audit is an external audit by a government body to check that legal requirements are met.",
+    "A self-assessment is done by the bank on itself, not by a regulator.",
+    "An internal compliance audit is run by the bank's own staff. The regulator is an outside body.",
+    "A defensive test is the blue team detecting and responding to attacks. The regulator is checking rules, not attacks."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.5: External - Regulatory",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.5-p06",
+   "obj": "5.5",
+   "set": "practice",
+   "q": "A tester follows an employee through a badge-controlled door, walks into the server room, and tries to plug a laptop into a network port. Which type of penetration test is this?",
+   "options": [
+    "Integrated",
+    "Passive reconnaissance",
+    "Defensive",
+    "Physical"
+   ],
+   "answer": 3,
+   "why": [
+    "Integrated testing has attackers and defenders working together and sharing results. Nothing here shows two teams working together.",
+    "Passive reconnaissance only gathers public information. Walking into the building is direct contact.",
+    "Defensive testing is the blue team watching for and stopping attacks. The tester here is attacking.",
+    "A physical penetration test checks building controls, such as doors, badges, and guards, by trying to get in."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.5: Penetration testing - Physical",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.5-p07",
+   "obj": "5.5",
+   "set": "practice",
+   "q": "A company wants a test that shows how a real outside attacker would do. The testers get only the company's name. Which test environment is this?",
+   "options": [
+    "Unknown environment",
+    "Known environment",
+    "Partially known environment",
+    "Self-assessment"
+   ],
+   "answer": 0,
+   "why": [
+    "In an unknown environment test, testers start with no inside information, just like a real outside attacker.",
+    "In a known environment test, testers get full details, such as diagrams and source code.",
+    "In a partially known environment test, testers get some details, such as IP ranges or a user account.",
+    "A self-assessment is an organization checking itself. It does not simulate an outside attacker."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.5: Penetration testing - Unknown environment",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.5-p08",
+   "obj": "5.5",
+   "set": "practice",
+   "q": "Before an upcoming external audit, the finance department uses a checklist to rate its own security controls and fix gaps. What is this?",
+   "options": [
+    "Independent third-party audit",
+    "Self-assessment",
+    "Regulatory examination",
+    "Attestation"
+   ],
+   "answer": 1,
+   "why": [
+    "An independent third-party audit is done by an outside firm. The department is checking itself.",
+    "A self-assessment is when a team checks its own controls, often to prepare for a formal audit.",
+    "A regulatory examination is done by a government regulator, not by the department.",
+    "An attestation is a formal statement that something is true, usually signed by an auditor. A checklist review is not that statement."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.5: Internal - Self-assessments",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.5-v01",
+   "obj": "5.5",
+   "set": "vault",
+   "q": "A tester runs a port scan against a company's public IP addresses to find which services are open. What is the tester doing?",
+   "options": [
+    "Passive reconnaissance",
+    "Active reconnaissance",
+    "Defensive testing",
+    "Attestation"
+   ],
+   "answer": 1,
+   "why": [
+    "Passive reconnaissance uses only public sources and does not touch the target. A port scan touches it.",
+    "A port scan sends packets to the target's systems. Any direct contact with the target is active reconnaissance.",
+    "Defensive testing is the blue team detecting and responding. The tester is gathering information to attack.",
+    "Attestation is a formal statement by an auditor. It is not information gathering."
+   ],
+   "source": {
+    "title": "NIST SP 800-115: Network discovery and port scanning",
+    "url": "https://csrc.nist.gov/pubs/sp/800/115/final"
+   }
+  },
+  {
+   "id": "5.5-v02",
+   "obj": "5.5",
+   "set": "vault",
+   "q": "A consultant hired to test a retail chain is given only its list of public IP addresses and one standard employee login. Which test environment is this?",
+   "options": [
+    "Integrated testing",
+    "Known environment",
+    "Unknown environment",
+    "Partially known environment"
+   ],
+   "answer": 3,
+   "why": [
+    "Integrated testing is attackers and defenders working together. It does not describe how much testers know.",
+    "A known environment test gives full details, such as diagrams and source code.",
+    "An unknown environment test gives testers little or no information.",
+    "The consultant has some inside information, but not full details. That is a partially known environment."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.5: Penetration testing - Partially known environment",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.5-v03",
+   "obj": "5.5",
+   "set": "vault",
+   "q": "During a security exercise, the company's SOC (security operations center) team watches logs and alerts, then detects and stops the simulated attack. Which type of penetration testing is the SOC team doing?",
+   "options": [
+    "Physical",
+    "Offensive",
+    "Defensive",
+    "Passive reconnaissance"
+   ],
+   "answer": 2,
+   "why": [
+    "Physical testing tries to get past locks, doors, and guards. The SOC is watching logs.",
+    "Offensive testing is the attacking side (red team) that tries to break in.",
+    "Defensive testing focuses on detecting, responding to, and stopping attacks. This is the blue team's role.",
+    "Passive reconnaissance gathers public information about a target. The SOC is responding to an attack."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.5: Penetration testing - Defensive",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.5-v04",
+   "obj": "5.5",
+   "set": "vault",
+   "q": "During a test, the red team (attackers) and the blue team (defenders) work side by side. Each time the red team finds a way in, it shows the blue team right away so detections can be improved. Which type of penetration testing is this?",
+   "options": [
+    "Defensive",
+    "Offensive",
+    "Integrated",
+    "Unknown environment"
+   ],
+   "answer": 2,
+   "why": [
+    "Defensive testing is only the detect-and-respond side. Here both sides work as one.",
+    "Offensive testing is only the attack side. Here attackers and defenders work together.",
+    "Integrated testing joins offensive and defensive work, and both teams share results in real time. This is sometimes called a purple team.",
+    "Unknown environment describes testers having no inside information. It does not describe teams working together."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.5: Penetration testing - Integrated",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.5-v05",
+   "obj": "5.5",
+   "set": "vault",
+   "q": "Large customers want proof from an unbiased outside party that a SaaS (software as a service) company's security controls work. Which option meets this need BEST?",
+   "options": [
+    "Internal compliance audit",
+    "Self-assessment",
+    "Independent third-party audit",
+    "Audit committee review"
+   ],
+   "answer": 2,
+   "why": [
+    "An internal compliance audit is run by the company's own staff. It is not from an outside party.",
+    "A self-assessment is done by the company itself, so customers will not see it as unbiased.",
+    "An independent audit firm has no stake in the result, so customers can trust its findings.",
+    "The audit committee is part of the company's own board. It oversees audits but is not an outside party."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.5: External - Independent third-party audit",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.5-v06",
+   "obj": "5.5",
+   "set": "vault",
+   "q": "A company's own audit team checks whether each department follows the company's data handling policy and reports gaps to management. Which type of audit is this?",
+   "options": [
+    "Independent third-party audit",
+    "Regulatory audit",
+    "Internal compliance audit",
+    "Unknown environment test"
+   ],
+   "answer": 2,
+   "why": [
+    "An independent third-party audit is done by an outside firm, not the company's own team.",
+    "A regulatory audit is done by a government body. Here the company's own team does the work.",
+    "The company's own auditors check that staff follow its policies and rules. That is an internal compliance audit.",
+    "An unknown environment test is a penetration test with no inside information. This is a policy review."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.5: Internal - Compliance",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.5-v07",
+   "obj": "5.5",
+   "set": "vault",
+   "q": "A company hires a team to attack its network the way a real criminal would, using exploits to break in and move between systems. Which type of penetration testing is this?",
+   "options": [
+    "Offensive",
+    "Defensive",
+    "Passive reconnaissance",
+    "Self-assessment"
+   ],
+   "answer": 0,
+   "why": [
+    "Offensive testing (red team) actively attacks systems to find and prove weaknesses.",
+    "Defensive testing (blue team) watches for and responds to attacks. This team is attacking.",
+    "Passive reconnaissance only gathers public information. This team is breaking in.",
+    "A self-assessment is a team reviewing its own controls, usually with a checklist."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.5: Penetration testing - Offensive",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.5-v08",
+   "obj": "5.5",
+   "set": "vault",
+   "q": "A company has only three days for a penetration test. It wants the testers to examine as much of its code and configuration as possible. Which test environment is BEST?",
+   "options": [
+    "Passive reconnaissance",
+    "Unknown environment",
+    "Partially known environment",
+    "Known environment"
+   ],
+   "answer": 3,
+   "why": [
+    "Passive reconnaissance only collects public information. It cannot examine internal code.",
+    "In an unknown environment, testers spend much of their time finding basic information first.",
+    "Testers get only part of the information, so they would miss some code and settings.",
+    "Giving testers full details saves discovery time, so they can test more code and settings in a short time."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.5: Penetration testing - Known environment",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.6-p01",
+   "obj": "5.6",
+   "set": "practice",
+   "q": "An email that looks like it comes from a bank asks the user to sign in. Which detail is the STRONGEST sign that it is a phishing attempt?",
+   "options": [
+    "The message is signed with a staff member's name",
+    "The message includes the bank's usual logo",
+    "The message arrived during normal business hours",
+    "The link text and the real address do not match"
+   ],
+   "answer": 3,
+   "why": [
+    "Anyone can type a name. A signature is not a warning sign by itself.",
+    "A logo is easy to copy, so it does not prove an email is real. But having a logo is not a warning sign either.",
+    "The time an email arrives tells you little. Real and fake emails both arrive during work hours.",
+    "Phishing emails often show a trusted address as link text but send you to a fake site. Hovering over the link shows the real address."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.6: Phishing - Recognizing a phishing attempt",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.6-p02",
+   "obj": "5.6",
+   "set": "practice",
+   "q": "An employee receives an email asking her to confirm her payroll details through a link within one hour. What should she do FIRST?",
+   "options": [
+    "Report it to the security team as policy says",
+    "Click the link to check if the site is real",
+    "Forward it to coworkers as a warning",
+    "Reply and ask the sender if it is real"
+   ],
+   "answer": 0,
+   "why": [
+    "Reporting lets the security team check the email and remove it from other inboxes. She should not click or reply.",
+    "Clicking could load malware or a fake login page. Never test a suspicious link yourself.",
+    "Forwarding spreads the phishing email to more people, who might click it.",
+    "Replying tells the attacker the address is active and starts a conversation with the attacker."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.6: Phishing - Responding to reported suspicious messages",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.6-p03",
+   "obj": "5.6",
+   "set": "practice",
+   "q": "Every month, the security team sends fake phishing emails to all staff, tracks who clicks, and gives short training to those who do. What is this practice called?",
+   "options": [
+    "Pretexting",
+    "Watering hole attack",
+    "Phishing campaign",
+    "Business email compromise"
+   ],
+   "answer": 2,
+   "why": [
+    "Pretexting is an attacker making up a story to get information. It is not a training program.",
+    "A watering hole attack infects a website that a target group often visits. It is a real attack, not training.",
+    "A phishing campaign in an awareness program sends safe, simulated phishing emails to test and train users.",
+    "Business email compromise is a real attack. It uses a hacked or fake business email to trick staff, often into paying money."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.6: Phishing - Campaigns",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.6-p04",
+   "obj": "5.6",
+   "set": "practice",
+   "q": "An employee accidentally sends a spreadsheet of customer data to the wrong external email address. Which type of anomalous behavior is this?",
+   "options": [
+    "Malicious",
+    "Risky",
+    "Unexpected",
+    "Unintentional"
+   ],
+   "answer": 3,
+   "why": [
+    "Malicious behavior means the person wanted to cause harm. This was an accident.",
+    "Risky behavior is a deliberate choice that adds risk, such as disabling security tools. This was a mistake.",
+    "Unexpected behavior is activity outside normal patterns, such as a login from another country at 3 a.m.",
+    "The employee did not mean to do it. Mistakes like sending data to the wrong person are unintentional behavior."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.6: Anomalous behavior recognition - Unintentional",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.6-p05",
+   "obj": "5.6",
+   "set": "practice",
+   "q": "A user turns off the antivirus on a work laptop so that a free tool downloaded from the internet will run. Which type of anomalous behavior is this?",
+   "options": [
+    "Unintentional",
+    "Risky",
+    "Unexpected",
+    "Malicious"
+   ],
+   "answer": 1,
+   "why": [
+    "Unintentional behavior is an accident. The user turned off the antivirus on purpose.",
+    "The user knowingly made a choice that weakens security. That is risky behavior that training should address.",
+    "Unexpected behavior is unusual activity, such as odd login times or places. This is a deliberate unsafe choice.",
+    "Malicious behavior aims to cause harm. The user only wanted the tool to work."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.6: Anomalous behavior recognition - Risky",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.6-p06",
+   "obj": "5.6",
+   "set": "practice",
+   "q": "An employee finds an unknown USB drive on the floor near the office elevators. Based on security awareness training, what should the employee do?",
+   "options": [
+    "Plug it into a home PC to check that it is safe",
+    "Plug it into a work PC to find the owner",
+    "Give it to the security team without plugging it in",
+    "Format it and keep it as a spare drive"
+   ],
+   "answer": 2,
+   "why": [
+    "A home PC can be infected too, and it may hold work data or connect to work. It is not a safe test.",
+    "Plugging it into a work PC could infect the company network. Attackers leave drives like this on purpose.",
+    "Unknown drives can carry malware that runs when plugged in. The security team can examine it safely.",
+    "Formatting means plugging it in first, and some malicious devices attack as soon as they connect."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.6: User guidance and training - Removable media and cables",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.6-p07",
+   "obj": "5.6",
+   "set": "practice",
+   "q": "Which practice should password management training recommend to employees?",
+   "options": [
+    "Write passwords in a notebook kept in the desk",
+    "Reuse one strong password for all work sites",
+    "Change passwords every 30 days by adding a number",
+    "Use a password manager with a unique password per site"
+   ],
+   "answer": 3,
+   "why": [
+    "Anyone who opens the desk can read the passwords. It is not a secure place to store them.",
+    "If that one password is stolen, every account that uses it is at risk.",
+    "NIST (National Institute of Standards and Technology) advises against forced regular changes. Small, predictable changes are easy to guess.",
+    "A password manager makes long, unique passwords easy. If one site is breached, other accounts stay safe."
+   ],
+   "source": {
+    "title": "NIST SP 800-63B: Memorized secret verifiers (password guidance)",
+    "url": "https://pages.nist.gov/800-63-3/sp800-63b.html"
+   }
+  },
+  {
+   "id": "5.6-p08",
+   "obj": "5.6",
+   "set": "practice",
+   "q": "Each quarter, the awareness team shows leaders how phishing click rates and report rates have changed since earlier quarters. Which type of reporting is this?",
+   "options": [
+    "Initial",
+    "Recurring",
+    "External",
+    "Regulatory"
+   ],
+   "answer": 1,
+   "why": [
+    "Initial reporting covers the first results of a new program. These reports compare many quarters over time.",
+    "Recurring reporting repeats on a schedule and tracks trends over time. It shows if the program works in the long term.",
+    "External reporting goes to outside groups, such as regulators. These reports go to the company's own leaders.",
+    "Regulatory reporting is sent to a government regulator because a law requires it. These reports are for internal leaders."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.6: Reporting and monitoring - Recurring",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.6-v01",
+   "obj": "5.6",
+   "set": "vault",
+   "q": "Which of the following is the BEST example of unexpected behavior that monitoring should flag?",
+   "options": [
+    "An HR clerk suddenly opens many engineering files",
+    "A user mistypes the address of a company website",
+    "A user installs software that IT has not approved",
+    "A user leaves a USB drive behind at a coffee shop"
+   ],
+   "answer": 0,
+   "why": [
+    "An HR clerk does not normally work with engineering files. Activity that does not match a user's normal pattern is unexpected behavior.",
+    "Typing the wrong address is a mistake. That is unintentional behavior.",
+    "Installing unapproved software is a deliberate unsafe choice. That is risky behavior.",
+    "Losing a drive by accident is unintentional behavior, not unexpected activity."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.6: Anomalous behavior recognition - Unexpected",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.6-v02",
+   "obj": "5.6",
+   "set": "vault",
+   "q": "An employee posts a photo of her desk on social media. A whiteboard behind her shows internal server names and the plan for next week's system upgrade. Which training topic BEST addresses this?",
+   "options": [
+    "Removable media and cables",
+    "Operational security",
+    "Password management",
+    "Phishing recognition"
+   ],
+   "answer": 1,
+   "why": [
+    "This topic covers USB drives and cables that can carry malware. No device was involved.",
+    "Operational security (OPSEC) training teaches staff not to leak sensitive details, such as system names and plans, in public posts.",
+    "Password management covers creating and storing passwords. The leak here is system names and plans.",
+    "Phishing training teaches users to spot fake messages. The problem here is what the employee shared."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.6: User guidance and training - Operational security",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.6-v03",
+   "obj": "5.6",
+   "set": "vault",
+   "q": "On a train, an employee notices a stranger reading her laptop screen, so she closes the laptop. Which part of security awareness training did she use?",
+   "options": [
+    "Password management",
+    "Situational awareness",
+    "Insider threat",
+    "Removable media and cables"
+   ],
+   "answer": 1,
+   "why": [
+    "Password management is about creating and storing passwords well. She reacted to someone watching her screen.",
+    "Situational awareness means noticing what is happening around you, such as people watching your screen, and reacting.",
+    "Insider threat training covers risks from people inside the company. The stranger is not an insider.",
+    "This topic covers USB drives and cables. No device was involved."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.6: User guidance and training - Situational awareness",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.6-v04",
+   "obj": "5.6",
+   "set": "vault",
+   "q": "A coworker often asks for access his job does not need and copies large amounts of data to personal cloud storage late at night. Training tells staff to report this. Which training topic is this?",
+   "options": [
+    "Hybrid/remote work",
+    "Password management",
+    "Insider threat",
+    "Phishing recognition"
+   ],
+   "answer": 2,
+   "why": [
+    "Hybrid and remote work training covers working safely from home or public places. Nothing here is about location.",
+    "Password management covers creating and storing passwords. It does not cover a coworker's odd behavior.",
+    "Insider threat training teaches staff to spot and report warning signs from people who already have access.",
+    "Phishing training teaches users to spot fake messages. No message is involved."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.6: User guidance and training - Insider threat",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.6-v05",
+   "obj": "5.6",
+   "set": "vault",
+   "q": "Before a trade show, staff are told not to use free charging cables handed out there, because a cable can hide a small chip that attacks the connected device. Which training topic is this?",
+   "options": [
+    "Removable media and cables",
+    "Policy/handbooks",
+    "Insider threat",
+    "Password management"
+   ],
+   "answer": 0,
+   "why": [
+    "This topic warns that USB drives, and even cables, can hide hardware that attacks a device.",
+    "Policy and handbook training covers the company's written rules in general. This warning is about a specific hardware risk.",
+    "Insider threat covers risks from people inside the company. The cables come from outside.",
+    "Password management covers creating and storing passwords. Cables are not part of it."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.6: User guidance and training - Removable media and cables",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.6-v06",
+   "obj": "5.6",
+   "set": "vault",
+   "q": "Several users report the same suspicious email. The security team confirms it is phishing. Which action BEST protects users who have not opened it yet?",
+   "options": [
+    "Remove the email from all inboxes and block the sender",
+    "Ask the reporters to forward it to all staff as a warning",
+    "Lock the accounts of the users who reported it",
+    "Reply to the sender and ask them to stop sending"
+   ],
+   "answer": 0,
+   "why": [
+    "Removing every copy and blocking the sender stops other users from clicking. Quick action is the reason reporting exists.",
+    "Forwarding spreads the phishing email further. More people could click the link.",
+    "The reporters did the right thing. Punishing them would stop people from reporting in the future.",
+    "Replying confirms the address is active. It does nothing to protect other users."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.6: Phishing - Responding to reported suspicious messages",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.6-v07",
+   "obj": "5.6",
+   "set": "vault",
+   "q": "A security team chooses next year's training topics, decides which staff groups need which lessons, and sets a schedule. Which phase of the awareness program is this?",
+   "options": [
+    "Recurring reporting",
+    "Execution",
+    "Development",
+    "Initial reporting"
+   ],
+   "answer": 2,
+   "why": [
+    "Recurring reporting measures results again and again over time. Nothing has been delivered yet.",
+    "Execution is delivering the training to staff, after it has been developed.",
+    "Development is planning and creating the program: topics, audience, materials, and schedule.",
+    "Initial reporting covers the first results of the program. Nothing has been delivered or measured yet."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.6: Development",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  },
+  {
+   "id": "5.6-v08",
+   "obj": "5.6",
+   "set": "vault",
+   "q": "A company now lets staff work from home three days a week. It adds lessons on securing home Wi-Fi, using the VPN (virtual private network), and keeping family members off work laptops. Which training topic is this?",
+   "options": [
+    "Phishing recognition",
+    "Removable media and cables",
+    "Insider threat",
+    "Hybrid/remote work"
+   ],
+   "answer": 3,
+   "why": [
+    "Phishing training teaches users to spot fake messages. These lessons are about home Wi-Fi and VPN use.",
+    "This topic covers USB drives and cables. These lessons are about home networks and devices.",
+    "Insider threat training covers staff who misuse their access. These lessons are about working safely at home.",
+    "These lessons cover the risks of working outside the office, such as home networks and shared devices."
+   ],
+   "source": {
+    "title": "CompTIA SY0-701 objectives 5.6: User guidance and training - Hybrid/remote work environments",
+    "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+   }
+  }
+ ]
+}

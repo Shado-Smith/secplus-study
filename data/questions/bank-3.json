@@ -1,0 +1,1582 @@
+{
+  "domain": "4",
+  "concepts": [
+    {
+      "obj": "4.2",
+      "title": "Asset management: buy, track, retire",
+      "points": [
+        "**Acquisition/procurement**: check security before buying (approved vendors, support, updates), so risky products never arrive.",
+        "**Assignment/accounting**: each asset has an **owner** who is accountable, and a **classification** (e.g., public, confidential) that sets how it is protected.",
+        "**Monitoring/asset tracking**: keep an accurate **inventory** and use **enumeration** (discovery scans) to find unknown devices and software. You cannot protect what you do not know about.",
+        "**Disposal/decommissioning**: **sanitize** (wipe) media for reuse or **destroy** it, get a **certificate** as proof, and check **data retention** rules before deleting anything."
+      ],
+      "example": "A discovery scan finds a laptop that is not in the inventory. The team blocks it, finds its owner, and adds it to the records."
+    },
+    {
+      "obj": "4.3",
+      "title": "Vulnerability management: find, rank, fix, check",
+      "points": [
+        "**Identify**: vulnerability scans, **static analysis** (code not running), **dynamic analysis** (running app), **package monitoring**, threat feeds (**OSINT**, paid, dark web), penetration tests, **bug bounty** programs, and audits.",
+        "**Analyze**: confirm results (**false positive** = reported but not real; **false negative** = real but missed), then prioritize with **CVSS**, **CVE** IDs, your environment, and risk tolerance.",
+        "**Respond**: **patch**. If you cannot, use **segmentation**, **compensating controls**, insurance, or a documented **exception**.",
+        "**Validate** with a **rescan**, audit, or verification, then **report** the results."
+      ],
+      "example": "A critical flaw is found on a server that cannot be patched yet. The team isolates it on its own network segment, records an exception, and rescans after the vendor patch arrives.",
+      "terms": [
+        [
+          "CVE",
+          "Common Vulnerabilities and Exposures (ID of a known flaw)"
+        ],
+        [
+          "CVSS",
+          "Common Vulnerability Scoring System (0.0-10.0 severity)"
+        ],
+        [
+          "OSINT",
+          "Open-source intelligence"
+        ],
+        [
+          "SAST / DAST",
+          "Static / dynamic application security testing"
+        ]
+      ]
+    },
+    {
+      "obj": "4.4",
+      "title": "Alerting and monitoring",
+      "points": [
+        "Monitor **systems**, **applications**, and **infrastructure** so problems are seen quickly.",
+        "A **SIEM** does **log aggregation**, correlates events, raises **alerts**, and makes **reports**. Old logs are **archived** for compliance.",
+        "**Alert tuning** cuts false positives; **validation** confirms an alert is real; **quarantine** isolates a bad file or host.",
+        "Tools: **SCAP** and **benchmarks** check settings; **agents** run on the host, **agentless** tools connect remotely; **NetFlow** shows who talked to whom; **SNMP traps** are alerts sent by devices; plus antivirus, **DLP**, and vulnerability scanners."
+      ],
+      "example": "A SIEM sees 50 failed logins, then one success from a new country on the same account. It raises a high alert, and the analyst disables the account.",
+      "terms": [
+        [
+          "SIEM",
+          "Security information and event management"
+        ],
+        [
+          "SCAP",
+          "Security Content Automation Protocol"
+        ],
+        [
+          "SNMP",
+          "Simple Network Management Protocol"
+        ],
+        [
+          "DLP",
+          "Data loss prevention"
+        ]
+      ]
+    },
+    {
+      "obj": "4.5",
+      "title": "Tuning enterprise security tools",
+      "points": [
+        "**Firewall** rules and **ACLs** are read top-down (first match wins) and filter by IP, **port**, and **protocol**. Public servers go in a **screened subnet**.",
+        "**IDS/IPS** use **signatures** and **trends**. **Web filters** and **DNS filtering** block by URL, **category**, and **reputation**.",
+        "OS security: **Group Policy** (Windows) and **SELinux** (Linux). Pick **secure protocols**: SSH, not Telnet.",
+        "Email: **SPF** lists allowed senders, **DKIM** signs mail, **DMARC** sets the policy for failures.",
+        "Also: **FIM**, **DLP**, **NAC**, **EDR/XDR**, and **UBA**."
+      ],
+      "example": "After spoofed emails use the company domain, the admin publishes SPF, signs mail with DKIM, and sets a DMARC policy of reject.",
+      "terms": [
+        [
+          "ACL",
+          "Access control list"
+        ],
+        [
+          "FIM",
+          "File integrity monitoring"
+        ],
+        [
+          "NAC",
+          "Network access control"
+        ],
+        [
+          "EDR / XDR",
+          "Endpoint / extended detection and response"
+        ],
+        [
+          "UBA",
+          "User behavior analytics"
+        ]
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "4.2-p01",
+      "obj": "4.2",
+      "set": "practice",
+      "q": "Before buying new network switches, a security team checks that the vendor gives regular security updates and has a good security record. Which asset management activity is this?",
+      "options": [
+        "Asset enumeration",
+        "Acquisition/procurement process",
+        "Decommissioning",
+        "Data retention"
+      ],
+      "answer": 1,
+      "why": [
+        "Enumeration means finding and listing assets already on the network, not checking a vendor before buying.",
+        "Right. Security checks during buying (acquisition/procurement) stop risky or unsupported products from entering the company.",
+        "Decommissioning is retiring an asset at the end of its life, not buying a new one.",
+        "Data retention is about how long data must be kept, not about choosing vendors."
+      ],
+      "source": {
+        "title": "NIST SP 800-53r5, SA family: System and Services Acquisition",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+      }
+    },
+    {
+      "id": "4.2-p02",
+      "obj": "4.2",
+      "set": "practice",
+      "q": "Which asset management concept makes a specific person or team accountable for an asset's security and proper use?",
+      "options": [
+        "Classification",
+        "Enumeration",
+        "Sanitization",
+        "Ownership"
+      ],
+      "answer": 3,
+      "why": [
+        "Classification labels how sensitive an asset or its data is; it does not name who is accountable.",
+        "Enumeration is discovering and listing assets, not giving someone responsibility for them.",
+        "Sanitization is removing data from media before reuse or disposal.",
+        "Right. An asset owner is accountable for the asset, for example approving access and making sure it is protected."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.2: Assignment/accounting - Ownership",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.2-p03",
+      "obj": "4.2",
+      "set": "practice",
+      "q": "What is the main purpose of data classification?",
+      "options": [
+        "To set protection rules based on data sensitivity",
+        "To set how long data must be kept before deletion",
+        "To find every device and data store on the network",
+        "To prove that old media was destroyed correctly"
+      ],
+      "answer": 0,
+      "why": [
+        "Right. Classification sorts data into levels (such as public or confidential), and each level has its own protection rules.",
+        "How long data is kept is set by data retention rules, not by classification.",
+        "Finding devices and data stores is enumeration (discovery), not classification.",
+        "Proof of destruction is certification, which happens at disposal time."
+      ],
+      "source": {
+        "title": "CIS Controls v8, Control 3: Data Protection (data classification scheme)",
+        "url": "https://www.cisecurity.org/controls"
+      }
+    },
+    {
+      "id": "4.2-p04",
+      "obj": "4.2",
+      "set": "practice",
+      "q": "An administrator runs a discovery scan across all subnets to find every connected device, including devices that are missing from the company records. What is this process called?",
+      "options": [
+        "Sanitization",
+        "Classification",
+        "Enumeration",
+        "Procurement"
+      ],
+      "answer": 2,
+      "why": [
+        "Sanitization removes data from storage media; it does not discover devices.",
+        "Classification labels data or assets by sensitivity; it does not find them.",
+        "Right. Enumeration actively discovers and lists the assets that really exist, so unknown devices can be found.",
+        "Procurement is the buying process, which happens before assets reach the network."
+      ],
+      "source": {
+        "title": "CIS Controls v8, Control 1: Inventory and Control of Enterprise Assets (active discovery)",
+        "url": "https://www.cisecurity.org/controls"
+      }
+    },
+    {
+      "id": "4.2-p05",
+      "obj": "4.2",
+      "set": "practice",
+      "q": "During an audit, a team finds an old web server that is still running but is not listed in any company records. It has never been patched. Which asset management activity failed?",
+      "options": [
+        "Data retention",
+        "Certification",
+        "Monitoring/asset tracking",
+        "Classification"
+      ],
+      "answer": 2,
+      "why": [
+        "Data retention is about how long to keep data, not about knowing which servers exist.",
+        "Certification proves that media was destroyed or wiped at disposal time.",
+        "Right. Asset tracking keeps an up-to-date inventory. Nobody can patch or protect a server that nobody knows about.",
+        "Classification sets how sensitive data is; the problem here is a server missing from the inventory."
+      ],
+      "source": {
+        "title": "NIST SP 800-53r5, CM-8: System Component Inventory",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+      }
+    },
+    {
+      "id": "4.2-p06",
+      "obj": "4.2",
+      "set": "practice",
+      "q": "Which disposal approach removes data from a drive so it cannot be recovered, but leaves the drive usable?",
+      "options": [
+        "Sanitization",
+        "Destruction",
+        "Certification",
+        "Data retention"
+      ],
+      "answer": 0,
+      "why": [
+        "Right. Sanitization (for example, secure erase or overwriting) removes the data so it cannot be recovered, and the drive can be reused.",
+        "Destruction, such as shredding, also protects the data, but the drive can never be used again.",
+        "Certification is the paperwork that proves sanitization or destruction happened; it does not remove data.",
+        "Data retention sets how long data must be kept, not how to remove it."
+      ],
+      "source": {
+        "title": "NIST SP 800-88r1, Guidelines for Media Sanitization",
+        "url": "https://csrc.nist.gov/pubs/sp/800/88/r1/final"
+      }
+    },
+    {
+      "id": "4.2-p07",
+      "obj": "4.2",
+      "set": "practice",
+      "q": "Which document proves that a company's old storage media was destroyed properly?",
+      "options": [
+        "Service-level agreement (SLA)",
+        "Non-disclosure agreement (NDA)",
+        "Memorandum of understanding (MOU)",
+        "Certificate of destruction"
+      ],
+      "answer": 3,
+      "why": [
+        "An SLA (service-level agreement) sets service targets such as uptime; it does not prove destruction.",
+        "An NDA (non-disclosure agreement) is a promise to keep information secret; it is not proof of destruction.",
+        "An MOU (memorandum of understanding) is a general agreement between parties, not proof of a finished task.",
+        "Right. A certificate of destruction is signed proof, often from a disposal vendor, that the media was destroyed."
+      ],
+      "source": {
+        "title": "NIST SP 800-88r1, Guidelines for Media Sanitization (certificate of sanitization/destruction)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/88/r1/final"
+      }
+    },
+    {
+      "id": "4.2-p08",
+      "obj": "4.2",
+      "set": "practice",
+      "q": "Before decommissioning an old server, a team checks whether a law requires the company to keep its financial records for several more years. Which concept are they checking?",
+      "options": [
+        "Data sanitization",
+        "Data retention",
+        "Enumeration",
+        "Ownership"
+      ],
+      "answer": 1,
+      "why": [
+        "Sanitization is wiping the data, which they should do only after retention needs are met.",
+        "Right. Data retention rules say how long data must be kept, so the records must be saved before the server is wiped.",
+        "Enumeration finds and lists assets; it does not decide how long data is kept.",
+        "Ownership names who is accountable for the asset, not how long the law requires data to be kept."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.2: Disposal/decommissioning - Data retention",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.2-v01",
+      "obj": "4.2",
+      "set": "vault",
+      "q": "An employee buys a cheap smart camera online with a company card and connects it to the office network. No security review was done. Which asset management process was skipped?",
+      "options": [
+        "Data retention",
+        "Sanitization",
+        "Certification",
+        "Acquisition/procurement"
+      ],
+      "answer": 3,
+      "why": [
+        "Data retention covers how long data is kept, not how devices are bought.",
+        "Sanitization wipes data from media at reuse or disposal time.",
+        "Certification is proof of destruction or sanitization at the end of an asset's life.",
+        "Right. The approved acquisition/procurement process should check a product's security before it is bought and connected."
+      ],
+      "source": {
+        "title": "NIST SP 800-53r5, SA family: System and Services Acquisition",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+      }
+    },
+    {
+      "id": "4.2-v02",
+      "obj": "4.2",
+      "set": "vault",
+      "q": "A spreadsheet is labeled 'Confidential', so it must be encrypted and shared only with approved staff. What sets these handling rules?",
+      "options": [
+        "Its retention period",
+        "Its data classification",
+        "Its enumeration results",
+        "Its certificate of destruction"
+      ],
+      "answer": 1,
+      "why": [
+        "A retention period decides how long data is kept, not how it is protected while in use.",
+        "Right. The classification level (here, Confidential) decides which protections the data needs.",
+        "Enumeration results list which assets exist; they do not set handling rules.",
+        "A certificate of destruction proves media was destroyed; it applies at disposal, not to daily handling."
+      ],
+      "source": {
+        "title": "CIS Controls v8, Control 3: Data Protection (data classification scheme)",
+        "url": "https://www.cisecurity.org/controls"
+      }
+    },
+    {
+      "id": "4.2-v03",
+      "obj": "4.2",
+      "set": "vault",
+      "q": "A security flaw is found in a database that holds customer data, but nobody knows who can approve downtime to fix it. Which asset management element is missing?",
+      "options": [
+        "Asset enumeration",
+        "Media sanitization",
+        "Asset ownership",
+        "Data retention"
+      ],
+      "answer": 2,
+      "why": [
+        "The database is already known, so discovery is not the problem; the missing piece is an accountable person.",
+        "Sanitization removes data from media; it has nothing to do with approving fixes.",
+        "Right. Every asset should have an owner who is accountable and can make decisions, such as approving a fix.",
+        "Data retention is about how long data is kept, not who makes decisions about the asset."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.2: Assignment/accounting - Ownership",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.2-v04",
+      "obj": "4.2",
+      "set": "vault",
+      "q": "A team uses a tool to list every application and version installed on 3,000 laptops, so unapproved software stands out. Which asset management activity is this?",
+      "options": [
+        "Enumeration",
+        "Sanitization",
+        "Certification",
+        "Data retention"
+      ],
+      "answer": 0,
+      "why": [
+        "Right. Enumeration discovers and lists what is really installed, so unknown or unapproved software can be found.",
+        "Sanitization removes data from storage media; it does not list software.",
+        "Certification is proof that media was destroyed or wiped.",
+        "Data retention sets how long data is kept; it does not discover installed software."
+      ],
+      "source": {
+        "title": "CIS Controls v8, Control 2: Inventory and Control of Software Assets",
+        "url": "https://www.cisecurity.org/controls"
+      }
+    },
+    {
+      "id": "4.2-v05",
+      "obj": "4.2",
+      "set": "vault",
+      "q": "A company puts an asset tag on every laptop and records who has each one in a central database. Which asset management activity does this support?",
+      "options": [
+        "Asset tracking",
+        "Media sanitization",
+        "Procurement",
+        "Data retention"
+      ],
+      "answer": 0,
+      "why": [
+        "Right. Tags plus a central record let the company track each asset and quickly see if one is lost or missing.",
+        "Sanitization removes data from media at reuse or disposal time.",
+        "Procurement is the buying process, which happens before the laptop is tagged and assigned.",
+        "Data retention is about how long data is kept, not where devices are."
+      ],
+      "source": {
+        "title": "NIST SP 800-53r5, CM-8: System Component Inventory",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+      }
+    },
+    {
+      "id": "4.2-v06",
+      "obj": "4.2",
+      "set": "vault",
+      "q": "A company has broken SSDs that once held secret product designs. The drives will not be reused, and the data must never be recoverable. Which disposal method is BEST?",
+      "options": [
+        "Overwrite every sector once with zeros",
+        "Delete all partitions on each drive",
+        "Physically shred the drives",
+        "Run a quick format on each drive"
+      ],
+      "answer": 2,
+      "why": [
+        "Broken drives often cannot be overwritten, and simple overwriting is not reliable on SSDs.",
+        "Deleting partitions leaves the data on the flash chips, where it can be recovered.",
+        "Right. The drives are broken and will not be reused, so physical destruction is the surest way to make the data unrecoverable.",
+        "A quick format does not remove the stored data, so it can often be recovered."
+      ],
+      "source": {
+        "title": "NIST SP 800-88r1, Guidelines for Media Sanitization (Destroy)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/88/r1/final"
+      }
+    },
+    {
+      "id": "4.2-v07",
+      "obj": "4.2",
+      "set": "vault",
+      "q": "After a recycling vendor shreds a company's old drives, the vendor sends a signed document that lists each drive's serial number. What is this document?",
+      "options": [
+        "Asset inventory report",
+        "Certificate of destruction",
+        "Data retention policy",
+        "Acceptable use policy"
+      ],
+      "answer": 1,
+      "why": [
+        "An inventory report lists assets the company has; it does not prove that a vendor destroyed them.",
+        "Right. A certificate of destruction is the vendor's signed proof that each listed drive was destroyed.",
+        "A data retention policy sets how long data is kept; it is written by the company, not sent by a vendor.",
+        "An acceptable use policy tells users how they may use company systems."
+      ],
+      "source": {
+        "title": "NIST SP 800-88r1, Guidelines for Media Sanitization (certificate of sanitization/destruction)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/88/r1/final"
+      }
+    },
+    {
+      "id": "4.2-v08",
+      "obj": "4.2",
+      "set": "vault",
+      "q": "Which asset management concept sets how long records must be kept before they can be deleted?",
+      "options": [
+        "Data classification",
+        "Enumeration",
+        "Certification",
+        "Data retention"
+      ],
+      "answer": 3,
+      "why": [
+        "Classification sets how sensitive data is and how to protect it, not how long to keep it.",
+        "Enumeration finds and lists assets; it does not set time limits for data.",
+        "Certification proves media was destroyed or sanitized.",
+        "Right. Data retention rules, often based on laws or regulations, set how long data must be kept."
+      ],
+      "source": {
+        "title": "CIS Controls v8, Safeguard 3.4: Enforce Data Retention",
+        "url": "https://www.cisecurity.org/controls"
+      }
+    },
+    {
+      "id": "4.3-p01",
+      "obj": "4.3",
+      "set": "practice",
+      "q": "Which type of application testing reviews source code for security flaws without running the program?",
+      "options": [
+        "Dynamic analysis",
+        "Penetration testing",
+        "Static analysis",
+        "Package monitoring"
+      ],
+      "answer": 2,
+      "why": [
+        "Dynamic analysis (DAST) tests the application while it is running, not the source code at rest.",
+        "Penetration testing actively attacks running systems to find and exploit weaknesses.",
+        "Right. Static analysis (SAST) examines code without running it, so flaws can be found early in development.",
+        "Package monitoring tracks third-party libraries for known flaws; it does not review your own code."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.3: Application security - Static analysis",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.3-p02",
+      "obj": "4.3",
+      "set": "practice",
+      "q": "A vulnerability scanner reports an Apache web server flaw on a server. The admin confirms the server runs only Microsoft IIS and has no Apache software. What is this scan result?",
+      "options": [
+        "False positive",
+        "False negative",
+        "True positive",
+        "Zero-day"
+      ],
+      "answer": 0,
+      "why": [
+        "Right. A false positive is a reported vulnerability that is not really there.",
+        "A false negative is the opposite: a real vulnerability that the scanner missed.",
+        "A true positive is a real vulnerability that was correctly reported; here the flaw does not exist.",
+        "A zero-day is a real flaw with no patch yet; this report is simply wrong."
+      ],
+      "source": {
+        "title": "NIST CSRC Glossary: false positive",
+        "url": "https://csrc.nist.gov/glossary"
+      }
+    },
+    {
+      "id": "4.3-p03",
+      "obj": "4.3",
+      "set": "practice",
+      "q": "Using the CVSS v3.1 qualitative severity ratings, how is a vulnerability with a base score of 9.3 rated?",
+      "options": [
+        "Low",
+        "Medium",
+        "High",
+        "Critical"
+      ],
+      "answer": 3,
+      "why": [
+        "Low covers scores from 0.1 to 3.9.",
+        "Medium covers scores from 4.0 to 6.9.",
+        "High covers scores from 7.0 to 8.9, so 9.3 is above this range.",
+        "Right. In CVSS v3.1 (and v4.0), scores from 9.0 to 10.0 are Critical."
+      ],
+      "source": {
+        "title": "FIRST CVSS v3.1 Specification: qualitative severity rating scale",
+        "url": "https://www.first.org/cvss/"
+      }
+    },
+    {
+      "id": "4.3-p04",
+      "obj": "4.3",
+      "set": "practice",
+      "q": "A scan finds a serious flaw in a payment web server. The vendor's patch will not be ready for 60 days, so the team adds a web application firewall (WAF) rule that blocks the attack until then. What is this WAF rule?",
+      "options": [
+        "An exemption",
+        "A compensating control",
+        "A false positive",
+        "Cyber insurance"
+      ],
+      "answer": 1,
+      "why": [
+        "An exemption formally accepts the risk and does nothing to block the attack. Here the team adds a new protection.",
+        "A compensating control is a different safeguard that lowers the risk when the normal fix (the patch) cannot be applied yet.",
+        "A false positive is a scan result that is not a real problem. This flaw is real.",
+        "Cyber insurance moves the cost of an attack to an insurer. It does not block the attack."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Exam Objectives, 4.3 Vulnerability response and remediation: compensating controls",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.3-p05",
+      "obj": "4.3",
+      "set": "practice",
+      "q": "A software company invites outside security researchers to test its website and pays them for each valid flaw they report. What is this?",
+      "options": [
+        "Bug bounty program",
+        "Penetration test",
+        "Threat feed",
+        "System audit"
+      ],
+      "answer": 0,
+      "why": [
+        "Right. A bug bounty program rewards outside researchers for responsibly reporting real vulnerabilities.",
+        "A penetration test is a planned, contracted test by a hired team for a set time, not an open reward program.",
+        "A threat feed is a stream of threat information, such as malicious IP addresses; nobody is paid per flaw.",
+        "A system audit checks systems and processes against rules or standards."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.3: Responsible disclosure program - Bug bounty program",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.3-p06",
+      "obj": "4.3",
+      "set": "practice",
+      "q": "After installing a patch for a critical vulnerability, what is the BEST way to confirm the vulnerability is really fixed?",
+      "options": [
+        "Read the vendor's release notes",
+        "Check the CVSS base score again",
+        "Subscribe to a new threat feed",
+        "Rescan the affected system"
+      ],
+      "answer": 3,
+      "why": [
+        "Release notes say what the patch should fix, but they do not prove it worked on your system.",
+        "The CVSS base score describes the vulnerability itself; it does not change when you patch.",
+        "A threat feed brings in new threat information; it does not test your system.",
+        "Right. Rescanning is a key validation step; it shows whether the vulnerability is still detected after the fix."
+      ],
+      "source": {
+        "title": "NIST SP 800-40r4, Guide to Enterprise Patch Management Planning (verification)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/40/r4/final"
+      }
+    },
+    {
+      "id": "4.3-p07",
+      "obj": "4.3",
+      "set": "practice",
+      "q": "Which type of threat intelligence comes from free, public sources such as security blogs, news sites, and vendor advisories?",
+      "options": [
+        "Proprietary/third-party feed",
+        "Dark web monitoring",
+        "Open-source intelligence (OSINT)",
+        "Information-sharing organization"
+      ],
+      "answer": 2,
+      "why": [
+        "A proprietary or third-party feed is a paid, private service from a vendor.",
+        "Dark web monitoring watches hidden criminal sites and forums, not public blogs and news.",
+        "Right. OSINT (open-source intelligence) is information collected from free, public sources.",
+        "An information-sharing organization, such as an ISAC (Information Sharing and Analysis Center), shares data among its members."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.3: Threat feed - Open-source intelligence (OSINT)",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.3-p08",
+      "obj": "4.3",
+      "set": "practice",
+      "q": "A critical patch would break a key business application. Management formally accepts the risk, documents it, and sets a review date in 90 days. What is this called?",
+      "options": [
+        "A compensating control",
+        "An exception",
+        "Segmentation",
+        "Rescanning"
+      ],
+      "answer": 1,
+      "why": [
+        "A compensating control is an extra safeguard added to reduce risk; here management only accepted the risk.",
+        "Right. An exception is a formal, documented decision not to fix a vulnerability for now, usually with an end or review date.",
+        "Segmentation isolates a system in its own network section; no network change was made here.",
+        "Rescanning checks whether a fix worked; nothing was fixed here."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.3: Vulnerability response - Exceptions and exemptions",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.3-v01",
+      "obj": "4.3",
+      "set": "vault",
+      "q": "A tester runs a tool against a live web application, sends unusual inputs, and watches how the application responds. What type of application testing is this?",
+      "options": [
+        "Static analysis",
+        "Dynamic analysis",
+        "Package monitoring",
+        "Code signing"
+      ],
+      "answer": 1,
+      "why": [
+        "Static analysis reviews code without running it; here the application is live.",
+        "Right. Dynamic analysis (DAST) tests an application while it is running.",
+        "Package monitoring tracks third-party libraries for known flaws; it does not send inputs to the app.",
+        "Code signing proves who made the code and that it was not changed; it is not a test."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.3: Application security - Dynamic analysis",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.3-v02",
+      "obj": "4.3",
+      "set": "vault",
+      "q": "A development team uses many open-source libraries. Which practice alerts the team when a newly published vulnerability affects one of those libraries?",
+      "options": [
+        "Static code review",
+        "Penetration testing",
+        "Package monitoring",
+        "Bug bounty program"
+      ],
+      "answer": 2,
+      "why": [
+        "Static code review checks code at one point in time; it does not track new public flaws in libraries.",
+        "Penetration testing is a periodic attack simulation, not continuous tracking of library versions.",
+        "Right. Package monitoring tracks third-party packages and versions, and alerts when a known vulnerability is published.",
+        "A bug bounty pays outside researchers to find flaws in your product, not to track library advisories."
+      ],
+      "source": {
+        "title": "OWASP Top 10:2021, A06 Vulnerable and Outdated Components",
+        "url": "https://owasp.org/Top10/"
+      }
+    },
+    {
+      "id": "4.3-v03",
+      "obj": "4.3",
+      "set": "vault",
+      "q": "A vulnerability scan reports no issues on a server. Later that day, a penetration tester exploits an old, well-known flaw on the same server. What did the scan produce?",
+      "options": [
+        "A false positive",
+        "A true negative",
+        "A true positive",
+        "A false negative"
+      ],
+      "answer": 3,
+      "why": [
+        "A false positive is a reported flaw that is not real; here the scan reported nothing.",
+        "A true negative would mean the server really had no flaw, but the tester proved one existed.",
+        "A true positive means a real flaw was correctly reported, but the scan reported nothing.",
+        "Right. A false negative means a real vulnerability existed, but the scan missed it."
+      ],
+      "source": {
+        "title": "NIST CSRC Glossary: false negative",
+        "url": "https://csrc.nist.gov/glossary"
+      }
+    },
+    {
+      "id": "4.3-v04",
+      "obj": "4.3",
+      "set": "vault",
+      "q": "Two servers have the same vulnerability and the same CVSS base score. One is internet-facing; the other is on an isolated lab network. Which analysis factor explains fixing the internet-facing server first?",
+      "options": [
+        "Environmental variables",
+        "Vulnerability classification",
+        "Responsible disclosure",
+        "Compensating controls"
+      ],
+      "answer": 0,
+      "why": [
+        "Right. Environmental variables, such as internet exposure, change how risky the same flaw is in your setting.",
+        "Vulnerability classification groups flaws by type; both servers have the same flaw type.",
+        "Responsible disclosure is how researchers report flaws to vendors, not how you rank your own servers.",
+        "Compensating controls are extra protections you add; they are a response, not an analysis factor."
+      ],
+      "source": {
+        "title": "FIRST CVSS: Environmental metric group",
+        "url": "https://www.first.org/cvss/"
+      }
+    },
+    {
+      "id": "4.3-v05",
+      "obj": "4.3",
+      "set": "vault",
+      "q": "Which vulnerability identification method actively exploits weaknesses to show how far a real attacker could get?",
+      "options": [
+        "Vulnerability scanning",
+        "Static analysis",
+        "Threat feed",
+        "Penetration testing"
+      ],
+      "answer": 3,
+      "why": [
+        "Vulnerability scanning finds and lists possible weaknesses but usually does not exploit them.",
+        "Static analysis reviews source code without running it.",
+        "A threat feed supplies outside threat information; it does not test your network.",
+        "Right. Penetration testing simulates a real attack by exploiting weaknesses to show the true impact."
+      ],
+      "source": {
+        "title": "NIST SP 800-115, Technical Guide to Information Security Testing and Assessment",
+        "url": "https://csrc.nist.gov/pubs/sp/800/115/final"
+      }
+    },
+    {
+      "id": "4.3-v06",
+      "obj": "4.3",
+      "set": "vault",
+      "q": "A researcher finds a flaw in a vendor's router and reports it privately, giving the vendor time to release a fix before details become public. What does this describe?",
+      "options": [
+        "Dark web intelligence",
+        "Responsible disclosure",
+        "Proprietary threat feed",
+        "System/process audit"
+      ],
+      "answer": 1,
+      "why": [
+        "Dark web intelligence is information gathered from hidden criminal sites.",
+        "Right. Responsible disclosure means telling the vendor privately first, so users can be protected before the flaw is public.",
+        "A proprietary threat feed is a paid intelligence service, not a researcher's private report.",
+        "An audit checks systems or processes against a standard; it is not a way of reporting a flaw to a vendor."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.3: Responsible disclosure program",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.3-v07",
+      "obj": "4.3",
+      "set": "vault",
+      "q": "A company cannot remove all the risk from a known vulnerability, so it buys a policy that pays for losses after a cyberattack. Which vulnerability response is this?",
+      "options": [
+        "Insurance",
+        "Segmentation",
+        "Patching",
+        "Compensating control"
+      ],
+      "answer": 0,
+      "why": [
+        "Right. Cyber insurance moves (transfers) part of the money impact of an attack to an insurer.",
+        "Segmentation isolates systems on the network; no network change was made.",
+        "Patching fixes the flaw itself; here the flaw remains.",
+        "A compensating control is a technical or process safeguard that lowers risk; a policy that pays for losses is insurance."
+      ],
+      "source": {
+        "title": "NIST SP 800-40r4, Guide to Enterprise Patch Management Planning (risk transference)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/40/r4/final"
+      }
+    },
+    {
+      "id": "4.3-v08",
+      "obj": "4.3",
+      "set": "vault",
+      "q": "What does a CVE identifier, such as CVE-2024-3400, provide?",
+      "options": [
+        "A severity score from 0.0 to 10.0",
+        "A list of recommended secure settings",
+        "A unique ID for a public vulnerability",
+        "A pattern an IPS uses to block an exploit"
+      ],
+      "answer": 2,
+      "why": [
+        "A 0.0-10.0 severity score comes from CVSS (Common Vulnerability Scoring System), not CVE.",
+        "Recommended secure settings come from benchmarks, such as CIS Benchmarks.",
+        "Right. CVE (Common Vulnerabilities and Exposures) gives each publicly known vulnerability its own ID, so everyone can refer to the same flaw.",
+        "An exploit pattern used by an IPS (intrusion prevention system) is a signature."
+      ],
+      "source": {
+        "title": "CVE Program: About CVE IDs",
+        "url": "https://www.cve.org/"
+      }
+    },
+    {
+      "id": "4.4-p01",
+      "obj": "4.4",
+      "set": "practice",
+      "q": "Which tool collects logs from many sources, correlates related events, and raises security alerts?",
+      "options": [
+        "A DLP system",
+        "A NetFlow collector",
+        "An SNMP manager",
+        "A SIEM"
+      ],
+      "answer": 3,
+      "why": [
+        "DLP (data loss prevention) watches for sensitive data leaving the company; it is not a central log tool.",
+        "A NetFlow collector stores traffic flow records (who talked to whom), not logs from all systems.",
+        "An SNMP (Simple Network Management Protocol) manager watches device status; it does not correlate security logs.",
+        "Right. A SIEM (security information and event management) aggregates logs, correlates events, and alerts on suspicious patterns."
+      ],
+      "source": {
+        "title": "NIST SP 800-92, Guide to Computer Security Log Management (SIEM)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/92/final"
+      }
+    },
+    {
+      "id": "4.4-p02",
+      "obj": "4.4",
+      "set": "practice",
+      "q": "Analysts receive hundreds of SIEM alerts each day, and most turn out to be false positives. Which activity BEST reduces this problem?",
+      "options": [
+        "Log archiving",
+        "Alert tuning",
+        "Quarantine",
+        "Log aggregation"
+      ],
+      "answer": 1,
+      "why": [
+        "Archiving moves old logs to long-term storage; it does not change which alerts fire.",
+        "Right. Alert tuning adjusts rules and thresholds so fewer false positives are raised, and real alerts get attention.",
+        "Quarantine isolates a suspicious file or device; it does not fix noisy alert rules.",
+        "Log aggregation brings logs together in one place; adding more logs can create even more alerts."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.4: Alert response and remediation/validation - Alert tuning",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.4-p03",
+      "obj": "4.4",
+      "set": "practice",
+      "q": "Which message does a network device send by itself to a management server to report an event, such as a fan failure, without waiting to be polled?",
+      "options": [
+        "An SNMP get request",
+        "A SCAP check",
+        "An SNMP trap",
+        "An agentless scan"
+      ],
+      "answer": 2,
+      "why": [
+        "A get request is sent by the management server to poll the device, so it goes the other way.",
+        "A SCAP (Security Content Automation Protocol) check tests settings and is started by a scanner, not by the device.",
+        "Right. An SNMP trap is an alert a device sends on its own to the management server as soon as an event happens.",
+        "An agentless scan is started by a scanner that connects to the device; the device does not send it."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.4: Tools - SNMP traps",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.4-p04",
+      "obj": "4.4",
+      "set": "practice",
+      "q": "An analyst wants to see which internal hosts talked to which external IP addresses, how much data moved, and when, without storing full packet contents. Which data source fits BEST?",
+      "options": [
+        "NetFlow",
+        "Full packet capture",
+        "SCAP reports",
+        "Antivirus logs"
+      ],
+      "answer": 0,
+      "why": [
+        "Right. NetFlow records metadata about traffic flows (source, destination, ports, bytes, time) without the packet contents.",
+        "Full packet capture stores the whole packet contents, which the analyst wants to avoid.",
+        "SCAP reports show configuration and vulnerability results, not traffic between hosts.",
+        "Antivirus logs show malware detections on hosts, not network conversations."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.4: Tools - NetFlow",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.4-p05",
+      "obj": "4.4",
+      "set": "practice",
+      "q": "Which set of standards lets different security tools describe configuration checks and vulnerabilities in a common format, so results can be automated and compared?",
+      "options": [
+        "SNMP",
+        "SCAP",
+        "NetFlow",
+        "Syslog"
+      ],
+      "answer": 1,
+      "why": [
+        "SNMP (Simple Network Management Protocol) monitors and manages network devices; it does not define vulnerability checks.",
+        "Right. SCAP (Security Content Automation Protocol) is a NIST suite of standards for automated configuration and vulnerability checks.",
+        "NetFlow records network traffic flows; it does not describe configuration checks.",
+        "Syslog is a standard for sending log messages, not for describing configuration or vulnerability checks."
+      ],
+      "source": {
+        "title": "NIST CSRC Glossary: Security Content Automation Protocol (SCAP)",
+        "url": "https://csrc.nist.gov/glossary"
+      }
+    },
+    {
+      "id": "4.4-p06",
+      "obj": "4.4",
+      "set": "practice",
+      "q": "A company cannot install extra software on some old servers, but it still wants to check their patch levels by connecting remotely with admin credentials. Which approach fits?",
+      "options": [
+        "Agent-based monitoring",
+        "Endpoint DLP",
+        "Agentless scanning",
+        "Host-based IPS"
+      ],
+      "answer": 2,
+      "why": [
+        "Agent-based monitoring needs software installed on each server, which is not allowed here.",
+        "Endpoint DLP (data loss prevention) is also software on the host, and it watches data movement, not patch levels.",
+        "Right. Agentless tools connect over the network to check a system, so nothing needs to be installed on it.",
+        "A host-based IPS (intrusion prevention system) is software that must be installed on the host."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.4: Tools - Agents/agentless",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.4-p07",
+      "obj": "4.4",
+      "set": "practice",
+      "q": "Antivirus finds a malicious file on a laptop and moves it to a protected, isolated folder where it cannot run. What is this action called?",
+      "options": [
+        "Quarantine",
+        "Archiving",
+        "Alert tuning",
+        "Sandboxing"
+      ],
+      "answer": 0,
+      "why": [
+        "Right. Quarantine isolates a suspicious file (or device) so it cannot cause harm while it is reviewed.",
+        "Archiving moves old data or logs to long-term storage; it is not a response to malware.",
+        "Alert tuning changes detection rules to reduce false alerts; it does not move files.",
+        "Sandboxing runs a file in a safe test area to watch what it does; here the file is stopped from running."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.4: Alert response and remediation/validation - Quarantine",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.4-p08",
+      "obj": "4.4",
+      "set": "practice",
+      "q": "A company must keep security logs for one year for compliance, but its SIEM storage is almost full. Which monitoring activity should it use for older logs?",
+      "options": [
+        "Alert tuning",
+        "Quarantine",
+        "Scanning",
+        "Archiving"
+      ],
+      "answer": 3,
+      "why": [
+        "Alert tuning changes alert rules; it does not store logs.",
+        "Quarantine isolates infected files or hosts; it is not for log storage.",
+        "Scanning checks systems for weaknesses; it does not keep logs.",
+        "Right. Archiving moves older logs to cheaper long-term storage, so they are kept for compliance and investigations."
+      ],
+      "source": {
+        "title": "NIST SP 800-92, Guide to Computer Security Log Management (log retention and archival)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/92/final"
+      }
+    },
+    {
+      "id": "4.4-v01",
+      "obj": "4.4",
+      "set": "vault",
+      "q": "An analyst wants to link a VPN login, a file server access, and a large upload from three different devices into one timeline. Which capability helps MOST?",
+      "options": [
+        "SIEM event correlation",
+        "An antivirus signature scan",
+        "An SNMP trap",
+        "An agentless patch scan"
+      ],
+      "answer": 0,
+      "why": [
+        "Right. A SIEM collects logs from many devices and correlates related events into one picture.",
+        "An antivirus scan looks for malware on one host; it does not link events across devices.",
+        "An SNMP trap is a single alert from one device, usually about device health.",
+        "An agentless patch scan checks for missing updates; it does not build a timeline of user activity."
+      ],
+      "source": {
+        "title": "NIST SP 800-92, Guide to Computer Security Log Management (event correlation)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/92/final"
+      }
+    },
+    {
+      "id": "4.4-v02",
+      "obj": "4.4",
+      "set": "vault",
+      "q": "A monitoring tool alerts when an employee tries to email a spreadsheet full of credit card numbers to a personal address. Which type of tool raised the alert?",
+      "options": [
+        "NetFlow",
+        "SCAP",
+        "SNMP",
+        "DLP"
+      ],
+      "answer": 3,
+      "why": [
+        "NetFlow shows traffic volumes between hosts; it does not read message contents.",
+        "SCAP checks configurations and vulnerabilities; it does not inspect email.",
+        "SNMP monitors network devices; it does not inspect file contents.",
+        "Right. DLP (data loss prevention) inspects content and alerts on, or blocks, sensitive data leaving the company."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.4: Tools - Data loss prevention (DLP)",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.4-v03",
+      "obj": "4.4",
+      "set": "vault",
+      "q": "In security monitoring, what is a benchmark, such as a CIS Benchmark?",
+      "options": [
+        "A live list of known malicious IP addresses",
+        "A list of recommended secure settings",
+        "An alert a device sends when an event occurs",
+        "A summary of the traffic between two hosts"
+      ],
+      "answer": 1,
+      "why": [
+        "A live list of malicious IP addresses is a threat feed.",
+        "Right. A benchmark lists recommended secure settings, and tools (often using SCAP) compare systems against it.",
+        "An alert that a device sends on its own is an SNMP trap.",
+        "A summary of traffic between hosts is a NetFlow record."
+      ],
+      "source": {
+        "title": "CIS Benchmarks",
+        "url": "https://www.cisecurity.org/cis-benchmarks"
+      }
+    },
+    {
+      "id": "4.4-v04",
+      "obj": "4.4",
+      "set": "vault",
+      "q": "A company installs a small program on every laptop so it can collect logs and detect threats even when the laptops are away from the office network. What type of monitoring is this?",
+      "options": [
+        "Agentless",
+        "NetFlow-based",
+        "Agent-based",
+        "SNMP-based"
+      ],
+      "answer": 2,
+      "why": [
+        "Agentless monitoring connects over the network and usually cannot reach laptops when they are away.",
+        "NetFlow-based monitoring sees traffic on the company network, not activity on remote laptops.",
+        "Right. An agent is software installed on the device, so it can report from anywhere, even off the company network.",
+        "SNMP-based monitoring is mainly for network devices like switches and routers."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.4: Tools - Agents/agentless",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.4-v05",
+      "obj": "4.4",
+      "set": "vault",
+      "q": "In alert response, what does validation mean?",
+      "options": [
+        "Changing rules to reduce future false alerts",
+        "Moving old logs to long-term storage",
+        "Confirming whether an alert is a real event",
+        "Collecting logs from many sources in one place"
+      ],
+      "answer": 2,
+      "why": [
+        "Changing rules to reduce future false alerts is alert tuning.",
+        "Moving old logs to long-term storage is archiving.",
+        "Right. Validation checks the evidence to confirm an alert is a true positive before or during the response.",
+        "Collecting logs from many sources in one place is log aggregation."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.4: Alert response and remediation/validation",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.4-v06",
+      "obj": "4.4",
+      "set": "vault",
+      "q": "Every month, a security manager gives leaders a summary of alert counts, trends, and open issues from the SIEM. Which monitoring activity is this?",
+      "options": [
+        "Reporting",
+        "Archiving",
+        "Alert tuning",
+        "Quarantine"
+      ],
+      "answer": 0,
+      "why": [
+        "Right. Reporting turns monitoring data into summaries that leaders can use to make decisions.",
+        "Archiving stores old logs for the long term; it does not summarize them for leaders.",
+        "Alert tuning adjusts detection rules and thresholds.",
+        "Quarantine isolates a suspicious file or device."
+      ],
+      "source": {
+        "title": "NIST SP 800-92, Guide to Computer Security Log Management (log reporting)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/92/final"
+      }
+    },
+    {
+      "id": "4.4-v07",
+      "obj": "4.4",
+      "set": "vault",
+      "q": "Which tool regularly checks hosts for missing patches and known weaknesses, then lists the findings with severity ratings?",
+      "options": [
+        "Antivirus software",
+        "NetFlow collector",
+        "DLP system",
+        "Vulnerability scanner"
+      ],
+      "answer": 3,
+      "why": [
+        "Antivirus looks for malware, not missing patches.",
+        "A NetFlow collector stores traffic flow records.",
+        "A DLP (data loss prevention) system watches for sensitive data leaving the company.",
+        "Right. A vulnerability scanner looks for missing patches, weak settings, and known flaws and rates each finding."
+      ],
+      "source": {
+        "title": "NIST SP 800-115, Technical Guide to Information Security Testing and Assessment (vulnerability scanning)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/115/final"
+      }
+    },
+    {
+      "id": "4.4-v08",
+      "obj": "4.4",
+      "set": "vault",
+      "q": "A company's firewalls, servers, and cloud apps each keep their own logs. During an incident, analysts lose time signing in to each system one by one to search them. Which monitoring activity BEST fixes this?",
+      "options": [
+        "Alert tuning",
+        "Log aggregation",
+        "Long-term archiving",
+        "Quarantine"
+      ],
+      "answer": 1,
+      "why": [
+        "Alert tuning changes rules to cut false alerts; it does not bring logs together.",
+        "Right. Log aggregation collects logs from many systems into one central place, such as a SIEM, so analysts can search them all at once.",
+        "Long-term archiving moves old logs to cheaper storage; it does not make current logs easier to search together.",
+        "Quarantine isolates a suspicious file or device; it does not collect logs."
+      ],
+      "source": {
+        "title": "NIST SP 800-92, Guide to Computer Security Log Management (centralized log management)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/92/final"
+      }
+    },
+    {
+      "id": "4.5-p01",
+      "obj": "4.5",
+      "set": "practice",
+      "q": "A firewall ACL has two rules in this order: 1) Deny any to any, 2) Allow TCP 443 to the web server. What happens to HTTPS traffic going to the web server?",
+      "options": [
+        "It is blocked, because rule 1 matches first",
+        "It is allowed, because rule 2 is more specific",
+        "It is allowed, because port 443 is encrypted",
+        "It is allowed, but only after it is logged"
+      ],
+      "answer": 0,
+      "why": [
+        "Right. Firewall rules are checked from top to bottom, and the first match wins, so the deny rule blocks the traffic.",
+        "Firewalls do not pick the most specific rule; they use the first rule that matches.",
+        "Encryption does not affect rule matching; the firewall still applies its rules in order.",
+        "Logging does not change the result; the first matching rule (deny) decides."
+      ],
+      "source": {
+        "title": "NIST SP 800-41r1, Guidelines on Firewalls and Firewall Policy (rule order)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
+      }
+    },
+    {
+      "id": "4.5-p02",
+      "obj": "4.5",
+      "set": "practice",
+      "q": "An administrator must stop using Telnet to manage network switches because it sends passwords in clear text. Which protocol and port should replace it?",
+      "options": [
+        "SNMPv1 on UDP port 161",
+        "FTP on TCP port 21",
+        "SSH on TCP port 22",
+        "HTTP on TCP port 80"
+      ],
+      "answer": 2,
+      "why": [
+        "SNMPv1 sends its community string in clear text and is for monitoring, not a remote command line.",
+        "FTP (File Transfer Protocol) moves files and also sends passwords in clear text.",
+        "Right. SSH (Secure Shell) encrypts remote management sessions, including passwords, and uses TCP port 22.",
+        "HTTP is not encrypted, so passwords would still be visible."
+      ],
+      "source": {
+        "title": "RFC 4253, The Secure Shell (SSH) Transport Layer Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc4253"
+      }
+    },
+    {
+      "id": "4.5-p03",
+      "obj": "4.5",
+      "set": "practice",
+      "q": "Which email security record tells receiving servers what to do with a message that fails SPF and DKIM checks, such as quarantine or reject, and where to send reports?",
+      "options": [
+        "SPF",
+        "DKIM",
+        "DNSSEC",
+        "DMARC"
+      ],
+      "answer": 3,
+      "why": [
+        "SPF (Sender Policy Framework) only lists which servers may send mail for the domain.",
+        "DKIM (DomainKeys Identified Mail) adds a digital signature to messages; it does not set a failure policy.",
+        "DNSSEC protects DNS answers from being forged; it is not an email policy.",
+        "Right. DMARC (Domain-based Message Authentication, Reporting, and Conformance) sets the policy for failed messages and asks for reports."
+      ],
+      "source": {
+        "title": "RFC 7489, Domain-based Message Authentication, Reporting, and Conformance (DMARC)",
+        "url": "https://www.rfc-editor.org/rfc/rfc7489"
+      }
+    },
+    {
+      "id": "4.5-p04",
+      "obj": "4.5",
+      "set": "practice",
+      "q": "A company wants to stop all devices, including ones with no security agent, from reaching known malicious domains by refusing to resolve those domain names. Which control fits BEST?",
+      "options": [
+        "File integrity monitoring",
+        "DNS filtering",
+        "Group Policy",
+        "SELinux"
+      ],
+      "answer": 1,
+      "why": [
+        "File integrity monitoring alerts on changes to important files; it does not block websites.",
+        "Right. DNS filtering refuses to resolve (or redirects) bad domain names, so every device that uses the company DNS is protected.",
+        "Group Policy pushes settings to Windows domain computers only, and it does not resolve names.",
+        "SELinux enforces access rules on Linux systems; it does not filter domain names."
+      ],
+      "source": {
+        "title": "CIS Controls v8, Safeguard 9.2: Use DNS Filtering Services",
+        "url": "https://www.cisecurity.org/controls"
+      }
+    },
+    {
+      "id": "4.5-p05",
+      "obj": "4.5",
+      "set": "practice",
+      "q": "Which tool alerts administrators when important system files change unexpectedly?",
+      "options": [
+        "Network access control (NAC)",
+        "Data loss prevention (DLP)",
+        "DNS filtering",
+        "File integrity monitoring"
+      ],
+      "answer": 3,
+      "why": [
+        "NAC checks devices before they join the network; it does not watch file changes.",
+        "DLP watches for sensitive data leaving the company, not changes to system files.",
+        "DNS filtering blocks access to bad domains; it does not monitor files.",
+        "Right. File integrity monitoring (FIM) compares files to a known-good hash or baseline and alerts when they change."
+      ],
+      "source": {
+        "title": "NIST SP 800-53r5, SI-7: Software, Firmware, and Information Integrity",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+      }
+    },
+    {
+      "id": "4.5-p06",
+      "obj": "4.5",
+      "set": "practice",
+      "q": "A company wants to check that every laptop has current antivirus and patches before it joins the network, and send non-compliant laptops to a remediation VLAN. Which solution fits?",
+      "options": [
+        "Data loss prevention",
+        "Network access control",
+        "File integrity monitoring",
+        "User behavior analytics"
+      ],
+      "answer": 1,
+      "why": [
+        "Data loss prevention protects sensitive data; it does not check device health when a device connects.",
+        "Right. Network access control (NAC) checks a device's health (posture) before allowing access and can isolate devices that fail.",
+        "File integrity monitoring alerts on file changes; it does not control network access.",
+        "User behavior analytics looks for unusual user activity, not device compliance."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.5: Network access control (NAC)",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.5-p07",
+      "obj": "4.5",
+      "set": "practice",
+      "q": "A Windows administrator wants to enforce screen-lock timeouts and password rules on 2,000 domain-joined computers at once. Which tool should be used?",
+      "options": [
+        "SELinux",
+        "Group Policy",
+        "Network access control",
+        "Endpoint detection and response"
+      ],
+      "answer": 1,
+      "why": [
+        "SELinux is a security module for Linux, not for Windows computers.",
+        "Right. Group Policy lets administrators push security settings to all Windows computers in an Active Directory domain.",
+        "NAC (network access control) checks devices before they connect; it does not push settings like password rules.",
+        "EDR (endpoint detection and response) detects and responds to threats; it is not the tool for setting password policy."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.5: Operating system security - Group Policy",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.5-p08",
+      "obj": "4.5",
+      "set": "practice",
+      "q": "A user who normally works 9-to-5 in London suddenly downloads thousands of files at 3 a.m. from a new country. Which capability is designed to detect this unusual activity?",
+      "options": [
+        "User behavior analytics",
+        "Signature-based IDS",
+        "Sender Policy Framework",
+        "File integrity monitoring"
+      ],
+      "answer": 0,
+      "why": [
+        "Right. User behavior analytics (UBA) learns each user's normal activity and alerts when behavior changes a lot.",
+        "A signature-based IDS matches known attack patterns; normal-looking downloads with valid credentials do not match a signature.",
+        "SPF (Sender Policy Framework) is an email record that lists allowed sending servers.",
+        "File integrity monitoring alerts when files are changed, not when a user downloads many files."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.5: User behavior analytics",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.5-v01",
+      "obj": "4.5",
+      "set": "vault",
+      "q": "A company is adding a public web server. Where should it be placed so internet users can reach it while the internal network stays protected?",
+      "options": [
+        "On the internal user LAN",
+        "On the management VLAN",
+        "In a screened subnet",
+        "In an air-gapped network"
+      ],
+      "answer": 2,
+      "why": [
+        "A public server on the internal LAN would give attackers who break in a direct path to internal systems.",
+        "A management VLAN is for administering devices and should never be open to the internet.",
+        "Right. A screened subnet (DMZ) sits between the internet and the internal network, so public servers are reachable but kept apart.",
+        "An air-gapped network has no internet connection, so users could not reach the server."
+      ],
+      "source": {
+        "title": "NIST SP 800-41r1, Guidelines on Firewalls and Firewall Policy (DMZ)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
+      }
+    },
+    {
+      "id": "4.5-v02",
+      "obj": "4.5",
+      "set": "vault",
+      "q": "Staff laptops are used from home and do not go through the office proxy. The company still wants to block gambling and malware sites on those laptops. Which approach fits BEST?",
+      "options": [
+        "An agent-based web filter",
+        "A centralized proxy filter",
+        "A screened subnet",
+        "A network-based IDS"
+      ],
+      "answer": 0,
+      "why": [
+        "Right. An agent-based web filter runs on each laptop, so it filters web traffic wherever the laptop is.",
+        "A centralized proxy only filters traffic that passes through it, and these laptops do not use it.",
+        "A screened subnet is a network zone for public servers; it does not filter remote users' browsing.",
+        "A network-based IDS only sees traffic on the company network, and it alerts rather than blocks."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.5: Web filter - Agent-based",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.5-v03",
+      "obj": "4.5",
+      "set": "vault",
+      "q": "Which IDS/IPS detection method compares traffic to patterns of known attacks?",
+      "options": [
+        "Signature-based detection",
+        "Anomaly-based detection",
+        "Reputation-based filtering",
+        "User behavior analytics"
+      ],
+      "answer": 0,
+      "why": [
+        "Right. Signature-based detection compares traffic to patterns (signatures) of known attacks.",
+        "Anomaly-based (trend) detection alerts on changes from normal behavior, not on known attack patterns.",
+        "Reputation-based filtering blocks sites or IP addresses with a bad history, not specific attack patterns.",
+        "User behavior analytics studies user activity over time, not packet patterns."
+      ],
+      "source": {
+        "title": "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems (signature-based detection)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/94/final"
+      }
+    },
+    {
+      "id": "4.5-v04",
+      "obj": "4.5",
+      "set": "vault",
+      "q": "Attackers send phishing emails that claim to come from example.com but use servers the company does not own. Which DNS record lets receivers check whether the sending server is allowed for example.com?",
+      "options": [
+        "DKIM",
+        "DMARC",
+        "MX",
+        "SPF"
+      ],
+      "answer": 3,
+      "why": [
+        "DKIM (DomainKeys Identified Mail) checks a digital signature on the message, not the sending server's address.",
+        "DMARC sets a policy for failed checks; the list of allowed servers comes from SPF.",
+        "An MX (mail exchanger) record lists the servers that receive mail for a domain, not the ones allowed to send it.",
+        "Right. SPF (Sender Policy Framework) publishes the list of servers allowed to send mail for the domain."
+      ],
+      "source": {
+        "title": "RFC 7208, Sender Policy Framework (SPF)",
+        "url": "https://www.rfc-editor.org/rfc/rfc7208"
+      }
+    },
+    {
+      "id": "4.5-v05",
+      "obj": "4.5",
+      "set": "vault",
+      "q": "A company wants one platform that collects and correlates detections from endpoints, email, network, and cloud, and can respond automatically across them. Which solution fits BEST?",
+      "options": [
+        "Endpoint detection and response (EDR)",
+        "Extended detection and response (XDR)",
+        "Antivirus software",
+        "File integrity monitoring (FIM)"
+      ],
+      "answer": 1,
+      "why": [
+        "EDR focuses on endpoints only, so it does not cover email, network, and cloud together.",
+        "Right. XDR (extended detection and response) combines data from endpoints, email, network, and cloud for wider detection and response.",
+        "Antivirus detects malware on a single host; it does not correlate data across the company.",
+        "File integrity monitoring only watches for changes to files."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.5: Endpoint detection and response (EDR)/extended detection and response (XDR)",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.5-v06",
+      "obj": "4.5",
+      "set": "vault",
+      "q": "Which Linux security feature enforces mandatory access control on processes and files?",
+      "options": [
+        "Group Policy",
+        "File integrity monitoring",
+        "Network access control",
+        "SELinux"
+      ],
+      "answer": 3,
+      "why": [
+        "Group Policy manages settings for Windows domain computers, not Linux access control.",
+        "File integrity monitoring alerts when files change; it does not stop a process from reading them.",
+        "Network access control decides which devices may join the network; it does not control file access on a server.",
+        "Right. SELinux (Security-Enhanced Linux) enforces mandatory access control, so each process can only do what the policy allows."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.5: Operating system security - SELinux",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.5-v07",
+      "obj": "4.5",
+      "set": "vault",
+      "q": "A company wants to block employees from uploading files labeled 'Confidential' to personal cloud storage, while still allowing normal web use. Which control should it deploy?",
+      "options": [
+        "File integrity monitoring",
+        "Network access control",
+        "Data loss prevention",
+        "Sender Policy Framework"
+      ],
+      "answer": 2,
+      "why": [
+        "File integrity monitoring alerts on changes to files; it does not stop uploads.",
+        "NAC (network access control) checks devices when they join the network; it does not inspect uploaded files.",
+        "Right. Data loss prevention (DLP) inspects content and blocks sensitive data from leaving through channels like web uploads.",
+        "SPF (Sender Policy Framework) is an email record for allowed sending servers; it has nothing to do with web uploads."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.5: Data loss prevention (DLP)",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.5-v08",
+      "obj": "4.5",
+      "set": "vault",
+      "q": "A web filter blocks a site that an employee has never visited. Threat intelligence links the domain to recent malware, even though its content category is 'Business'. Which feature made this decision?",
+      "options": [
+        "Content categorization",
+        "Signature-based IDS",
+        "Reputation scoring",
+        "Agent-based filtering"
+      ],
+      "answer": 2,
+      "why": [
+        "Content categorization sorts sites by topic. This site's category is 'Business', so the category was not the reason it was blocked.",
+        "A signature-based IDS looks for known attack patterns in traffic; it does not score domains.",
+        "Right. Reputation filtering blocks domains or IP addresses that threat intelligence rates as dangerous, whatever their content category.",
+        "Agent-based describes where the filter runs (on the device), not why a site was blocked."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.5: Web filter - Reputation",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    }
+  ]
+}
