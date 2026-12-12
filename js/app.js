@@ -10,9 +10,23 @@ const view = document.getElementById('view');
 const $ = (q, r = document) => r.querySelector(q);
 const $$ = (q, r = document) => [...r.querySelectorAll(q)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*([^*\s][^*]*?)\*/g, '<i>$1</i>');
 const LET = ['A', 'B', 'C', 'D'];
 const objTitle = o => CONFIG.objectives[o] || '';
+const badge = o => C.isExtra(o) ? `<span class="v8" title="New in ${esc(CONFIG.extra.exam)}. Not on ${esc(CONFIG.exam.code)}.">${esc(CONFIG.extra.exam)}</span>` : '';
+const ul = a => `<ul>${(a || []).map(p => `<li>${md(p)}</li>`).join('')}</ul>`;
+// The full lesson for one topic. open = show "Read more" already open (lesson page).
+function lessonHTML(o, c, open) {
+  const more = (c.deep && c.deep.length) || (c.tips && c.tips.length);
+  return `<h2>${esc(c.title || objTitle(o))}</h2>
+      ${ul(c.points)}
+      ${c.example ? `<p class="ex"><b>Example:</b> ${md(c.example)}</p>` : ''}
+      ${c.terms && c.terms.length ? `<dl class="terms">${c.terms.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>` : ''}
+      ${more ? `<details class="more"${open ? ' open' : ''}><summary>Read more</summary>
+        ${c.deep && c.deep.length ? ul(c.deep) : ''}
+        ${c.tips && c.tips.length ? `<div class="tips"><h3>Exam tips</h3>${ul(c.tips)}</div>` : ''}
+      </details>` : ''}`;
+}
 const hrs = m => { const h = m / 60; return (h < 10 ? h.toFixed(1) : Math.round(h)).toString().replace(/\.0$/, '') + ' h'; };
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const fmtDate = key => new Date(C.dnum(key) * 864e5).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -59,7 +73,7 @@ function renderTop() {
   const el = $('#banner');
   el.hidden = !msg;
   el.innerHTML = msg ? esc(msg) + ' <a href="#settings">Open Settings</a>' : '';
-  const h = (location.hash.slice(1) || 'today');
+  const h0 = (location.hash.slice(1) || 'today'), h = h0.startsWith('lesson/') ? 'progress' : h0;
   $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === h));
 }
 
@@ -165,12 +179,13 @@ function scoreHTML() {
     ${D.score.ready ? '<p class="note ok"><b>Your last 2 weekly checks were 80% or more. You can book the exam.</b></p>' : ''}</div>`;
 }
 function pathHTML(gC, gM) {
-  const started = CONFIG.order.filter(o => D.concepts.has(o)).length;
-  const loaded = CONFIG.order.filter(o => BANK.byObj.has(o)).length;
+  const main = C.mainObjs(), nMain = main.length;
+  const started = main.filter(o => D.concepts.has(o)).length;
+  const loaded = main.filter(o => BANK.byObj.has(o)).length;
   return `<div class="panel"><h3>Your path</h3>
-    <div class="path"><div class="${gC <= 9 ? 'on' : ''}">Google cert<br>${gC} of 9</div><div class="${started ? 'on' : ''}">Security+<br>${started} of 28 topics</div><div class="${D.quizzes.length ? 'on' : ''}">Weekly checks<br>${D.quizzes.length} done</div><div>Exam<br>${esc(new Date(C.dnum(C.get(S, 'examDate')) * 864e5).toLocaleDateString(undefined, { day: 'numeric', month: 'short', timeZone: 'UTC' }))}</div></div>
+    <div class="path"><div class="${gC <= 9 ? 'on' : ''}">Google cert<br>${gC} of 9</div><div class="${started ? 'on' : ''}">Security+<br>${started} of ${nMain} topics</div><div class="${D.quizzes.length ? 'on' : ''}">Weekly checks<br>${D.quizzes.length} done</div><div>Exam<br>${esc(new Date(C.dnum(C.get(S, 'examDate')) * 864e5).toLocaleDateString(undefined, { day: 'numeric', month: 'short', timeZone: 'UTC' }))}</div></div>
     <div class="gc"><span>Course ${gC}: ${esc(CONFIG.google.courses[gC - 1] || '')}, Module ${gM}</span><span><button class="btn small ghost" id="g-next">Module done</button> <button class="btn small ghost" id="g-course">Course done</button></span></div>
-    ${loaded < 28 ? `<p class="note">${loaded} of 28 topics have questions now. The rest are added in batches.</p>` : ''}</div>`;
+    ${loaded < nMain ? `<p class="note">${loaded} of ${nMain} topics have questions now. The rest are added in batches.</p>` : ''}</div>`;
 }
 
 // ---------- Session ----------
@@ -193,11 +208,8 @@ function renderSession() {
   if (it.t === 'c') {
     const c = BANK.concepts.get(it.obj) || {};
     view.innerHTML = `<section class="wrap narrow sess">${head()}<article class="concept">
-      <p class="tag"><span class="mode">New topic</span>${esc(it.obj)} ${esc(objTitle(it.obj))}</p>
-      <h2>${esc(c.title || objTitle(it.obj))}</h2>
-      <ul>${(c.points || []).map(p => `<li>${md(p)}</li>`).join('')}</ul>
-      ${c.example ? `<p class="ex"><b>Example:</b> ${md(c.example)}</p>` : ''}
-      ${c.terms && c.terms.length ? `<dl class="terms">${c.terms.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>` : ''}
+      <p class="tag"><span class="mode">New topic</span>${badge(it.obj)}${esc(it.obj)} ${esc(objTitle(it.obj))}</p>
+      ${lessonHTML(it.obj, c, false)}
       <button class="go" id="next"><span>Got it. Start the questions</span><span>Enter &rarr;</span></button>
     </article></section>`;
     sizes(view); bindExit();
@@ -210,7 +222,7 @@ function renderSession() {
   it.perm = C.shuffle([0, 1, 2, 3]);
   const label = { review: 'Review', new: 'New', quiz: 'Weekly check', drill: 'Drill', retry: 'Try again' }[it.m] || '';
   view.innerHTML = `<section class="wrap narrow sess">${head()}<article class="qcard">
-    <p class="tag"><span class="mode m-${esc(it.m)}">${label}</span>${esc(q.obj)} ${esc(objTitle(q.obj))}</p>
+    <p class="tag"><span class="mode m-${esc(it.m)}">${label}</span>${badge(q.obj)}${esc(q.obj)} ${esc(objTitle(q.obj))}</p>
     <h2 class="qt">${esc(q.q)}</h2>
     <div class="opts">${it.perm.map((o, k) => `<button class="opt" data-o="${o}"><kbd>${k + 1}</kbd><span>${esc(q.options[o])}</span><span class="why" hidden></span></button>`).join('')}</div>
     <div class="after" hidden>
@@ -256,7 +268,7 @@ function answer(btn) {
   $('#next').focus();
 }
 function askClaude(q, it) {
-  const p = `I am studying for the CompTIA Security+ SY0-701 exam. Explain this question in simple English. Use a real-world example, and give me one easy way to remember it.\n\nObjective ${q.obj}: ${objTitle(q.obj)}\nQuestion: ${q.q}\n${q.options.map((o, k) => `${LET[k]}) ${o}`).join('\n')}\nCorrect answer: ${LET[q.answer]}) ${q.options[q.answer]}` +
+  const p = `I am studying for the CompTIA Security+ ${C.isExtra(q.obj) ? CONFIG.extra.exam : CONFIG.exam.code} exam. Explain this question in simple English. Use a real-world example, and give me one easy way to remember it.\n\nObjective ${q.obj}: ${objTitle(q.obj)}\nQuestion: ${q.q}\n${q.options.map((o, k) => `${LET[k]}) ${o}`).join('\n')}\nCorrect answer: ${LET[q.answer]}) ${q.options[q.answer]}` +
     (it.pick !== undefined && it.pick !== q.answer ? `\nMy answer was: ${LET[it.pick]}) ${q.options[it.pick]}` : '');
   let copied;
   try { copied = navigator.clipboard.writeText(p); } catch { copied = Promise.reject(); }
@@ -295,15 +307,21 @@ function renderSummary() {
 
 // ---------- Progress ----------
 function vProgress() {
-  const doms = CONFIG.domains.map(d => {
-    const objs = Object.keys(CONFIG.objectives).filter(o => +o[0] === d.n);
-    const rows = objs.map(o => {
+  const head = `<thead><tr><th>Obj.</th><th>Topic</th><th>Status</th><th class="n">Seen</th><th class="n">Right</th><th class="n">Due</th><th class="n">Fresh left</th></tr></thead>`;
+  const rowsFor = objs => objs.map(o => {
       const st = C.objStatus(o, D, BANK);
-      return `<tr><td>${esc(o)}</td><td>${esc(objTitle(o))}</td><td><span class="pill ${st.key}">${st.label}</span></td><td class="n">${st.total ? `${st.seen}/${st.total}` : '–'}</td><td class="n">${st.acc === null || st.acc === undefined ? '–' : st.acc + '%'}</td><td class="n">${st.total ? st.due : '–'}</td><td class="n">${st.vaultTotal ? `${st.vaultLeft}/${st.vaultTotal}` : '–'}</td></tr>`;
+      return `<tr><td>${esc(o)}</td><td><a href="#lesson/${esc(o)}" title="Open the lesson">${esc(objTitle(o))}</a></td><td><span class="pill ${st.key}">${st.label}</span></td><td class="n">${st.total ? `${st.seen}/${st.total}` : '–'}</td><td class="n">${st.acc === null || st.acc === undefined ? '–' : st.acc + '%'}</td><td class="n">${st.total ? st.due : '–'}</td><td class="n">${st.vaultTotal ? `${st.vaultLeft}/${st.vaultTotal}` : '–'}</td></tr>`;
     }).join('');
+  const main = C.mainObjs();
+  const doms = CONFIG.domains.map(d => {
+    const objs = main.filter(o => +o[0] === d.n);
     return `<div class="panel"><h2>${d.n}. ${esc(d.name)} <small class="note">(${d.w}% of the exam)</small></h2><div class="scroll"><table class="stack">
-      <thead><tr><th>Obj.</th><th>Topic</th><th>Status</th><th class="n">Seen</th><th class="n">Right</th><th class="n">Due</th><th class="n">Fresh left</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+      ${head}<tbody>${rowsFor(objs)}</tbody></table></div></div>`;
   }).join('');
+  const ex = (CONFIG.extra && CONFIG.extra.ids) || [];
+  const extra = ex.length ? `<div class="panel"><h2>Extra: new in ${esc(CONFIG.extra.exam)}</h2>
+    <p class="note">These are not on your ${esc(CONFIG.exam.code)} exam. They come after the ${main.length} ${esc(CONFIG.exam.code)} topics and do not count in your practice score.</p>
+    <div class="scroll"><table class="stack">${head}<tbody>${rowsFor(ex)}</tbody></table></div></div>` : '';
   const qz = D.quizzes.slice().reverse().map(x => `<tr><td>${esc(C.keyOf(x.dn))}</td><td class="n">${x.r}/${x.n}</td><td class="n">${Math.round(x.r / x.n * 100)}%</td></tr>`).join('');
   const p = C.pace(S, D);
   view.innerHTML = `<section class="wrap page">
@@ -313,10 +331,20 @@ function vProgress() {
       <div class="kv"><span>Practice questions answered</span><b>${[...D.cards.values()].reduce((a, c) => a + c.n, 0)}</b></div>
       <div class="kv"><span>Fresh questions answered</span><b>${D.vault.size}</b></div>
       <div class="kv"><span>Current streak</span><b>${plural(D.streak.n, 'day')}</b></div>
-      <p class="note">"Right" is your accuracy in practice. "Fresh left" is how many unseen questions remain for weekly checks.</p></div>
+      <p class="note">"Right" is your accuracy in practice. "Fresh left" is how many unseen questions remain for weekly checks. Click a topic to read its lesson.</p></div>
     ${doms}
+    ${extra}
     <div class="panel"><h2>Weekly checks</h2>${qz ? `<div class="scroll"><table><thead><tr><th>Date</th><th class="n">Score</th><th class="n">%</th></tr></thead><tbody>${qz}</tbody></table></div>` : '<p class="note">No weekly check yet. It shows on Today after you start your first topic.</p>'}</div>
   </section>`;
+}
+
+// ---------- Lesson (read only, logs nothing) ----------
+function vLesson(o) {
+  const c = BANK.concepts.get(o);
+  if (!c || !CONFIG.objectives[o]) { location.hash = 'progress'; return; }
+  view.innerHTML = `<section class="wrap narrow page lesson"><p><a class="btn ghost small" href="#progress">&larr; Back to Progress</a></p>
+    <article class="concept"><p class="tag"><span class="mode">Lesson</span>${badge(o)}${esc(o)} ${esc(objTitle(o))}</p>
+    ${lessonHTML(o, c, true)}</article></section>`;
 }
 
 // ---------- Settings ----------
@@ -438,6 +466,7 @@ function route() {
   const h = location.hash.slice(1) || 'today';
   if (h === 'session') { if (sess) renderSession(); else location.hash = 'today'; return; }
   if (sess) sess = null;
+  if (h.startsWith('lesson/')) { vLesson(decodeURIComponent(h.slice(7))); renderTop(); window.scrollTo(0, 0); return; }
   ({ today: vToday, progress: vProgress, settings: vSettings }[h] || vToday)();
   renderTop();
   window.scrollTo(0, 0);

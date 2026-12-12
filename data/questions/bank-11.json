@@ -1,0 +1,1253 @@
+{
+  "domain": "1, 3 and 5 (SY0-801 extra)",
+  "concepts": [
+    {
+      "obj": "1.5",
+      "title": "SY0-801 extra: change outcomes and threat frameworks",
+      "points": [
+        "In change management, the **change advisory board (CAB)** approves changes. If a change fails, the team either uses the **backout plan** (go back to the old state) or chooses to **fail forward** (push a quick fix and keep the new version).",
+        "**Risk = likelihood x impact.** A likely threat with a big impact comes first. **Threat feeds** are automatic streams of indicators; **intelligence sources** are wider (OSINT, vendors, sharing groups).",
+        "A **CVE** ID names one public vulnerability (for example CVE-2026-1234). **CVSS** gives it a 0-10 severity score. Current version: **CVSS v4.0** (Nov 2023).",
+        "**MITRE ATT&CK** is a catalog of real attacker **tactics** (goals) and **techniques** (methods). The **Cyber Kill Chain** shows 7 attack steps in order. The **Diamond Model** links 4 parts: adversary, capability, infrastructure, victim."
+      ],
+      "example": "A patch breaks a web form. Rolling back would reopen a CVSS 9.8 flaw, so the CAB approves a fail-forward fix instead.",
+      "terms": [
+        [
+          "CAB",
+          "Change advisory board"
+        ],
+        [
+          "CVE",
+          "Common Vulnerabilities and Exposures"
+        ],
+        [
+          "CVSS",
+          "Common Vulnerability Scoring System"
+        ],
+        [
+          "ATT&CK",
+          "Adversarial Tactics, Techniques, and Common Knowledge"
+        ]
+      ],
+      "deep": [
+        "**Backout planning** vs **fail forward**: backout returns systems to the last known good state. Fail forward accepts the change and fixes the problem with a new, quick change. Fail forward fits when rollback is impossible or would bring back a serious risk.",
+        "**CVSS v4.0** has four metric groups: **Base** (the flaw itself), **Threat** (replaces v3.1 'Temporal', e.g. is exploit code available), **Environmental** (your systems), and **Supplemental** (extra facts that do not change the score). Severity bands stay the same: Low 0.1-3.9, Medium 4.0-6.9, High 7.0-8.9, Critical 9.0-10.0.",
+        "A **CVE Numbering Authority (CNA)**, often the vendor, gives out CVE IDs. The ID format is CVE-year-number. One CVE can carry scores from several CVSS versions.",
+        "**Threat intelligence life cycle**: planning/direction, collection, processing, analysis, **dissemination** (share the result with the people who act on it), and feedback.",
+        "**ATT&CK** levels: **tactic** = the attacker's goal (for example Credential Access), **technique** = how (Brute Force, T1110), **sub-technique** = a more exact way (Password Spraying, T1110.003), **procedure** = how one real group did it.",
+        "**Cyber Kill Chain** (Lockheed Martin) steps: reconnaissance, weaponization, delivery, exploitation, installation, **command and control (C2)**, actions on objectives. Defenders try to break the chain as early as possible.",
+        "**Diamond Model of Intrusion Analysis**: every event links an **adversary**, a **capability** (malware, exploits), **infrastructure** (IPs, domains, C2 servers), and a **victim**. Shared infrastructure can tie two attacks to the same actor."
+      ],
+      "tips": [
+        "If the question says 'catalog' or 'technique ID like T1110', think **ATT&CK**. If it says 'stages in order', think **Kill Chain**. If it says 'four points' or 'pivot from infrastructure to adversary', think **Diamond Model**.",
+        "A **score** (0-10) means **CVSS**; an **ID** (CVE-2026-...) means **CVE**. Do not mix them up.",
+        "'Cannot roll back, so fix it in place' = **fail forward**. 'Return to the previous version' = **backout**."
+      ]
+    },
+    {
+      "obj": "3.5",
+      "title": "SY0-801 extra: new cloud, network, and data terms",
+      "points": [
+        "Cloud deployment models: **public**, **private**, **hybrid** (cloud plus on-premises), and **community** (shared by groups with the same needs). **Multicloud** = services from two or more cloud providers.",
+        "**OT (operational technology)** runs physical processes (valves, motors, robots). **IT** handles data. OT puts safety and availability first.",
+        "**SSE (Security Service Edge)** = cloud security services: **SWG + CASB + ZTNA**. **SASE** = SSE plus **SD-WAN** networking.",
+        "**Out-of-band management** uses a separate path (console server, cellular link) to fix devices when the main network is down. **End-to-end encrypted messaging** means only sender and receiver can read messages.",
+        "Data: SY0-801 adds the **data operator** role (not officially defined; think of the person who works with the data day to day under the owner's rules) and the **subprocessor** (processes data for a processor). **Autoscaling**, **immutable backups**, and **restoration testing** support recovery."
+      ],
+      "example": "Ransomware encrypts a hospital's servers but cannot change its immutable backups. A restoration test last month proved the backups work.",
+      "terms": [
+        [
+          "OT",
+          "Operational technology"
+        ],
+        [
+          "SSE",
+          "Security Service Edge"
+        ],
+        [
+          "SWG",
+          "Secure web gateway"
+        ],
+        [
+          "CASB",
+          "Cloud access security broker"
+        ],
+        [
+          "ZTNA",
+          "Zero trust network access"
+        ]
+      ],
+      "deep": [
+        "**Hybrid** vs **multicloud**: hybrid mixes on-premises (or private) with public cloud; multicloud uses several cloud providers, for example AWS and Azure. A company can be both. A **community cloud** is shared by organizations with common rules, such as several hospitals or government agencies.",
+        "**OT** includes ICS, SCADA, and PLCs. Patching is hard because systems must keep running and vendors must certify changes, so OT often relies on **segmentation** and monitoring. A failure in OT can hurt people, not only data.",
+        "**SSE parts**: a **SWG** (secure web gateway) filters web traffic; a **CASB** (cloud access security broker) controls use of SaaS apps; **ZTNA** (zero trust network access) gives per-app access to private apps instead of a full VPN.",
+        "**End-to-end encryption (E2EE)**: keys stay on the users' devices, so the service provider cannot read messages. Normal TLS protects data only between each device and the server, and the server can read it.",
+        "**Secure file transfer**: use **SFTP** (file transfer over SSH, port 22) or **FTPS** (FTP over TLS) instead of plain FTP, which sends passwords and files in cleartext. Managed file transfer (MFT) tools add logging and automation.",
+        "**Marking and labeling** puts the classification on data (headers, watermarks, metadata tags) so people and tools like DLP know how to handle it. **Data management life cycle**: creation, management, distribution, retention, disposal.",
+        "**Immutable backups** cannot be changed or deleted for a set time (write once, read many), even by an admin, which defeats ransomware that targets backups. **Restoration testing** proves you can really restore, and how long it takes.",
+        "**Autoscaling** adds or removes compute instances automatically based on load. It protects **availability** during spikes but needs limits, because a DDoS can also scale up your bill."
+      ],
+      "tips": [
+        "'Several hospitals share one cloud' = **community**. 'Two cloud providers' = **multicloud**. 'Cloud plus our own data center' = **hybrid**.",
+        "If the answer choices include both SASE and SSE, look for **SD-WAN**. SD-WAN in the scenario means **SASE**; security services only means **SSE**.",
+        "'Backup jobs succeed but nobody ever restored one' points to **restoration testing**. 'Ransomware deleted the backups' points to **immutable** backups.",
+        "**Data operator** has no official definition. If it appears, the **owner** is still the one who decides access and classification; the operator only works with the data."
+      ]
+    },
+    {
+      "obj": "5.7",
+      "title": "SY0-801 extra: buying, compliance training, and audits",
+      "points": [
+        "Vendor selection documents: **EOI** (who is interested?), **RFI** (tell us what you offer), **RFP** (propose a solution for our needs), **RFQ** (give a price for this exact item).",
+        "An **SLA** is the contract promise with penalties; an **SLO** is one measurable target inside it, such as 99.9% uptime per month. **Vendor lock-in** makes leaving a provider hard and costly.",
+        "Compliance training adds **AML/CTF** (spot suspicious money flows) and **anti-bribery**. Privacy rights include **data correction** and **opt-in/opt-out** consent.",
+        "Audits start with an **audit charter** (purpose, authority, scope). Evidence comes from **sampling** and **interviews**. **Functional testing** checks a control works; **behavioral testing** checks what people really do.",
+        "Training is delivered through an **LMS** and measured with **metrics**, not just completion."
+      ],
+      "example": "A company sends an RFP for a SOC service. The chosen vendor's SLA has an SLO of a 15-minute response to critical alerts.",
+      "terms": [
+        [
+          "RFP",
+          "Request for proposal"
+        ],
+        [
+          "RFQ",
+          "Request for quote"
+        ],
+        [
+          "SLO",
+          "Service-level objective"
+        ],
+        [
+          "AML/CTF",
+          "Anti-money laundering / counterterrorism financing"
+        ],
+        [
+          "LMS",
+          "Learning management system"
+        ]
+      ],
+      "deep": [
+        "Usual buying order: **EOI** (expression of interest, to build a shortlist) or **RFI** (request for information, to learn the market), then **RFP** (request for proposal, when needs are clear but the solution is open), or **RFQ** (request for quote, when the exact product is known and only price and terms matter).",
+        "**SLA vs SLO**: the SLA (service-level agreement) is the whole agreement, including credits or penalties. Each SLO (service-level objective) is a specific, measurable target, such as response time or availability. SLOs can also be internal goals with no contract.",
+        "**Vendor lock-in** comes from proprietary formats, special APIs, or long contracts. Reduce it with open standards, data export rights, and an exit plan in the contract.",
+        "**AML/CTF** training helps staff spot and report suspicious transactions, such as many cash deposits just under a reporting limit. **Anti-bribery** training covers gifts, facilitation payments, and payments to officials (laws such as the US FCPA and the UK Bribery Act).",
+        "Privacy rights in SY0-801: right to be forgotten, **data correction** (fix wrong personal data), **opt-in** (no processing until the person agrees) vs **opt-out** (processing until the person says no), processing restriction and prevention.",
+        "The **audit charter** is a formal document that gives the audit function its purpose, authority, and responsibilities. **Sampling** tests a subset of records when there are too many to check all. **Interviews** gather evidence by talking to staff.",
+        "**Functional testing** checks that a control does its job (does the account lock after 5 bad tries?). **Behavioral testing** checks how people act in practice (do staff let strangers tailgate?).",
+        "Measure training **effectiveness** with metrics such as phishing click rate and report rate over time, managerial reports, and personnel behavior risk scores. An **LMS** (learning management system) delivers courses and tracks completions and scores."
+      ],
+      "tips": [
+        "Exact item known, need a price = **RFQ**. Problem known, need solutions = **RFP**. Just exploring = **RFI**.",
+        "A number with a unit (99.9%, 15 minutes) is an **SLO**; the contract that holds it is the **SLA**.",
+        "Completion rate shows training was **delivered**; fewer clicks and more reports show it was **effective**."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "1.5-p01",
+      "obj": "1.5",
+      "set": "practice",
+      "q": "A team installs a database upgrade during the maintenance window. One report breaks. The old version cannot be restored because the data format has already changed, so the team writes and deploys a quick fix to the new version. What is this approach called?",
+      "options": [
+        "Backout planning",
+        "Fail forward",
+        "Impact analysis",
+        "Version control"
+      ],
+      "answer": 1,
+      "why": [
+        "Backout planning returns the system to its old state. Here the team could not go back.",
+        "Right. Fail forward means keeping the change and fixing the problem with a new change, often because rollback is not possible.",
+        "Impact analysis is done before a change, to see who and what it may affect. It is not a way to recover from a failed change.",
+        "Version control tracks changes to code and documents. It is not the decision to fix forward instead of rolling back."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 1.2 Change management: Fail forward",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "1.5-p02",
+      "obj": "1.5",
+      "set": "practice",
+      "q": "What is the main difference between a backout plan and failing forward?",
+      "options": [
+        "A backout plan is written by the CAB; failing forward is written by the change owner",
+        "A backout plan is only for hardware; failing forward is only for software",
+        "A backout plan is used before approval; failing forward is used after approval",
+        "A backout plan returns to the last good state; failing forward fixes the new state"
+      ],
+      "answer": 3,
+      "why": [
+        "Both can be planned by the change owner and reviewed by the CAB. Who writes them is not the difference.",
+        "Both ideas apply to any kind of change, hardware or software.",
+        "Both are used after a change has been approved and made, when something goes wrong.",
+        "Right. Backout undoes the change; fail forward keeps the change and repairs it with a further change."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 1.2 Change management: Backout planning and Fail forward",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "1.5-p03",
+      "obj": "1.5",
+      "set": "practice",
+      "q": "A vendor advisory lists \"CVE-2026-31337, CVSS-B 8.7\". What does each part tell the reader?",
+      "options": [
+        "The CVE ID names the flaw; the CVSS value rates its severity",
+        "The CVE ID rates the severity; the CVSS value names the vendor",
+        "The CVE ID lists the patch; the CVSS value lists affected hosts",
+        "The CVE ID names the attacker; the CVSS value rates the risk to you"
+      ],
+      "answer": 0,
+      "why": [
+        "Right. A CVE ID is a unique name for one publicly known vulnerability. CVSS gives it a 0-10 severity score.",
+        "It is the other way round. CVE does not score severity, and CVSS does not name vendors.",
+        "A CVE ID does not list patches, and a CVSS score does not list your affected hosts.",
+        "A CVE ID names a vulnerability, not an attacker. A base score (CVSS-B) rates the flaw, not the risk in your environment."
+      ],
+      "source": {
+        "title": "CVE Program: CVE Record and CVE ID",
+        "url": "https://www.cve.org/"
+      }
+    },
+    {
+      "id": "1.5-p04",
+      "obj": "1.5",
+      "set": "practice",
+      "q": "In CVSS v4.0, which metric group replaced the v3.1 Temporal group and shows things like whether exploit code is available?",
+      "options": [
+        "Base",
+        "Environmental",
+        "Threat",
+        "Supplemental"
+      ],
+      "answer": 2,
+      "why": [
+        "Base metrics describe the flaw itself, such as attack vector and impact. They do not change over time.",
+        "Environmental metrics adjust the score for your own systems and security needs.",
+        "Right. The Threat metric group in CVSS v4.0 replaced Temporal and covers exploit maturity.",
+        "Supplemental metrics add extra information, such as safety or automation, but do not change the score."
+      ],
+      "source": {
+        "title": "FIRST CVSS v4.0: Threat metric group",
+        "url": "https://www.first.org/cvss/"
+      }
+    },
+    {
+      "id": "1.5-p05",
+      "obj": "1.5",
+      "set": "practice",
+      "q": "An analyst rates two threats. Threat A: likely to happen, small impact. Threat B: likely to happen, could stop all online sales for days. Using likelihood and impact, which should get attention first?",
+      "options": [
+        "Threat A, because it is likely and cheap to fix",
+        "Threat B, because it has the same likelihood and a larger impact",
+        "Both the same, because likelihood is equal",
+        "Neither, until a CVSS score is published for them"
+      ],
+      "answer": 1,
+      "why": [
+        "Being cheap to fix does not make a risk bigger. With the same likelihood, the smaller impact means lower risk.",
+        "Right. Risk combines likelihood and impact. Same likelihood plus bigger impact means higher risk.",
+        "Equal likelihood does not mean equal risk. Impact is the other half of the calculation.",
+        "Threats do not need a CVSS score. CVSS scores vulnerabilities; risk can be judged with likelihood and impact now."
+      ],
+      "source": {
+        "title": "NIST SP 800-30r1, Guide for Conducting Risk Assessments: Likelihood and impact determination",
+        "url": "https://csrc.nist.gov/pubs/sp/800/30/r1/final"
+      }
+    },
+    {
+      "id": "1.5-p06",
+      "obj": "1.5",
+      "set": "practice",
+      "q": "A SIEM automatically downloads a list of known malicious IP addresses and domains every hour and alerts on any match. What is the SIEM using?",
+      "options": [
+        "A threat feed",
+        "A CVSS score",
+        "A risk register",
+        "A kill chain"
+      ],
+      "answer": 0,
+      "why": [
+        "Right. A threat feed is an automatic, regular stream of threat data, such as bad IPs and domains, that tools can use.",
+        "A CVSS score rates the severity of one vulnerability. It is not a list of malicious addresses.",
+        "A risk register records an organization's risks, owners, and treatments. It is not a live list of indicators.",
+        "A kill chain describes the stages of an attack. It does not supply IP addresses."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 2.1 Threats: Threat feeds",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "1.5-p07",
+      "obj": "1.5",
+      "set": "practice",
+      "q": "A threat intelligence team has analyzed a new ransomware campaign. Now it sends a short report with actions to the SOC and to IT managers. Which phase of the threat intelligence life cycle is this?",
+      "options": [
+        "Collection",
+        "Processing",
+        "Feedback",
+        "Dissemination"
+      ],
+      "answer": 3,
+      "why": [
+        "Collection is gathering raw data from sources. The analysis is already done here.",
+        "Processing turns raw data into a usable format before analysis. The team is past that step.",
+        "Feedback comes after the report, when the readers say if it was useful.",
+        "Right. Dissemination means delivering finished intelligence to the people who need to act on it."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 2.1 Threats: Life cycle",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "1.5-p08",
+      "obj": "1.5",
+      "set": "practice",
+      "q": "In MITRE ATT&CK, \"Credential Access\" describes the attacker's goal of stealing account names and passwords. What type of ATT&CK entry is it?",
+      "options": [
+        "Technique",
+        "Sub-technique",
+        "Tactic",
+        "Procedure"
+      ],
+      "answer": 2,
+      "why": [
+        "A technique is how the goal is reached, such as Brute Force (T1110).",
+        "A sub-technique is a more exact method under a technique, such as Password Spraying.",
+        "Right. A tactic is the attacker's goal, the 'why' of an action. Credential Access is tactic TA0006.",
+        "A procedure is how one specific group or tool really carried out a technique."
+      ],
+      "source": {
+        "title": "MITRE ATT&CK: TA0006 Credential Access",
+        "url": "https://attack.mitre.org/"
+      }
+    },
+    {
+      "id": "1.5-p09",
+      "obj": "1.5",
+      "set": "practice",
+      "q": "An analyst tags an alert with \"T1110.003 Password Spraying\" from MITRE ATT&CK. What level of the framework is this?",
+      "options": [
+        "Sub-technique",
+        "Tactic",
+        "Matrix",
+        "Data source"
+      ],
+      "answer": 0,
+      "why": [
+        "Right. The number after the dot (.003) marks a sub-technique: a more exact way of doing technique T1110 Brute Force.",
+        "Tactics are goals and use IDs like TA0006. T1110.003 is a method, not a goal.",
+        "A matrix is the whole table of tactics and techniques for a platform, such as Enterprise.",
+        "A data source tells defenders where to look for evidence, such as logs. It is not an attack method."
+      ],
+      "source": {
+        "title": "MITRE ATT&CK: T1110.003 Password Spraying",
+        "url": "https://attack.mitre.org/"
+      }
+    },
+    {
+      "id": "1.5-p10",
+      "obj": "1.5",
+      "set": "practice",
+      "q": "A user opens an email attachment. The file uses a flaw in the PDF reader to run the attacker's code. Which Cyber Kill Chain stage is the running of that code?",
+      "options": [
+        "Delivery",
+        "Exploitation",
+        "Installation",
+        "Weaponization"
+      ],
+      "answer": 1,
+      "why": [
+        "Delivery is sending the weapon to the target, here the email. That step happened just before.",
+        "Right. Exploitation is when the weapon triggers a flaw and the attacker's code runs.",
+        "Installation comes next, when malware puts itself on the system to stay there.",
+        "Weaponization happened earlier, when the attacker built the malicious PDF."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 5.5 Reference sources: Cyber Kill Chain",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "1.5-p11",
+      "obj": "1.5",
+      "set": "practice",
+      "q": "Before any contact with the target, an attacker combines an exploit with a remote access trojan inside a fake invoice file. Which Cyber Kill Chain stage is this?",
+      "options": [
+        "Reconnaissance",
+        "Delivery",
+        "Command and control",
+        "Weaponization"
+      ],
+      "answer": 3,
+      "why": [
+        "Reconnaissance is research on the target, such as finding staff emails. No weapon is built yet.",
+        "Delivery is sending the file to the target. The file has not been sent yet.",
+        "Command and control is when installed malware talks back to the attacker. Nothing is installed yet.",
+        "Right. Weaponization is building the attack tool, often an exploit joined with a payload."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 5.5 Reference sources: Cyber Kill Chain",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "1.5-p12",
+      "obj": "1.5",
+      "set": "practice",
+      "q": "After malware is installed, a laptop starts contacting an unknown domain every 60 seconds to receive instructions. Which Cyber Kill Chain stage does this show?",
+      "options": [
+        "Command and control",
+        "Actions on objectives",
+        "Exploitation",
+        "Reconnaissance"
+      ],
+      "answer": 0,
+      "why": [
+        "Right. Regular 'beacon' traffic to get instructions is command and control (C2).",
+        "Actions on objectives is the final goal, such as stealing or encrypting data. This is still the control channel.",
+        "Exploitation happened earlier, when the flaw was used to run code.",
+        "Reconnaissance is the attacker's early research. It happens before any malware is installed."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 5.5 Reference sources: Cyber Kill Chain",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "1.5-p13",
+      "obj": "1.5",
+      "set": "practice",
+      "q": "Two intrusions at different companies use the same command-and-control domains and IP addresses. In the Diamond Model of Intrusion Analysis, which feature links the two events?",
+      "options": [
+        "Capability",
+        "Victim",
+        "Infrastructure",
+        "Adversary"
+      ],
+      "answer": 2,
+      "why": [
+        "Capability is the attacker's tools, such as malware and exploits. Domains and IPs are something else.",
+        "The victims are different companies here, so the victim feature does not link them.",
+        "Right. Infrastructure is what the attacker uses to deliver and control attacks, such as IPs, domains, and servers.",
+        "Adversary is the actor behind the attack. Shared infrastructure may point to the same adversary, but the link here is the infrastructure."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 5.5 Reference sources: Diamond Model of Intrusion Analysis",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "1.5-p14",
+      "obj": "1.5",
+      "set": "practice",
+      "q": "In the Diamond Model of Intrusion Analysis, which feature describes the malware, exploits, and tools an attacker uses?",
+      "options": [
+        "Infrastructure",
+        "Capability",
+        "Adversary",
+        "Victim"
+      ],
+      "answer": 1,
+      "why": [
+        "Infrastructure means the systems the attacker uses, such as IPs, domains, and C2 servers, not the tools themselves.",
+        "Right. Capability is the attacker's tools and techniques, such as malware and exploits.",
+        "Adversary is the person or group behind the attack.",
+        "Victim is the target, such as an organization, person, or system."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 5.5 Reference sources: Diamond Model of Intrusion Analysis",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "1.5-p15",
+      "obj": "1.5",
+      "set": "practice",
+      "q": "A SOC manager wants to check which real-world attacker techniques its tools can detect, technique by technique, using a public knowledge base. Which framework fits best?",
+      "options": [
+        "Cyber Kill Chain",
+        "Diamond Model",
+        "CVSS",
+        "MITRE ATT&CK"
+      ],
+      "answer": 3,
+      "why": [
+        "The Kill Chain has only seven broad stages. It is not a detailed list of techniques.",
+        "The Diamond Model helps analyze one intrusion through four features. It is not a technique catalog.",
+        "CVSS scores the severity of vulnerabilities. It does not list attacker techniques.",
+        "Right. MITRE ATT&CK is a public knowledge base of real attacker tactics and techniques, often used to map detection coverage."
+      ],
+      "source": {
+        "title": "MITRE ATT&CK: Enterprise matrix",
+        "url": "https://attack.mitre.org/"
+      }
+    },
+    {
+      "id": "1.5-p16",
+      "obj": "1.5",
+      "set": "practice",
+      "q": "Who normally assigns a new CVE ID to a vulnerability, often the affected software vendor itself?",
+      "options": [
+        "FIRST, the group that maintains CVSS",
+        "The National Vulnerability Database (NVD)",
+        "A CVE Numbering Authority (CNA)",
+        "The organization's change advisory board"
+      ],
+      "answer": 2,
+      "why": [
+        "FIRST maintains the CVSS scoring standard. It does not assign CVE IDs.",
+        "The NVD adds analysis, such as scores, to CVE records. It does not assign the IDs.",
+        "Right. CVE Numbering Authorities (CNAs), such as many vendors, assign CVE IDs and publish CVE records.",
+        "A CAB approves internal changes. It has no role in naming public vulnerabilities."
+      ],
+      "source": {
+        "title": "CVE Program: CVE Numbering Authorities (CNAs)",
+        "url": "https://www.cve.org/"
+      }
+    },
+    {
+      "id": "3.5-p01",
+      "obj": "3.5",
+      "set": "practice",
+      "q": "Five regional hospitals must follow the same health-privacy rules. They share one cloud environment built only for them, and they split the cost. Which cloud deployment model is this?",
+      "options": [
+        "Private cloud",
+        "Community cloud",
+        "Public cloud",
+        "Hybrid cloud"
+      ],
+      "answer": 1,
+      "why": [
+        "A private cloud serves one organization only. Here five organizations share it.",
+        "Right. A community cloud is shared by several organizations with common needs, such as the same compliance rules.",
+        "A public cloud is open to any customer. This cloud is limited to the five hospitals.",
+        "A hybrid cloud mixes on-premises or private systems with public cloud. Nothing here says that."
+      ],
+      "source": {
+        "title": "NIST CSRC Glossary: community cloud",
+        "url": "https://csrc.nist.gov/glossary"
+      }
+    },
+    {
+      "id": "3.5-p02",
+      "obj": "3.5",
+      "set": "practice",
+      "q": "A company has no data center. It runs its website on one cloud provider and its data analytics on a different cloud provider. Which term describes this setup?",
+      "options": [
+        "Hybrid cloud",
+        "Community cloud",
+        "Multicloud",
+        "Private cloud"
+      ],
+      "answer": 2,
+      "why": [
+        "Hybrid cloud needs on-premises or private infrastructure mixed with public cloud. This company has no data center.",
+        "A community cloud is shared by several organizations with common needs. This is one company.",
+        "Right. Multicloud means using services from two or more cloud providers.",
+        "A private cloud is built for one organization, often on its own hardware. This company uses two public providers."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 3.1 Cloud: Multicloud",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "3.5-p03",
+      "obj": "3.5",
+      "set": "practice",
+      "q": "A water utility uses controllers and sensors to run pumps and open valves in the real world. Which term covers this group of systems?",
+      "options": [
+        "Information technology (IT)",
+        "Software-defined networking (SDN)",
+        "Infrastructure as a service (IaaS)",
+        "Operational technology (OT)"
+      ],
+      "answer": 3,
+      "why": [
+        "IT handles business data, such as email and databases. These systems control physical equipment.",
+        "SDN separates the network control plane from the data plane. It does not run pumps or valves.",
+        "IaaS is a cloud service model for renting servers and storage. It does not describe plant control systems.",
+        "Right. OT is hardware and software that monitors and controls physical processes, such as pumps and valves."
+      ],
+      "source": {
+        "title": "NIST CSRC Glossary: operational technology",
+        "url": "https://csrc.nist.gov/glossary"
+      }
+    },
+    {
+      "id": "3.5-p04",
+      "obj": "3.5",
+      "set": "practice",
+      "q": "Why are patches on OT systems in a factory often delayed until a planned shutdown, while office laptops are patched within days?",
+      "options": [
+        "OT puts availability and safety first, so unplanned restarts are a big risk",
+        "OT systems never have vulnerabilities, so patches are optional",
+        "OT systems are always air-gapped, so attacks cannot reach them",
+        "OT systems only store public data, so confidentiality does not matter"
+      ],
+      "answer": 0,
+      "why": [
+        "Right. Stopping an OT system can stop production or create safety risks, so changes wait for planned downtime.",
+        "OT systems do have vulnerabilities, often old ones. Patches matter, but the timing is hard.",
+        "Many OT networks are connected to IT networks today. Air gaps are not guaranteed.",
+        "Data type is not the reason. The main concern is keeping physical processes running safely."
+      ],
+      "source": {
+        "title": "NIST CSRC Glossary: operational technology",
+        "url": "https://csrc.nist.gov/glossary"
+      }
+    },
+    {
+      "id": "3.5-p05",
+      "obj": "3.5",
+      "set": "practice",
+      "q": "A company already has its own SD-WAN. It now wants cloud-delivered security only: web filtering, control of SaaS app use, and per-app access to private apps. Which term fits best?",
+      "options": [
+        "Secure access service edge (SASE)",
+        "Security information and event management (SIEM)",
+        "Security Service Edge (SSE)",
+        "Next-generation firewall (NGFW)"
+      ],
+      "answer": 2,
+      "why": [
+        "SASE includes SD-WAN networking. The company only wants the security part.",
+        "A SIEM collects and correlates logs. It does not filter web traffic or broker access to apps.",
+        "Right. SSE combines a secure web gateway, CASB, and ZTNA as cloud services, without the SD-WAN part.",
+        "An NGFW is a single firewall product. It does not by itself give cloud-delivered SaaS control and per-app private access."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 3.2 Security Service Edge (SSE)",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "3.5-p06",
+      "obj": "3.5",
+      "set": "practice",
+      "q": "What does secure access service edge (SASE) add that Security Service Edge (SSE) does not include?",
+      "options": [
+        "A cloud access security broker (CASB)",
+        "Software-defined wide area networking (SD-WAN)",
+        "A secure web gateway (SWG)",
+        "Zero trust network access (ZTNA)"
+      ],
+      "answer": 1,
+      "why": [
+        "CASB is already part of SSE.",
+        "Right. SASE = SSE security services plus SD-WAN networking in one cloud service.",
+        "A secure web gateway is already part of SSE.",
+        "ZTNA is already part of SSE."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 objectives 3.2: Secure access service edge (SASE)",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "3.5-p07",
+      "obj": "3.5",
+      "set": "practice",
+      "q": "A messaging app is built so that the company that runs it cannot read users' messages, even if its servers are breached. Which feature makes this possible?",
+      "options": [
+        "TLS between each phone and the server",
+        "Full-disk encryption on the servers",
+        "Hashing of each message",
+        "End-to-end encryption"
+      ],
+      "answer": 3,
+      "why": [
+        "TLS only protects the link to the server. The server decrypts messages and can read them.",
+        "Full-disk encryption protects stored data if a disk is stolen. The running server can still read it.",
+        "Hashing proves a message was not changed. It does not keep the message secret.",
+        "Right. With end-to-end encryption, only the sender's and receiver's devices hold the keys, so the provider cannot read the content."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 3.2 End-to-end encrypted messaging",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "3.5-p08",
+      "obj": "3.5",
+      "set": "practice",
+      "q": "During a network outage, engineers still need to reach the core switches. They connect through a separate console server with its own cellular link. What is this?",
+      "options": [
+        "In-band management",
+        "Jump server",
+        "Out-of-band management",
+        "Site-to-site VPN"
+      ],
+      "answer": 2,
+      "why": [
+        "In-band management uses the normal production network, which is down here.",
+        "A jump server is a hardened host for admin access, but it normally sits on the production network.",
+        "Right. Out-of-band management uses a separate path, such as a console server and cellular link, that works when the main network fails.",
+        "A site-to-site VPN connects two networks over the production links. It would fail with the outage."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 3.2 Out-of-band management",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "3.5-p09",
+      "obj": "3.5",
+      "set": "practice",
+      "q": "A partner still sends payroll files by plain FTP. Which replacement protects both the login and the files using SSH?",
+      "options": [
+        "SFTP",
+        "TFTP",
+        "FTPS",
+        "SMBv1"
+      ],
+      "answer": 0,
+      "why": [
+        "Right. SFTP (SSH File Transfer Protocol) runs over SSH, so credentials and files are encrypted.",
+        "TFTP (Trivial FTP) has no login and no encryption.",
+        "FTPS does encrypt, but it adds TLS to FTP. It does not use SSH.",
+        "SMBv1 is an old Windows file-sharing protocol with no encryption and known flaws. It does not use SSH."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 3.2 File transfer (SFTP runs over SSH)",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "3.5-p10",
+      "obj": "3.5",
+      "set": "practice",
+      "q": "A payroll clerk enters and updates employee records every day. IT administrators run the payroll servers and backups. The HR director is the senior manager accountable for payroll data. Who should approve giving a new team read access to the payroll records?",
+      "options": [
+        "The payroll clerk, as data operator",
+        "The HR director, as data owner",
+        "The IT administrators, as data custodians",
+        "The employees, as data subjects"
+      ],
+      "answer": 1,
+      "why": [
+        "The clerk works with the records every day under the owner's rules (SY0-801 lists a data operator role for hands-on work). The clerk does not decide who gets access.",
+        "Right. The data owner is the senior person accountable for the data. The owner decides its classification and who may access it.",
+        "Custodians run the systems and carry out the owner's access decisions, such as creating the accounts. They do not approve access.",
+        "Data subjects are the people the data is about. They do not approve internal access to company records."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 3.3 Data protection roles: Data owner, Data custodian, Data operator",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "3.5-p11",
+      "obj": "3.5",
+      "set": "practice",
+      "q": "A company uses a SaaS payroll provider to process staff data. The payroll provider hosts its service on a third cloud company. In privacy terms, what is the cloud company?",
+      "options": [
+        "Data controller",
+        "Data owner",
+        "Data custodian",
+        "Data subprocessor"
+      ],
+      "answer": 3,
+      "why": [
+        "The controller is the company that decided to process its staff data, not the hosting provider.",
+        "The data owner is a role inside the company that owns the data.",
+        "A custodian looks after data for the owner, often inside IT. The privacy term for a processor's processor is different.",
+        "Right. A subprocessor is engaged by a processor (the payroll provider) to help process the data."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 3.3 Data protection roles: Data subprocessor",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "3.5-p12",
+      "obj": "3.5",
+      "set": "practice",
+      "q": "When an employee saves a new contract, the system automatically tags it \"Confidential\". In which stage of the data management life cycle does this happen?",
+      "options": [
+        "Creation",
+        "Distribution",
+        "Retention",
+        "Disposal"
+      ],
+      "answer": 0,
+      "why": [
+        "Right. The label is added when the data is first made, which is the creation stage.",
+        "Distribution is when data is shared or sent to others. The file was just saved.",
+        "Retention is keeping data for a required time. It comes later.",
+        "Disposal is the secure deletion or destruction of data at the end of its life."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 3.3 Data management life cycle",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "3.5-p13",
+      "obj": "3.5",
+      "set": "practice",
+      "q": "HR documents get a visible \"CONFIDENTIAL - HR ONLY\" footer and a metadata tag that the DLP tool reads to block external email. What is this practice?",
+      "options": [
+        "Data masking",
+        "Tokenization",
+        "Marking and labeling",
+        "Data sovereignty"
+      ],
+      "answer": 2,
+      "why": [
+        "Data masking hides parts of data, such as showing only the last 4 digits. It does not tag documents.",
+        "Tokenization replaces sensitive values with tokens. It does not add a visible label.",
+        "Right. Marking and labeling shows the classification on data so people and tools know how to handle it.",
+        "Data sovereignty means data is subject to the laws of the country where it is stored."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 3.3 Marking and labeling",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "3.5-p14",
+      "obj": "3.5",
+      "set": "practice",
+      "q": "An online shop's cloud platform adds web server instances when traffic rises during a sale and removes them when traffic drops. What is this?",
+      "options": [
+        "Clustering",
+        "Capacity planning",
+        "Load balancing",
+        "Autoscaling"
+      ],
+      "answer": 3,
+      "why": [
+        "Clustering joins servers to act as one system. It does not add or remove servers by itself.",
+        "Capacity planning is planning ahead for future needs. This happens automatically in real time.",
+        "Load balancing spreads traffic across servers, but it does not create new servers.",
+        "Right. Autoscaling automatically adds or removes compute resources based on demand."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 3.4 Autoscaling",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "3.5-p15",
+      "obj": "3.5",
+      "set": "practice",
+      "q": "Ransomware attackers stole an admin account and tried to delete the backups, but the backups could not be changed or deleted for 30 days. What feature protected them?",
+      "options": [
+        "Immutable backups",
+        "Incremental backups",
+        "Snapshots",
+        "Journaling"
+      ],
+      "answer": 0,
+      "why": [
+        "Right. Immutable backups cannot be changed or deleted for a set time, even by an admin account.",
+        "Incremental backups save only changes since the last backup. They can still be deleted.",
+        "Snapshots save a point in time, but an admin can usually delete them.",
+        "Journaling logs each change so it can be replayed. It does not stop deletion."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 3.4 Backups: Immutability",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "3.5-p16",
+      "obj": "3.5",
+      "set": "practice",
+      "q": "Nightly backup jobs have reported \"success\" for two years, but nobody has ever restored data from them. What should the company add?",
+      "options": [
+        "Replication",
+        "Restoration testing",
+        "Failover",
+        "Tabletop exercise"
+      ],
+      "answer": 1,
+      "why": [
+        "Replication copies data to another system. It does not prove backups can be restored.",
+        "Right. Restoration testing restores real data to prove backups work and to measure how long it takes.",
+        "Failover moves service to a standby system. It does not test the backup files.",
+        "A tabletop exercise talks through a plan. Nothing is really restored."
+      ],
+      "source": {
+        "title": "NIST SP 800-53r5: CP-9(1) System Backup - Testing for Reliability and Integrity",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+      }
+    },
+    {
+      "id": "5.7-p01",
+      "obj": "5.7",
+      "set": "practice",
+      "q": "A company is just starting to explore managed detection services. It sends vendors a short document asking them to describe their services, experience, and general approach, with no detailed requirements yet. What is this document?",
+      "options": [
+        "Request for proposal (RFP)",
+        "Request for quote (RFQ)",
+        "Request for information (RFI)",
+        "Statement of work (SOW)"
+      ],
+      "answer": 2,
+      "why": [
+        "An RFP comes later, when the company has clear requirements and wants full solution proposals.",
+        "An RFQ asks for a price on an exact, known product or service. The company is not there yet.",
+        "Right. An RFI gathers general information about what vendors offer, early in the buying process.",
+        "A SOW describes the work after a vendor is chosen. No vendor has been selected."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 5.3 Vendor selection: Request for information (RFI)",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "5.7-p02",
+      "obj": "5.7",
+      "set": "practice",
+      "q": "A bank has written detailed security requirements for a new identity platform. It asks vendors to explain how their solution meets each requirement, with a timeline and cost. What has the bank sent?",
+      "options": [
+        "Request for proposal (RFP)",
+        "Expression of interest (EOI)",
+        "Request for information (RFI)",
+        "Memorandum of understanding (MOU)"
+      ],
+      "answer": 0,
+      "why": [
+        "Right. An RFP gives clear requirements and asks vendors to propose a full solution, with approach, timeline, and price.",
+        "An EOI only asks vendors whether they are interested. It does not ask for full solutions.",
+        "An RFI is for early research. The bank already has detailed requirements.",
+        "An MOU is a non-binding statement of shared intent between parties, not a request to vendors."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 5.3 Vendor selection: Request for proposal (RFP)",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "5.7-p03",
+      "obj": "5.7",
+      "set": "practice",
+      "q": "IT knows exactly what it needs: 200 licenses of one named endpoint security product for three years. It asks three resellers for their price and terms. What is this?",
+      "options": [
+        "Request for proposal (RFP)",
+        "Request for information (RFI)",
+        "Expression of interest (EOI)",
+        "Request for quote (RFQ)"
+      ],
+      "answer": 3,
+      "why": [
+        "An RFP asks vendors to design a solution. Here the product is already chosen.",
+        "An RFI is for learning about the market. IT already knows the product.",
+        "An EOI asks who is interested in bidding. IT wants actual prices.",
+        "Right. An RFQ asks for prices when the exact product or service is already known."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 5.3 Vendor selection: Request for quote (RFQ)",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "5.7-p04",
+      "obj": "5.7",
+      "set": "practice",
+      "q": "Before a large tender, a government agency publishes a notice asking qualified firms to say they want to take part, so it can build a shortlist. What is this notice?",
+      "options": [
+        "Request for quote (RFQ)",
+        "Expression of interest (EOI)",
+        "Service-level agreement (SLA)",
+        "Master service agreement (MSA)"
+      ],
+      "answer": 1,
+      "why": [
+        "An RFQ asks for prices on a known item. This notice only asks who wants to take part.",
+        "Right. An EOI asks vendors to show interest and basic qualifications, often to build a shortlist.",
+        "An SLA sets service levels after a contract is signed.",
+        "An MSA sets general terms for future work with a vendor that is already chosen."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 5.3 Vendor selection: Expression of interest (EOI)",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "5.7-p05",
+      "obj": "5.7",
+      "set": "practice",
+      "q": "A cloud contract states: \"Availability will be at least 99.95% each calendar month; service credits apply if this is missed.\" What is the 99.95% figure?",
+      "options": [
+        "Service-level objective (SLO)",
+        "Recovery time objective (RTO)",
+        "Mean time between failures (MTBF)",
+        "Memorandum of agreement (MOA)"
+      ],
+      "answer": 0,
+      "why": [
+        "Right. An SLO is a specific, measurable target inside a service-level agreement.",
+        "RTO is how quickly a system must be restored after a disaster. This figure is ongoing availability.",
+        "MTBF is the average time between failures of a device. It is not a contract target for uptime.",
+        "An MOA is a type of agreement document, not one measurable target."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 5.3 Agreement types: Service-level objective (SLO)",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "5.7-p06",
+      "obj": "5.7",
+      "set": "practice",
+      "q": "A company stores years of data in a SaaS tool that uses a proprietary format and charges high fees to export it. Moving to a cheaper, safer tool would cost too much. What problem does this show?",
+      "options": [
+        "Supply chain attack",
+        "Vendor lock-in",
+        "Shadow IT",
+        "Data sovereignty"
+      ],
+      "answer": 1,
+      "why": [
+        "A supply chain attack compromises a vendor to reach its customers. Nobody attacked here.",
+        "Right. Vendor lock-in means switching providers is hard or costly, often because of proprietary formats or contracts.",
+        "Shadow IT is technology used without IT approval. This tool was approved.",
+        "Data sovereignty is about which country's laws apply to stored data, not the cost of leaving a vendor."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 5.3 Limitations/constraints: Vendor lock-in",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "5.7-p07",
+      "obj": "5.7",
+      "set": "practice",
+      "q": "A bank trains tellers to notice customers who make many cash deposits just under the reporting limit and to report them internally. Which compliance training topic is this?",
+      "options": [
+        "Anti-bribery",
+        "Insider threat",
+        "Anti-money laundering / counterterrorism financing (AML/CTF)",
+        "Data loss prevention (DLP)"
+      ],
+      "answer": 2,
+      "why": [
+        "Anti-bribery training is about offering or taking improper payments to win business.",
+        "Insider threat awareness is about staff who harm the organization. These are customers.",
+        "Right. AML/CTF training helps staff spot and report suspicious money movements, such as splitting deposits to avoid reporting.",
+        "DLP is a tool and practice for stopping data leaks. It is not about suspicious deposits."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 5.4 Compliance training: AML/CTF",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "5.7-p08",
+      "obj": "5.7",
+      "set": "practice",
+      "q": "A salesperson asks if it is acceptable to pay for a foreign official's luxury trip to help win a government contract. Which compliance training should cover this?",
+      "options": [
+        "Anti-bribery",
+        "AML/CTF",
+        "Acceptable use policy",
+        "Social engineering awareness"
+      ],
+      "answer": 0,
+      "why": [
+        "Right. Anti-bribery training covers gifts, trips, or payments given to influence officials or business decisions.",
+        "AML/CTF is about hiding or moving illegal money, not paying officials to win contracts.",
+        "An acceptable use policy covers how staff may use company IT systems.",
+        "Social engineering awareness teaches staff to spot manipulation by attackers."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 5.4 Compliance training: Anti-bribery",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "5.7-p09",
+      "obj": "5.7",
+      "set": "practice",
+      "q": "A customer finds that an online store has her old address and wrong birth date. She asks the store to fix both. Which privacy right is she using?",
+      "options": [
+        "Right to be forgotten",
+        "Opt-out",
+        "Data portability",
+        "Data correction"
+      ],
+      "answer": 3,
+      "why": [
+        "The right to be forgotten asks for deletion. She wants the data fixed, not deleted.",
+        "Opt-out stops a type of processing, such as marketing. She wants accurate data.",
+        "Data portability lets a person get their data to move to another service.",
+        "Right. Data correction lets a person have wrong or incomplete personal data fixed."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 5.4 Privacy: Data correction",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "5.7-p10",
+      "obj": "5.7",
+      "set": "practice",
+      "q": "A sign-up form has an empty checkbox: \"Send me marketing emails.\" No emails are sent unless the user ticks it. What consent model is this?",
+      "options": [
+        "Opt-out",
+        "Implied consent",
+        "Opt-in",
+        "Processing restriction"
+      ],
+      "answer": 2,
+      "why": [
+        "With opt-out, processing happens by default until the person says no. Here nothing happens until they say yes.",
+        "Implied consent is assumed from actions. Here the user must give clear, active consent.",
+        "Right. Opt-in means processing starts only after the person actively agrees.",
+        "Processing restriction is a right to limit processing of data that is already held."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 5.4 Privacy: Opt-in or opt-out",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "5.7-p11",
+      "obj": "5.7",
+      "set": "practice",
+      "q": "The board approves a formal document that defines the internal audit team's purpose, authority, access to records, and responsibilities. What is this document?",
+      "options": [
+        "Audit charter",
+        "Attestation report",
+        "Rules of engagement",
+        "Risk register"
+      ],
+      "answer": 0,
+      "why": [
+        "Right. An audit charter gives the audit function its purpose, authority, and scope.",
+        "An attestation report is a result given after an assessment, not the founding document.",
+        "Rules of engagement set limits for one penetration test, not the audit function's authority.",
+        "A risk register lists risks with owners and treatments."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 5.5 Scoping: Audit charter",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "5.7-p12",
+      "obj": "5.7",
+      "set": "practice",
+      "q": "An auditor cannot check all 4,000 access requests from last year, so she selects 60 of them and checks each for a manager's approval. Which data-gathering method is this?",
+      "options": [
+        "Interviews",
+        "Sampling",
+        "Behavioral testing",
+        "Attestation"
+      ],
+      "answer": 1,
+      "why": [
+        "Interviews collect evidence by talking with staff. She is checking records.",
+        "Right. Sampling tests a chosen subset of records to judge the whole population.",
+        "Behavioral testing looks at how people act in practice. She is reviewing records.",
+        "Attestation is a formal statement that controls are in place. It is not how she gathers evidence."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 5.5 Data gathering: Sampling",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "5.7-p13",
+      "obj": "5.7",
+      "set": "practice",
+      "q": "An auditor enters a wrong password six times on a test account to confirm the account locks after five failed attempts, as the policy says. What kind of testing is this?",
+      "options": [
+        "Behavioral testing",
+        "Interviews",
+        "Sampling",
+        "Functional testing"
+      ],
+      "answer": 3,
+      "why": [
+        "Behavioral testing checks how people act, such as following procedures. This tests a technical control.",
+        "Interviews gather evidence by asking staff questions. The auditor is testing the system directly.",
+        "Sampling selects a subset of records to review. Here one control is tested directly.",
+        "Right. Functional testing checks that a control actually works as designed."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 5.5 Testing: Functional testing",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "5.7-p14",
+      "obj": "5.7",
+      "set": "practice",
+      "q": "For one week, an auditor watches a badge-controlled door to see whether employees hold it open for unknown people who follow them in. What kind of testing is this?",
+      "options": [
+        "Functional testing",
+        "Behavioral testing",
+        "Vulnerability scanning",
+        "Sampling"
+      ],
+      "answer": 1,
+      "why": [
+        "Functional testing checks whether the control itself works, such as whether the door reader rejects a bad badge.",
+        "Right. Behavioral testing checks how people really act, such as whether they allow tailgating.",
+        "Vulnerability scanning is an automated check of systems for known flaws.",
+        "Sampling selects a subset of records. Here the auditor watches behavior."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 5.5 Testing: Behavioral testing",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "5.7-p15",
+      "obj": "5.7",
+      "set": "practice",
+      "q": "A company wants one platform to assign security courses, send reminders, and track who finished each course and their quiz scores. What should it use?",
+      "options": [
+        "Security information and event management (SIEM)",
+        "Customer relationship management (CRM)",
+        "Learning management system (LMS)",
+        "Governance, risk, and compliance (GRC) tool"
+      ],
+      "answer": 2,
+      "why": [
+        "A SIEM collects and correlates security logs. It does not deliver training.",
+        "A CRM manages customers and sales contacts.",
+        "Right. An LMS delivers training courses and tracks completion and scores.",
+        "A GRC tool tracks policies, risks, and compliance tasks. It is not built to deliver courses."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 5.6 Delivery mechanisms: Learning management system (LMS)",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "5.7-p16",
+      "obj": "5.7",
+      "set": "practice",
+      "q": "Which metric BEST shows that phishing awareness training is changing behavior, not just being completed?",
+      "options": [
+        "Percentage of staff who finished the course",
+        "Average time staff spent in the course",
+        "Number of training modules published",
+        "Phishing simulation click rate falling and report rate rising"
+      ],
+      "answer": 3,
+      "why": [
+        "Completion shows the training was delivered. It does not show people act differently.",
+        "Time in the course shows effort, not a change in behavior.",
+        "The number of modules shows training content, not results.",
+        "Right. Fewer clicks and more reports in phishing simulations show staff are acting more safely."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives 5.6 Reporting and monitoring of effectiveness: Metrics",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    }
+  ]
+}

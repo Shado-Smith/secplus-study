@@ -16,7 +16,9 @@ The learner comes from sales/marketing, is in the Google Cybersecurity Certifica
         "... 3 to 5 points, one or two short sentences each, key terms in **bold** ..."
       ],
       "example": "One short real-world style example in 1-2 sentences.",
-      "terms": [["APT", "Advanced persistent threat"], ["...", "..."]]
+      "terms": [["APT", "Advanced persistent threat"], ["...", "..."]],
+      "deep": ["5-8 deeper points ('Read more'), key terms in **bold**"],
+      "tips": ["2-3 exam tips, e.g. If the question says 'without user action', think **worm**."]
     }
   ],
   "questions": [
@@ -28,7 +30,7 @@ The learner comes from sales/marketing, is in the Google Cybersecurity Certifica
       "options": ["A", "B", "C", "D"],
       "answer": 2,
       "why": ["why option 0 is wrong", "why option 1 is wrong", "why option 2 is RIGHT", "why option 3 is wrong"],
-      "source": {"title": "NIST SP 800-61r2, Computer Security Incident Handling Guide", "url": "https://csrc.nist.gov/pubs/sp/800/61/r2/final"}
+      "source": {"title": "NIST SP 800-61r3, Incident Response Recommendations", "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"}
     }
   ]
 }
@@ -38,6 +40,9 @@ The learner comes from sales/marketing, is in the Google Cybersecurity Certifica
 - `set`: `practice` (daily spaced repetition) or `vault` (never shown in daily review; used once each for an honest weekly score). Vault questions must test the same objective with **different scenarios and wording** from the practice questions (not rephrased copies).
 - `answer`: index 0-3 of the correct option. Spread positions evenly (each position about 25%).
 - `why`: 4 entries, same order as `options`. Each wrong one says plainly why it is wrong *for this question* (what it really is). The right one says why it is right. 1-2 short sentences each, simple English (short sentences, common words, explain any acronym).
+- `deep` (optional, required for SY0-801 extra topics): 4-10 points. Deeper detail than `points`: sub-bullets that `points` skipped, differences between look-alike terms. Do not repeat `points`.
+- `tips` (optional, required for SY0-801 extra topics): 1-4 exam tips about how questions are worded.
+- **SY0-801 extra topics** (`1.5`, `2.6`, `2.7`, `2.8`, `3.5`, `4.10`, `4.11`, `4.12`, `5.7`): `practice` questions only (no vault), because they are not on SY0-701 and must not change the practice score. Cover only content that is new in SY0-801.
 - `concepts`: exactly one card per objective in your file. A 60-second read: 3-5 points + example, at most ~150 words total. `terms` optional (2-6 acronyms).
 
 ## Quality rules (strict)
@@ -53,11 +58,9 @@ The learner comes from sales/marketing, is in the Google Cybersecurity Certifica
 9. `source`: a trusted, stable public source that supports the correct answer. Use ONLY URLs from this list (pick the most relevant; the title can name the specific term/section):
    - CompTIA SY0-701 objectives: https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf
    - NIST CSRC Glossary: https://csrc.nist.gov/glossary  (title like "NIST CSRC Glossary: watering hole attack")
-   - NIST SP 800-61r2: https://csrc.nist.gov/pubs/sp/800/61/r2/final
-   - NIST SP 800-63B: https://pages.nist.gov/800-63-3/sp800-63b.html
    - NIST SP 800-53r5: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
    - NIST SP 800-40r4 (patch management): https://csrc.nist.gov/pubs/sp/800/40/r4/final
-   - NIST SP 800-88r1 (media sanitization): https://csrc.nist.gov/pubs/sp/800/88/r1/final
+   - NIST SP 800-88r2 (media sanitization, Sep 2025, replaced r1): https://csrc.nist.gov/pubs/sp/800/88/r2/final
    - NIST SP 800-92 (log management): https://csrc.nist.gov/pubs/sp/800/92/final
    - NIST SP 800-115 (security testing): https://csrc.nist.gov/pubs/sp/800/115/final
    - NIST SP 800-207 (zero trust): https://csrc.nist.gov/pubs/sp/800/207/final
@@ -76,10 +79,19 @@ The learner comes from sales/marketing, is in the Google Cybersecurity Certifica
    - CVE program: https://www.cve.org/
    - CIS Benchmarks: https://www.cisecurity.org/cis-benchmarks
    - CIS Controls: https://www.cisecurity.org/controls
-   - RFC 7208 SPF: https://www.rfc-editor.org/rfc/rfc7208 ; RFC 6376 DKIM: https://www.rfc-editor.org/rfc/rfc6376 ; RFC 7489 DMARC: https://www.rfc-editor.org/rfc/rfc7489 ; RFC 4120 Kerberos: https://www.rfc-editor.org/rfc/rfc4120 ; RFC 2865 RADIUS: https://www.rfc-editor.org/rfc/rfc2865 ; RFC 8446 TLS 1.3: https://www.rfc-editor.org/rfc/rfc8446 ; RFC 5424 Syslog: https://www.rfc-editor.org/rfc/rfc5424 ; RFC 6749 OAuth 2.0: https://www.rfc-editor.org/rfc/rfc6749 ; RFC 4253 SSH: https://www.rfc-editor.org/rfc/rfc4253 ; RFC 8484 DNS over HTTPS: https://www.rfc-editor.org/rfc/rfc8484 ; RFC 4033 DNSSEC: https://www.rfc-editor.org/rfc/rfc4033 ; RFC 6238 TOTP: https://www.rfc-editor.org/rfc/rfc6238 ; RFC 4226 HOTP: https://www.rfc-editor.org/rfc/rfc4226 ; RFC 8705? NO (do not use RFCs not in this list)
+   - RFC 7208 SPF: https://www.rfc-editor.org/rfc/rfc7208 ; RFC 6376 DKIM: https://www.rfc-editor.org/rfc/rfc6376 ; RFC 9989 DMARC (May 2026, replaced RFC 7489): https://www.rfc-editor.org/rfc/rfc9989.html ; RFC 4120 Kerberos: https://www.rfc-editor.org/rfc/rfc4120 ; RFC 2865 RADIUS: https://www.rfc-editor.org/rfc/rfc2865 ; RFC 8446 TLS 1.3: https://www.rfc-editor.org/rfc/rfc8446 ; RFC 5424 Syslog: https://www.rfc-editor.org/rfc/rfc5424 ; RFC 6749 OAuth 2.0: https://www.rfc-editor.org/rfc/rfc6749 ; RFC 4253 SSH: https://www.rfc-editor.org/rfc/rfc4253 ; RFC 8484 DNS over HTTPS: https://www.rfc-editor.org/rfc/rfc8484 ; RFC 4033 DNSSEC: https://www.rfc-editor.org/rfc/rfc4033 ; RFC 6238 TOTP: https://www.rfc-editor.org/rfc/rfc6238 ; RFC 4226 HOTP: https://www.rfc-editor.org/rfc/rfc4226 ; RFC 8705? NO (do not use RFCs not in this list)
    - SAML 2.0 (OASIS): https://docs.oasis-open.org/security/saml/v2.0/
    - OpenID Connect Core: https://openid.net/specs/openid-connect-core-1_0.html
    - Wi-Fi Alliance security (WPA3): https://www.wi-fi.org/discover-wi-fi/security
+   - CompTIA Security+ V8 (SY0-801) page: https://www.comptia.org/en-us/certifications/security/v8/
+   - NIST SP 800-61r3 (Apr 2025, replaced r2): https://csrc.nist.gov/pubs/sp/800/61/r3/final
+   - NIST SP 800-63B-4 (Aug 2025, replaced 800-63-3): https://csrc.nist.gov/pubs/sp/800/63/b/4/final
+   - NIST AI 100-2 E2025 (adversarial ML): https://csrc.nist.gov/pubs/ai/100/2/e2025/final
+   - OWASP Top 10 for LLM Applications: https://genai.owasp.org/llm-top-10/
+   - MITRE ATLAS: https://atlas.mitre.org/
+   - NIST AI RMF: https://www.nist.gov/itl/ai-risk-management-framework
+   - FIDO Alliance passkeys: https://fidoalliance.org/passkeys/
+   - CISA: https://www.cisa.gov/
    If nothing else fits, use the CompTIA objectives PDF and name the objective bullet in the title.
 
 ## How to work

@@ -4,6 +4,11 @@ import { CONFIG } from './config.js';
 const KEY = 'secplus.v1';
 const MAXMS = 180000;                 // one answer counts at most 3 minutes
 export const INT = [1, 3, 7, 14, 30, 60]; // review gaps in days, by box
+// Extra SY0-801 topics: practice only, never in the practice score.
+const EXTRA = new Set((CONFIG.extra && CONFIG.extra.ids) || []);
+export const isExtra = o => EXTRA.has(o);
+// The 28 SY0-701 objectives (the exam the learner takes).
+export const mainObjs = () => Object.keys(CONFIG.objectives).filter(o => !EXTRA.has(o));
 
 const DEF = {
   examDate: CONFIG.exam.date, startDate: CONFIG.plan.start, targetHours: CONFIG.plan.targetHours,
@@ -117,7 +122,7 @@ export function derive(s, bank, now = Date.now()) {
 
   // practice score: first answer to each vault question, weighted like the exam
   const dom = {};
-  for (const v of vault.values()) { const n = +v.obj[0]; dom[n] = dom[n] || { n: 0, r: 0 }; dom[n].n++; if (v.c) dom[n].r++; }
+  for (const v of vault.values()) { if (EXTRA.has(v.obj)) continue; const n = +v.obj[0]; dom[n] = dom[n] || { n: 0, r: 0 }; dom[n].n++; if (v.c) dom[n].r++; }
   let wsum = 0, acc = 0, sn = 0;
   for (const d of CONFIG.domains) { const x = dom[d.n]; if (x && x.n) { wsum += d.w; acc += d.w * x.r / x.n; sn += x.n; } }
   const quizzes = sessions.filter(x => x.kind === 'quiz' && x.n > 0);
@@ -159,7 +164,7 @@ const unlocked = (D, bank) => CONFIG.order.filter(o => D.concepts.has(o) && bank
 
 export function quizPool(s, D, bank) {
   const out = [];
-  for (const o of unlocked(D, bank)) for (const q of bank.byObj.get(o).vault) if (!D.vault.has(q.id)) out.push(q);
+  for (const o of unlocked(D, bank)) if (!EXTRA.has(o)) for (const q of bank.byObj.get(o).vault) if (!D.vault.has(q.id)) out.push(q);
   return out;
 }
 

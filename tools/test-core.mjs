@@ -1,13 +1,18 @@
 // Unit tests for js/core.js. Run: node tools/test-core.mjs
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 const mem = {};
 globalThis.localStorage = { getItem: k => mem[k] ?? null, setItem: (k, v) => { mem[k] = String(v); } };
 const C = await import('../js/core.js');
 const { CONFIG } = await import('../js/config.js');
 
 const bank = { qs: new Map(), byObj: new Map(), concepts: new Map(), missing: [] };
-for (const f of CONFIG.banks) C.addToBank(bank, JSON.parse(readFileSync(new URL('../' + f, import.meta.url))));
+for (const f of CONFIG.banks) {
+  const u = new URL('../' + f, import.meta.url);
+  if (existsSync(u)) C.addToBank(bank, JSON.parse(readFileSync(u)));
+  else console.log('note - missing bank file', f);
+}
+const EXTRA = new Set(CONFIG.extra.ids);
 let pass = 0;
 const t = (name, fn) => { fn(); pass++; console.log('ok -', name); };
 
@@ -17,11 +22,34 @@ const at = (daysAgo, h = 12) => new Date(2026, 11, 10 - daysAgo, h, 0).getTime()
 const fresh = () => ({ v: 1, deviceId: 'dev1abc', events: [], settings: {}, sync: {} });
 const p = bank.byObj.get('2.1').practice;
 
-t('bank: all 28 objectives, 448 questions, all ids unique', () => {
-  assert.equal(bank.byObj.size, 28);
-  assert.equal(bank.qs.size, 448);
-  for (const [, b] of bank.byObj) { assert.equal(b.practice.length, 8); assert.equal(b.vault.length, 8); }
-  for (const o of bank.byObj.keys()) assert.ok(bank.concepts.has(o), 'concept for ' + o);
+t('bank: all 28 SY0-701 objectives (8+ practice, 8 vault); extra SY0-801 topics are practice only', () => {
+  const main = C.mainObjs();
+  assert.equal(main.length, 28);
+  for (const o of main) { const b = bank.byObj.get(o); assert.ok(b, 'questions for ' + o); assert.ok(b.practice.length >= 8, o); assert.equal(b.vault.length, 8, o); }
+  for (const o of EXTRA) { assert.ok(CONFIG.objectives[o], 'title for ' + o); const b = bank.byObj.get(o); if (b) assert.equal(b.vault.length, 0, o); }
+  for (const o of bank.byObj.keys()) { assert.ok(bank.concepts.has(o), 'concept for ' + o); assert.ok(CONFIG.objectives[o], 'known obj ' + o); }
+  assert.deepEqual(CONFIG.order.slice(0, 28).sort(), [...main].sort(), 'SY0-701 topics come first');
+  assert.deepEqual(CONFIG.order.slice(28), CONFIG.extra.ids, 'extras come last');
+});
+
+t('weekly check and practice score never use extra SY0-801 topics', () => {
+  const s = fresh();
+  for (const o of CONFIG.order) s.events.push({ id: 'cx' + o, k: 'c', t: at(3), o, ms: 1000 });
+  // a fake vault question on an extra topic must still be skipped
+  const fake = { id: '2.6-v99', obj: '2.6', set: 'vault', q: 'x', options: ['a', 'b', 'c', 'd'], answer: 0, why: [], source: {} };
+  const b2 = { ...bank, qs: new Map(bank.qs), byObj: new Map(bank.byObj) };
+  b2.qs.set(fake.id, fake);
+  const old = b2.byObj.get('2.6') || { practice: [], vault: [] };
+  b2.byObj.set('2.6', { practice: old.practice, vault: [...old.vault, fake] });
+  if (!b2.concepts.has('2.6')) { b2.concepts = new Map(bank.concepts); b2.concepts.set('2.6', { obj: '2.6', title: 't', points: [] }); }
+  let D = C.derive(s, b2, NOW);
+  const pool = C.quizPool(s, D, b2);
+  assert.ok(pool.length > 0);
+  assert.ok(pool.every(q => !EXTRA.has(q.obj)), 'no extra topic in the weekly check');
+  s.events.push({ id: 'vx', k: 'a', t: at(1), q: fake.id, c: 0, ms: 5000, m: 'quiz' });
+  D = C.derive(s, b2, NOW);
+  assert.equal(D.score.n, 0, 'extra answers do not count in the score');
+  assert.equal(C.mainObjs().filter(o => D.concepts.has(o)).length, 28, 'path counts 28 SY0-701 topics');
 });
 
 t('first session: lesson card first, then 6 new questions from 2.1', () => {

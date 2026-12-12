@@ -10,7 +10,22 @@
         "**Monitoring/asset tracking**: keep an accurate **inventory** and use **enumeration** (discovery scans) to find unknown devices and software. You cannot protect what you do not know about.",
         "**Disposal/decommissioning**: **sanitize** (wipe) media for reuse or **destroy** it, get a **certificate** as proof, and check **data retention** rules before deleting anything."
       ],
-      "example": "A discovery scan finds a laptop that is not in the inventory. The team blocks it, finds its owner, and adds it to the records."
+      "example": "A discovery scan finds a laptop that is not in the inventory. The team blocks it, finds its owner, and adds it to the records.",
+      "deep": [
+        "**Inventory** vs **enumeration**: the inventory is the record you keep (owner, location, status). Enumeration is the scan that finds what is really there. Compare the two to find missing or unknown assets.",
+        "Asset management covers **hardware**, **software** (versions and licenses), and **data**. Unapproved software found by enumeration is a risk just like an unknown device.",
+        "**Classification** is not only for data. Assets are also ranked by how **critical** they are, so a payroll server gets stricter controls and faster patching than a test laptop.",
+        "Good **procurement** checks the vendor's security record, support and **end-of-life** dates, and puts security requirements in the contract before anything is bought.",
+        "NIST SP 800-88 Rev. 2 (Sept 2025, replaced Rev. 1) names three sanitization levels: **clear** (overwrite), **purge** (for example **cryptographic erase**, or **degaussing** of magnetic disks), and **destroy** (shred, pulverize, burn).",
+        "**SSDs** are different: simple overwriting is not reliable, and degaussing does not work on flash memory. Use the drive's built-in secure erase or crypto erase, or destroy it.",
+        "A **certificate** of sanitization or destruction lists serial numbers, the method, the date, and who did it. It is your proof for auditors.",
+        "**Data retention** rules (laws, contracts) set the minimum time to keep data. Keeping data longer than needed also adds risk, so delete it when the period ends."
+      ],
+      "tips": [
+        "\"Discovery scan\" or \"find unknown devices\" points to **enumeration**. \"Keep an up-to-date record\" points to **inventory/asset tracking**.",
+        "\"The drive will be reused\" means **sanitization**. \"Never reused\" or \"most secure\" means **destruction**. \"Proof\" means **certification**.",
+        "\"How long must we keep it?\" is **data retention**, never classification."
+      ]
     },
     {
       "obj": "4.3",
@@ -39,6 +54,21 @@
           "SAST / DAST",
           "Static / dynamic application security testing"
         ]
+      ],
+      "deep": [
+        "Threat feed types: **OSINT** (free, public sources), **proprietary/third-party** (paid vendor feeds), **information-sharing organizations** such as an ISAC (Information Sharing and Analysis Center, members share with each other), and the **dark web** (criminal forums, leaked passwords).",
+        "A **vulnerability scan** finds and lists possible flaws. A **penetration test** exploits them to prove impact. A **credentialed** scan logs in, so it sees more and gives fewer false positives.",
+        "**Responsible disclosure**: a researcher reports a flaw privately so the vendor can fix it before it is public. A **bug bounty** pays researchers for valid reports.",
+        "CVSS severity bands: **None** 0.0, **Low** 0.1-3.9, **Medium** 4.0-6.9, **High** 7.0-8.9, **Critical** 9.0-10.0. **CVSS v4.0** (Nov 2023) keeps the same bands; v3.1 is still widely used.",
+        "**CVE** gives a flaw its ID; it is not a score. **Vulnerability classification** groups flaws by type (for example injection or buffer overflow).",
+        "Prioritize with more than the score: **exposure factor** (percent of the asset's value lost if exploited), **environmental variables** (for example internet-facing), **industry/organizational impact**, and **risk tolerance**. Flaws in CISA's Known Exploited Vulnerabilities (KEV) list are attacked now, so fix them first.",
+        "Response options: **patching** (best), **segmentation** (isolate the system), **compensating controls** (another safeguard), **insurance** (transfer the money impact), and **exceptions/exemptions** (formal, documented decision not to fix for now, with an owner and a review date).",
+        "**Validation** proves the fix worked (**rescanning**, **audit**, **verification**). **Reporting** shares results and tracks numbers such as time to fix."
+      ],
+      "tips": [
+        "\"Without running the code\" means **static analysis**. \"While the app is running\" means **dynamic analysis**.",
+        "\"Reported but not real\" is a **false positive**. \"Real but missed\" is a **false negative**, the more dangerous one.",
+        "\"Cannot patch yet, so add another protection\" is a **compensating control**. \"Accept the risk and document it\" is an **exception**."
       ]
     },
     {
@@ -68,6 +98,21 @@
           "DLP",
           "Data loss prevention"
         ]
+      ],
+      "deep": [
+        "Three things to monitor: **systems** (servers and workstations: OS logs, CPU, disk), **applications** (app logs, errors, failed logins), and **infrastructure** (routers, switches, firewalls, VPNs).",
+        "**Alerting** happens in real time when a rule matches. **Reporting** is a regular summary (trends, counts) for leaders and auditors.",
+        "**SIEM correlation** links events from many sources into one story. All devices need the same time (NTP, Network Time Protocol), or timelines will not line up.",
+        "**Alert tuning** is a balance: rules that are too sensitive cause **alert fatigue** (too many false positives); rules that are too loose cause **false negatives**.",
+        "**SCAP** gives tools a common language for checks (for example **XCCDF** for checklists and **OVAL** for system tests). **Benchmarks** such as CIS Benchmarks are the secure settings that the checks compare against.",
+        "**Agents** work even off the company network and give deep detail, but need installing and updates. **Agentless** tools connect remotely with credentials, so nothing is installed, but they only see the host when they can reach it.",
+        "**NetFlow** records flow metadata (who, where, how much, when) but not packet contents. **SNMP traps** are pushed by the device; SNMP **polls** are pulled by the manager. Use **SNMPv3**, which adds encryption and authentication.",
+        "**Antivirus** finds malware by **signatures** and **heuristics** (suspicious behavior) and can quarantine files. **DLP** finds sensitive data leaving. **Vulnerability scanners** find missing patches and weak settings."
+      ],
+      "tips": [
+        "\"The device sends it on its own\" is an **SNMP trap**. \"Who talked to whom, and how much\" is **NetFlow**.",
+        "\"Too many false alerts\" is **alert tuning**. \"Keep old logs for compliance\" is **archiving**.",
+        "\"Cannot install software on the host\" means **agentless**."
       ]
     },
     {
@@ -102,6 +147,21 @@
           "UBA",
           "User behavior analytics"
         ]
+      ],
+      "deep": [
+        "Firewall rules list source, destination, **port**, **protocol**, and action. Put specific rules above general ones. Most firewalls end with an **implicit deny**: anything not allowed is blocked.",
+        "**IDS** watches and alerts (passive). **IPS** sits inline and blocks. **Signatures** catch known attacks and need updates; **trend/anomaly** detection compares traffic to a normal baseline, so it can catch new attacks but gives more false positives.",
+        "Web filter parts: **agent-based** (on the device, works anywhere) vs **centralized proxy** (filters traffic that passes through it); **URL scanning**, **content categorization**, **block rules**, and **reputation**.",
+        "Secure protocols: pick the secure **protocol** (SSH, HTTPS, SFTP, LDAPS, SNMPv3), the right **port**, and an encrypted **transport method** (TLS or a VPN). Ports to know: SSH 22, HTTPS 443, LDAPS 636, IMAPS 993, POP3S 995.",
+        "**SPF** is a DNS record that lists allowed sending servers. **DKIM** signs mail; the public key is in DNS, so receivers can check the message was not changed. **DMARC** checks that SPF or DKIM passes for the visible From domain and sets the policy (**none**, **quarantine**, **reject**) plus reports. DMARC was updated as RFC 9989 in May 2026, with the same three policies.",
+        "An **email gateway** scans all mail going in and out for spam, malware, and phishing links, and can also apply DLP and encryption.",
+        "**NAC** checks a device's **posture** (patches, antivirus) before access, often with 802.1X; failing devices go to a remediation network. **EDR** covers endpoints; **XDR** adds email, network, and cloud data.",
+        "**FIM** compares file hashes to a known-good baseline. **UBA** (user behavior analytics) learns normal user behavior and flags big changes. **Group Policy** pushes settings to Windows domain computers; **SELinux** enforces mandatory access control on Linux."
+      ],
+      "tips": [
+        "Firewall order questions: read rules top-down, and the **first match wins**.",
+        "Email trio: **SPF** = who may send, **DKIM** = signature (integrity), **DMARC** = policy and reports.",
+        "\"New or unknown attack\" points to **trend/anomaly** detection. \"Known attack pattern\" points to **signatures**."
       ]
     }
   ],
@@ -171,7 +231,7 @@
         "Proof of destruction is certification, which happens at disposal time."
       ],
       "source": {
-        "title": "CIS Controls v8, Control 3: Data Protection (data classification scheme)",
+        "title": "CIS Controls v8.1, Control 3: Data Protection (data classification scheme)",
         "url": "https://www.cisecurity.org/controls"
       }
     },
@@ -194,7 +254,7 @@
         "Procurement is the buying process, which happens before assets reach the network."
       ],
       "source": {
-        "title": "CIS Controls v8, Control 1: Inventory and Control of Enterprise Assets (active discovery)",
+        "title": "CIS Controls v8.1, Control 1: Inventory and Control of Enterprise Assets (active discovery)",
         "url": "https://www.cisecurity.org/controls"
       }
     },
@@ -240,8 +300,8 @@
         "Data retention sets how long data must be kept, not how to remove it."
       ],
       "source": {
-        "title": "NIST SP 800-88r1, Guidelines for Media Sanitization",
-        "url": "https://csrc.nist.gov/pubs/sp/800/88/r1/final"
+        "title": "NIST SP 800-88r2, Guidelines for Media Sanitization (clear and purge)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/88/r2/final"
       }
     },
     {
@@ -263,8 +323,8 @@
         "Right. A certificate of destruction is signed proof, often from a disposal vendor, that the media was destroyed."
       ],
       "source": {
-        "title": "NIST SP 800-88r1, Guidelines for Media Sanitization (certificate of sanitization/destruction)",
-        "url": "https://csrc.nist.gov/pubs/sp/800/88/r1/final"
+        "title": "NIST SP 800-88r2, Guidelines for Media Sanitization (certificates of sanitization)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/88/r2/final"
       }
     },
     {
@@ -287,6 +347,98 @@
       ],
       "source": {
         "title": "CompTIA SY0-701 Objective 4.2: Disposal/decommissioning - Data retention",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.2-p09",
+      "obj": "4.2",
+      "set": "practice",
+      "q": "Which term describes the company's own record of the assets it owns, including each asset's owner, location, and status?",
+      "options": [
+        "Inventory",
+        "Enumeration",
+        "Procurement",
+        "Certification"
+      ],
+      "answer": 0,
+      "why": [
+        "Right. The inventory is the record of assets the company owns, with details such as owner, location, and status.",
+        "Enumeration is the scan that discovers what is really on the network; it is used to check the inventory, but it is not the record itself.",
+        "Procurement is the buying process, which happens before an asset is added to the inventory.",
+        "Certification is proof that media was sanitized or destroyed at the end of an asset's life."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.2: Monitoring/asset tracking - Inventory",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.2-p10",
+      "obj": "4.2",
+      "set": "practice",
+      "q": "A company is retiring old magnetic hard drives that will not be reused. A technician passes each drive through a very strong magnetic field, which erases the data and leaves the drive unusable. Which method is this?",
+      "options": [
+        "Overwriting",
+        "Cryptographic erase",
+        "Quick format",
+        "Degaussing"
+      ],
+      "answer": 3,
+      "why": [
+        "Overwriting writes new data over the old data with software; no magnet is used.",
+        "Cryptographic erase deletes the encryption key of a self-encrypting drive; it does not use a magnet.",
+        "A quick format only removes the file table, so the data can often be recovered.",
+        "Right. Degaussing uses a strong magnetic field to erase magnetic media such as hard drives and tapes. It does not work on SSDs."
+      ],
+      "source": {
+        "title": "NIST CSRC Glossary: degaussing",
+        "url": "https://csrc.nist.gov/glossary"
+      }
+    },
+    {
+      "id": "4.2-p11",
+      "obj": "4.2",
+      "set": "practice",
+      "q": "A company wants to give its self-encrypting SSDs to another department. It tells each drive to delete its internal encryption key, so the old data can no longer be read and the drives can be reused. Which method is this?",
+      "options": [
+        "Degaussing",
+        "Cryptographic erase",
+        "Pulverizing",
+        "Data retention"
+      ],
+      "answer": 1,
+      "why": [
+        "Degaussing uses a magnet, does not work on flash memory, and is not how an SSD is reused.",
+        "Right. Cryptographic erase destroys the key that encrypted the data. Without the key the data is unreadable, and the drive can be reused.",
+        "Pulverizing is physical destruction, so the drives could not be reused.",
+        "Data retention sets how long data must be kept; it is not a way to remove data."
+      ],
+      "source": {
+        "title": "NIST SP 800-88r2, Guidelines for Media Sanitization (cryptographic erase)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/88/r2/final"
+      }
+    },
+    {
+      "id": "4.2-p12",
+      "obj": "4.2",
+      "set": "practice",
+      "q": "A company labels each server as critical, high, or low based on how much harm its loss would cause. Critical servers then get extra monitoring and faster patching. Which asset management activity is this?",
+      "options": [
+        "Enumeration",
+        "Procurement",
+        "Classification",
+        "Certification"
+      ],
+      "answer": 2,
+      "why": [
+        "Enumeration finds and lists assets; it does not rank how important they are.",
+        "Procurement is the buying process, not ranking assets that are already in use.",
+        "Right. Classification puts assets (and data) into levels, and each level sets how strongly the asset is protected.",
+        "Certification is proof of sanitization or destruction at disposal time."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.2: Assignment/accounting - Classification",
         "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
       }
     },
@@ -332,7 +484,7 @@
         "A certificate of destruction proves media was destroyed; it applies at disposal, not to daily handling."
       ],
       "source": {
-        "title": "CIS Controls v8, Control 3: Data Protection (data classification scheme)",
+        "title": "CIS Controls v8.1, Control 3: Data Protection (data classification scheme)",
         "url": "https://www.cisecurity.org/controls"
       }
     },
@@ -378,7 +530,7 @@
         "Data retention sets how long data is kept; it does not discover installed software."
       ],
       "source": {
-        "title": "CIS Controls v8, Control 2: Inventory and Control of Software Assets",
+        "title": "CIS Controls v8.1, Control 2: Inventory and Control of Software Assets",
         "url": "https://www.cisecurity.org/controls"
       }
     },
@@ -424,8 +576,8 @@
         "A quick format does not remove the stored data, so it can often be recovered."
       ],
       "source": {
-        "title": "NIST SP 800-88r1, Guidelines for Media Sanitization (Destroy)",
-        "url": "https://csrc.nist.gov/pubs/sp/800/88/r1/final"
+        "title": "NIST SP 800-88r2, Guidelines for Media Sanitization (destroy)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/88/r2/final"
       }
     },
     {
@@ -447,8 +599,8 @@
         "An acceptable use policy tells users how they may use company systems."
       ],
       "source": {
-        "title": "NIST SP 800-88r1, Guidelines for Media Sanitization (certificate of sanitization/destruction)",
-        "url": "https://csrc.nist.gov/pubs/sp/800/88/r1/final"
+        "title": "NIST SP 800-88r2, Guidelines for Media Sanitization (certificates of sanitization)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/88/r2/final"
       }
     },
     {
@@ -470,7 +622,7 @@
         "Right. Data retention rules, often based on laws or regulations, set how long data must be kept."
       ],
       "source": {
-        "title": "CIS Controls v8, Safeguard 3.4: Enforce Data Retention",
+        "title": "CIS Controls v8.1, Safeguard 3.4: Enforce Data Retention",
         "url": "https://www.cisecurity.org/controls"
       }
     },
@@ -659,6 +811,98 @@
       }
     },
     {
+      "id": "4.3-p09",
+      "obj": "4.3",
+      "set": "practice",
+      "q": "An analyst uses the Tor browser to search hidden criminal forums and finds the company's customer database offered for sale. Which source of threat intelligence is the analyst using?",
+      "options": [
+        "Proprietary/third-party feed",
+        "Information-sharing organization",
+        "Dark web",
+        "Vulnerability scan"
+      ],
+      "answer": 2,
+      "why": [
+        "A proprietary or third-party feed is a paid service from a vendor; here the analyst searches the forums directly.",
+        "An information-sharing organization, such as an ISAC, shares data among its members; it is not a criminal forum.",
+        "Right. The dark web holds hidden sites, such as criminal forums and markets, where stolen data and attack tools are traded.",
+        "A vulnerability scan checks your own systems for weaknesses; it does not search criminal forums."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.3: Threat feed - Dark web",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.3-p10",
+      "obj": "4.3",
+      "set": "practice",
+      "q": "A regional bank joins a non-profit group where member banks share details of attacks and indicators of compromise with each other. What kind of threat intelligence source is this group?",
+      "options": [
+        "Information-sharing organization",
+        "Open-source intelligence (OSINT)",
+        "Proprietary/third-party feed",
+        "Responsible disclosure program"
+      ],
+      "answer": 0,
+      "why": [
+        "Right. An information-sharing organization, such as a sector ISAC (Information Sharing and Analysis Center), lets members in one industry share threat data.",
+        "OSINT comes from free, public sources such as blogs and news, not from a members-only group.",
+        "A proprietary or third-party feed is sold by a vendor; here members share with each other.",
+        "A responsible disclosure program is how a vendor receives flaw reports from researchers; it does not share attack data among banks."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.3: Threat feed - Information-sharing organization",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.3-p11",
+      "obj": "4.3",
+      "set": "practice",
+      "q": "In vulnerability analysis, which term means the percentage of an asset's value that would be lost if a vulnerability were exploited?",
+      "options": [
+        "Risk tolerance",
+        "CVSS base score",
+        "Environmental variable",
+        "Exposure factor"
+      ],
+      "answer": 3,
+      "why": [
+        "Risk tolerance is how much risk the company is willing to accept, not the loss on one asset.",
+        "A CVSS base score rates the severity of the flaw from 0.0 to 10.0; it is not a percentage of asset value.",
+        "An environmental variable is a fact about your setting, such as internet exposure, that changes priority.",
+        "Right. Exposure factor (EF) is the percent of the asset's value lost in one incident, for example 40%."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.3: Analysis - Exposure factor",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.3-p12",
+      "obj": "4.3",
+      "set": "practice",
+      "q": "Old factory controllers run an unsupported operating system that can never be patched. The team moves them to their own VLAN behind a firewall that only allows traffic from one engineering workstation. Which vulnerability response is this?",
+      "options": [
+        "Exception",
+        "Segmentation",
+        "Cyber insurance",
+        "Rescanning"
+      ],
+      "answer": 1,
+      "why": [
+        "An exception only documents a decision not to fix for now; here the team made a network change to reduce the risk.",
+        "Right. Segmentation isolates vulnerable systems in their own network section, so attackers have far fewer ways to reach them.",
+        "Cyber insurance moves the money impact of an attack to an insurer; it does not change the network.",
+        "Rescanning checks whether a fix worked; it is a validation step, not a response."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.3: Vulnerability response and remediation - Segmentation",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
       "id": "4.3-v01",
       "obj": "4.3",
       "set": "vault",
@@ -700,7 +944,7 @@
         "A bug bounty pays outside researchers to find flaws in your product, not to track library advisories."
       ],
       "source": {
-        "title": "OWASP Top 10:2021, A06 Vulnerable and Outdated Components",
+        "title": "OWASP Top 10:2025, A03 Software Supply Chain Failures (formerly A06:2021 Vulnerable and Outdated Components)",
         "url": "https://owasp.org/Top10/"
       }
     },
@@ -1027,6 +1271,98 @@
       }
     },
     {
+      "id": "4.4-p09",
+      "obj": "4.4",
+      "set": "practice",
+      "q": "A team watches routers, switches, firewalls, and VPN concentrators for high CPU, link failures, and configuration changes. Which category of computing resources is it monitoring?",
+      "options": [
+        "Systems",
+        "Infrastructure",
+        "Applications",
+        "Endpoints"
+      ],
+      "answer": 1,
+      "why": [
+        "Systems are servers and workstations with their operating systems, not network devices.",
+        "Right. Infrastructure means the network devices that connect everything, such as routers, switches, firewalls, and VPN concentrators.",
+        "Applications are the software that users run, such as a web app, and they have their own logs.",
+        "Endpoints are user devices such as laptops and phones, not routers and switches."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.4: Monitoring computing resources - Infrastructure",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.4-p10",
+      "obj": "4.4",
+      "set": "practice",
+      "q": "Which tool runs on each host, compares files to signatures of known malware, and can quarantine a file it detects?",
+      "options": [
+        "NetFlow collector",
+        "SNMP manager",
+        "Antivirus",
+        "SCAP scanner"
+      ],
+      "answer": 2,
+      "why": [
+        "A NetFlow collector stores network flow records; it does not check files on a host.",
+        "An SNMP manager watches device health and receives traps; it does not detect malware.",
+        "Right. Antivirus uses signatures (and heuristics) to detect malware on a host and can quarantine or remove it.",
+        "A SCAP scanner checks settings and vulnerabilities against a baseline; it does not look for malware in files."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.4: Tools - Antivirus",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.4-p11",
+      "obj": "4.4",
+      "set": "practice",
+      "q": "A SIEM rule says: if one account fails to log in 20 times within 5 minutes, send a message right away to the on-call analyst. Which monitoring activity does this rule perform?",
+      "options": [
+        "Alerting",
+        "Reporting",
+        "Archiving",
+        "Log aggregation"
+      ],
+      "answer": 0,
+      "why": [
+        "Right. Alerting tells people in real time when a rule or threshold is met, so they can respond quickly.",
+        "Reporting gives regular summaries, such as a monthly report, not an instant message about one event.",
+        "Archiving moves old logs to long-term storage.",
+        "Log aggregation collects logs in one place; it does not decide when to notify someone."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.4: Activities - Alerting",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.4-p12",
+      "obj": "4.4",
+      "set": "practice",
+      "q": "Every week, a tool checks all servers against CIS Benchmark settings and lists each server whose settings do not match. Which monitoring activity is this?",
+      "options": [
+        "Alert tuning",
+        "Archiving",
+        "Log aggregation",
+        "Scanning"
+      ],
+      "answer": 3,
+      "why": [
+        "Alert tuning changes alert rules to cut false positives; it does not check server settings.",
+        "Archiving stores old logs for the long term.",
+        "Log aggregation collects logs from many sources; it does not test settings.",
+        "Right. Scanning regularly checks systems for weak settings and vulnerabilities, often with SCAP content based on a benchmark."
+      ],
+      "source": {
+        "title": "CIS Benchmarks",
+        "url": "https://www.cisecurity.org/cis-benchmarks"
+      }
+    },
+    {
       "id": "4.4-v01",
       "obj": "4.4",
       "set": "vault",
@@ -1275,8 +1611,8 @@
         "Right. DMARC (Domain-based Message Authentication, Reporting, and Conformance) sets the policy for failed messages and asks for reports."
       ],
       "source": {
-        "title": "RFC 7489, Domain-based Message Authentication, Reporting, and Conformance (DMARC)",
-        "url": "https://www.rfc-editor.org/rfc/rfc7489"
+        "title": "RFC 9989, Domain-Based Message Authentication, Reporting, and Conformance (DMARC) (May 2026, replaces RFC 7489)",
+        "url": "https://www.rfc-editor.org/rfc/rfc9989.html"
       }
     },
     {
@@ -1298,7 +1634,7 @@
         "SELinux enforces access rules on Linux systems; it does not filter domain names."
       ],
       "source": {
-        "title": "CIS Controls v8, Safeguard 9.2: Use DNS Filtering Services",
+        "title": "CIS Controls v8.1, Safeguard 9.2: Use DNS Filtering Services",
         "url": "https://www.cisecurity.org/controls"
       }
     },
@@ -1391,6 +1727,98 @@
       ],
       "source": {
         "title": "CompTIA SY0-701 Objective 4.5: User behavior analytics",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.5-p09",
+      "obj": "4.5",
+      "set": "practice",
+      "q": "A receiving mail server checks a digital signature in an email header, using a public key published in the sender's DNS, to confirm the message was not changed in transit. Which technology is this?",
+      "options": [
+        "SPF",
+        "DMARC",
+        "MX record",
+        "DKIM"
+      ],
+      "answer": 3,
+      "why": [
+        "SPF (Sender Policy Framework) checks whether the sending server is allowed; it does not use a signature.",
+        "DMARC sets the policy for failed checks and asks for reports; the signature itself comes from DKIM.",
+        "An MX (mail exchanger) record lists servers that receive mail for a domain.",
+        "Right. DKIM (DomainKeys Identified Mail) signs messages; receivers check the signature with the public key in the sender's DNS."
+      ],
+      "source": {
+        "title": "RFC 6376, DomainKeys Identified Mail (DKIM) Signatures",
+        "url": "https://www.rfc-editor.org/rfc/rfc6376"
+      }
+    },
+    {
+      "id": "4.5-p10",
+      "obj": "4.5",
+      "set": "practice",
+      "q": "A company wants one system at the edge of its mail flow that checks all inbound and outbound email for spam, malware attachments, and phishing links before delivery. Which solution fits BEST?",
+      "options": [
+        "DNS filtering",
+        "Email gateway",
+        "DMARC record",
+        "File integrity monitoring"
+      ],
+      "answer": 1,
+      "why": [
+        "DNS filtering blocks lookups of bad domains; it does not scan email messages and attachments.",
+        "Right. An email gateway sits in the mail flow and scans messages for spam, malware, and phishing before they reach users.",
+        "A DMARC record is a DNS policy for failed SPF/DKIM checks; it does not scan attachments or links.",
+        "File integrity monitoring alerts when system files change; it does not inspect email."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.5: Email security - Gateway",
+        "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
+      }
+    },
+    {
+      "id": "4.5-p11",
+      "obj": "4.5",
+      "set": "practice",
+      "q": "A new attack has no signature yet. An IPS still blocks it because traffic to a database server is far above the normal level the IPS has learned. Which detection method worked?",
+      "options": [
+        "Signature-based",
+        "Reputation-based",
+        "Trend/anomaly-based",
+        "Port-based ACL"
+      ],
+      "answer": 2,
+      "why": [
+        "Signature-based detection needs a known pattern, and this attack has no signature yet.",
+        "Reputation-based filtering blocks sources with a bad history; the reason here was unusual traffic volume.",
+        "Right. Trend or anomaly-based detection compares traffic to a learned normal baseline, so it can catch new attacks.",
+        "A port-based ACL allows or denies by port number; it does not learn what normal traffic looks like."
+      ],
+      "source": {
+        "title": "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems (anomaly-based detection)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/94/final"
+      }
+    },
+    {
+      "id": "4.5-p12",
+      "obj": "4.5",
+      "set": "practice",
+      "q": "An application looks up user accounts in a directory with LDAP on TCP port 389, and the traffic is not encrypted. Which change BEST protects these lookups?",
+      "options": [
+        "Use LDAPS on TCP port 636",
+        "Move LDAP to TCP port 10389",
+        "Use SNMPv3 on UDP port 161",
+        "Use SFTP on TCP port 22"
+      ],
+      "answer": 0,
+      "why": [
+        "Right. LDAPS (LDAP over TLS) encrypts directory lookups and uses TCP port 636.",
+        "Moving LDAP to another port only hides it; the traffic is still not encrypted.",
+        "SNMPv3 is secure, but it manages network devices; it cannot do directory lookups.",
+        "SFTP is secure, but it transfers files; it does not replace LDAP lookups."
+      ],
+      "source": {
+        "title": "CompTIA SY0-701 Objective 4.5: Implementation of secure protocols - Protocol selection, Port selection",
         "url": "https://assets.ctfassets.net/82ripq7fjls2/6TYWUym0Nudqa8nGEnegjG/0f9b974d3b1837fe85ab8e6553f4d623/CompTIA-Security-Plus-SY0-701-Exam-Objectives.pdf"
       }
     },
