@@ -1,7 +1,7 @@
 // Offline support. Gets the newest files from the network first, and uses
 // the saved copy only when there is no network (or it is very slow).
 // Bump VERSION on every release.
-const VERSION = 'secplus-2026-12-07-2';
+const VERSION = 'secplus-2026-12-12-1';
 const SHELL = [
   './', 'index.html', 'css/app.css', 'js/app.js', 'js/core.js', 'js/sync.js', 'js/config.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',

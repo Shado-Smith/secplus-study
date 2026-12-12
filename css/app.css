@@ -1,24 +1,26 @@
-/* Security+ Coach. Engineering-datasheet look: cobalt strip, white field,
-   black ink, pale cobalt zones, one orange accent for the streak. */
+/* Security+ Coach. Calm datasheet look: muted slate-teal strip, soft white field,
+   dark slate ink, pale teal zones, one warm amber accent for the streak. */
 :root{
-  --co:#1240e0;--co-d:#0c2fae;--co-l:#9db1f5;--co-m:#5b7cf0;
-  --bg:#ffffff;--ink:#0b0b0f;--mut:#4a4f63;--line:#d5dcf5;--zone:#eef2ff;--card:#ffffff;
-  --or:#ff6a1a;--ok:#0f7a3d;--okbg:#e7f6ed;--bad:#c0262d;--badbg:#fdecec;--warn:#9a5b00;
+  --co:#2f6b78;--co-d:#245560;--co-l:#b7d3d8;--co-m:#6fa3ad;
+  --bg:#fafbfb;--ink:#1d2528;--mut:#4e5a5f;--line:#d7e2e4;--zone:#edf3f4;--card:#ffffff;
+  --or:#b45c1c;--ok:#1f7a4a;--okbg:#e6f3ec;--bad:#b3363a;--badbg:#fbecec;--warn:#8a5a12;
+  --top-sub:#d6e6e9;--accent-soft:#a9d2d9;--heat3:var(--co);
   --r:12px;
   --font:"Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
   --disp:"Segoe UI Variable Display","Segoe UI",-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,Roboto,Arial,sans-serif;
   color-scheme:light dark;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#0a0d18;--ink:#eef0f8;--mut:#a5abc4;--line:#27304f;--zone:#141a33;--card:#10152a;
-    --ok:#4ade80;--okbg:#0f2a1c;--bad:#ff7b7b;--badbg:#2e1316;--warn:#f5b454;--co-l:#2b3f8f;--co-m:#3f63e6}
+  :root{--bg:#0f1517;--ink:#e4eaec;--mut:#9fadb2;--line:#26353a;--zone:#1a2427;--card:#151d20;
+    --co:#2c6874;--co-d:#24555f;--co-l:#1f3d43;--co-m:#2f6a76;--heat3:#6fb3bf;--or:#e08a4a;
+    --ok:#6cc795;--okbg:#12261b;--bad:#f08a8a;--badbg:#2b1617;--warn:#e5b368}
 }
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--disp);letter-spacing:-.02em;line-height:1.1;margin:0}
 a{color:var(--co)}
-@media (prefers-color-scheme:dark){a{color:#8fa8ff}}
+@media (prefers-color-scheme:dark){a{color:#8cc3cc}}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--or);outline-offset:2px}
 .wrap{max-width:1180px;margin:0 auto;padding-inline:max(16px,4vw)}
@@ -34,7 +36,7 @@ button{font:inherit;color:inherit}
 .stats{display:flex;gap:22px;margin-left:auto}
 .stat{display:flex;flex-direction:column;line-height:1.1}
 .stat b{font:700 24px var(--disp);display:flex;align-items:center;white-space:nowrap}
-.stat span{font-size:13px;color:#dfe6ff}
+.stat span{font-size:13px;color:var(--top-sub)}
 .flame{width:16px;height:20px;margin-right:4px}
 .nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 .nav a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;font-size:15px}
@@ -42,7 +44,7 @@ button{font:inherit;color:inherit}
 .nav a.on{background:#fff;color:var(--co)}
 .sync{font-size:13px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.14);white-space:nowrap;margin-left:4px}
 .sync.ok::before,.sync.warn::before,.sync.bad::before,.sync.off::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
-.sync.ok::before{background:#4ade80}.sync.warn::before{background:#ffc93c}.sync.bad::before{background:#ff7b7b}.sync.off::before{background:#c9d3ff}
+.sync.ok::before{background:#7fd6a3}.sync.warn::before{background:#f0c46a}.sync.bad::before{background:#f29a9a}.sync.off::before{background:#cfe0e3}
 .banner{background:#fff3e0;color:#5a3300;border-bottom:1px solid #f1c48a;padding:10px max(16px,4vw);font-weight:600}
 @media (prefers-color-scheme:dark){.banner{background:#3a2406;color:#ffd9a6;border-color:#6b4a1a}}
 .banner a{color:inherit;margin-left:8px}
@@ -69,7 +71,7 @@ button{font:inherit;color:inherit}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--co);background:var(--co);color:#fff;font-weight:600;cursor:pointer;text-decoration:none;font-size:15px}
 .btn:hover{background:var(--co-d)}
 .btn.ghost{background:transparent;color:var(--co);border-color:var(--line)}
-@media (prefers-color-scheme:dark){.btn.ghost{color:#b9c8ff}}
+@media (prefers-color-scheme:dark){.btn.ghost{color:var(--accent-soft)}}
 .btn.ghost:hover{border-color:var(--co);background:var(--zone)}
 .btn.small{min-height:36px;padding:0 12px;font-size:14px}
 .btn.danger{background:transparent;color:var(--bad);border-color:var(--bad)}
@@ -99,12 +101,12 @@ select:focus,input:focus,textarea:focus{border-color:var(--co);outline:2px solid
 .grid span{aspect-ratio:1;border-radius:3px;background:var(--zone);border:1px solid var(--line)}
 .grid .l1{background:var(--co-l);border-color:var(--co-l)}
 .grid .l2{background:var(--co-m);border-color:var(--co-m)}
-.grid .l3{background:var(--co);border-color:var(--co)}
+.grid .l3{background:var(--heat3);border-color:var(--heat3)}
 .grid .fut{background:transparent;border-style:dashed;opacity:.4}
 .grid .now{outline:2px solid var(--or);outline-offset:1px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin-top:8px;align-items:center}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-.legend .l1{background:var(--co-l)}.legend .l2{background:var(--co-m)}.legend .l3{background:var(--co)}
+.legend .l1{background:var(--co-l)}.legend .l2{background:var(--co-m)}.legend .l3{background:var(--heat3)}
 
 .dom{display:grid;gap:9px}
 .drow{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:10px;align-items:end;font-size:14px}
@@ -126,7 +128,7 @@ select:focus,input:focus,textarea:focus{border-color:var(--co);outline:2px solid
 .count{font-size:14px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
 .tag{font-size:14px;color:var(--mut);margin:0 0 8px}
 .mode{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--zone);color:var(--co);margin-right:6px}
-@media (prefers-color-scheme:dark){.mode,.plan i,.opt kbd{color:#b9c8ff}}
+@media (prefers-color-scheme:dark){:root .mode,:root .plan i,:root .opt kbd{color:var(--accent-soft)}.mode.m-quiz{color:#1d1208}}
 .m-quiz{background:var(--or);color:#fff}
 .m-retry{background:var(--badbg);color:var(--bad)}
 .qt{font-size:clamp(20px,2.6vw,24px);line-height:1.3;margin:4px 0 18px;font-weight:650}
