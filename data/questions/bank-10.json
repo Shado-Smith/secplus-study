@@ -1,0 +1,1247 @@
+{
+  "domain": "4 (SY0-801 extra)",
+  "concepts": [
+    {
+      "obj": "4.10",
+      "title": "AI and agentic automation in security operations",
+      "points": [
+        "New in SY0-801 (its objective 4.6): security teams now use **AI capabilities** inside automation. SY0-701 does not test these.",
+        "**Agentic AI** plans and takes actions by itself, for example isolating a host. A **chatbot** answers questions in chat. **Predictive analysis** uses past data to forecast likely problems. **AI-augmented baselines** learn what is normal for each user or system.",
+        "**Desired state management** keeps systems matching an approved configuration and fixes drift automatically. **Anomaly detection** alerts when behavior leaves the normal baseline.",
+        "**Guardrails** limit what automation and AI agents may do. High-impact actions need **human-in-the-loop** approval."
+      ],
+      "example": "An AI agent sees a laptop beaconing to a rare domain. It isolates the laptop and opens a ticket, but it must ask an analyst before it disables the CEO's account.",
+      "terms": [
+        [
+          "AI",
+          "Artificial intelligence"
+        ],
+        [
+          "LLM",
+          "Large language model"
+        ],
+        [
+          "CI/CD",
+          "Continuous integration and continuous deployment"
+        ],
+        [
+          "SecOps",
+          "Security operations"
+        ]
+      ],
+      "deep": [
+        "**Agentic vs chatbot:** a chatbot only talks and suggests. An **agentic** AI uses tools and acts on systems. More power means more risk, so agents need the strictest guardrails.",
+        "**AI-augmented baselines** are learned and keep updating per user, host, or time of day. A static baseline is a fixed set of settings or thresholds that a person wrote.",
+        "**Predictive analysis** looks forward: what will likely fail or be attacked next. **Anomaly detection** looks at now: what is unusual right now.",
+        "**Automation logic** is the if-then rules and decision steps inside a workflow. Bad logic, such as a missing condition, can block real users or delete good data at machine speed.",
+        "**Process engineering** means you design and clean up the manual process first, then automate it. Automating a broken process only makes mistakes faster.",
+        "**CI/CD** in SecOps adds security checks (code scans, tests, configuration checks) to every build and deployment. **Integrations** connect tools through APIs, so one workflow can use the SIEM, the ticket system, and EDR (endpoint detection and response).",
+        "SY0-801 considerations: **complexity**, **financial** cost, **process risks** (wrong actions, AI mistakes or **hallucinations**, prompt injection), and **deployment** effort. Intended outcomes include **enforcing baselines**, **reduced downtime**, **increased proactivity**, and **continuous improvements**.",
+        "Good guardrails for AI agents: least-privilege tool access, an allow-list of actions, rate limits, logging of every action, and **human-in-the-loop** approval for high-impact or irreversible steps."
+      ],
+      "tips": [
+        "If the AI **takes action** on its own, think **agentic**. If it only **answers questions**, think **chatbot**.",
+        "\"Automatically returns servers to the approved configuration\" = **desired state management**, not anomaly detection.",
+        "If a question asks how to stop an AI agent from doing something harmful, look for **guardrails** or **human-in-the-loop**, not more automation."
+      ]
+    },
+    {
+      "obj": "4.11",
+      "title": "Passkeys, emergency access, and account hygiene",
+      "points": [
+        "New in SY0-801: a **passkey** is a FIDO2/WebAuthn credential. The private key stays on the user's device and the site stores only a public key. It is **phishing-resistant** because it works only on the real site's domain.",
+        "**Backup codes** are one-time codes saved in advance, used if the MFA device is lost. **Emergency access** (break-glass) accounts are tightly protected admin accounts used only when normal login fails.",
+        "**Access reviews** (recertification) ask managers, on a schedule, to confirm each person still needs each right. They fix **privilege creep**: rights that pile up when people change jobs.",
+        "**Compromised credential monitoring** checks accounts and passwords against known breach data. A **gMSA** is a Windows service account whose long password Active Directory changes automatically."
+      ],
+      "example": "The cloud identity provider fails. An admin takes the break-glass credentials from the safe and fixes the outage, and the security team gets an alert and reviews every action.",
+      "terms": [
+        [
+          "FIDO2",
+          "Fast Identity Online 2"
+        ],
+        [
+          "WebAuthn",
+          "Web Authentication (W3C standard)"
+        ],
+        [
+          "gMSA",
+          "Group Managed Service Account"
+        ],
+        [
+          "AD",
+          "Active Directory"
+        ]
+      ],
+      "deep": [
+        "**Passkey vs security key:** the passkey is the credential itself. It can be **synced** across a user's devices by a password manager or platform account, or **device-bound** (kept on one hardware key or phone).",
+        "Passkeys use **public-key cryptography**. The server stores only a public key, so a server breach leaks no reusable secret. The user unlocks the passkey with a PIN or biometric, and that check happens **on the device**.",
+        "**Backup codes** each work **once**. Store them offline or in a password manager. Anyone who has them can skip the lost-device step, so protect them like a password.",
+        "**Emergency access** accounts: very few of them, long random passwords or hardware keys kept in a safe, not dependent on the system that might fail, and an **alert on every use**. Test them on a schedule.",
+        "**Privilege creep** (also called access creep) happens when a user changes roles and keeps old rights. Fix it with **access reviews**, role-based access, and removing old rights at every job change.",
+        "**Compromised credential monitoring** watches breach dumps for company emails and passwords. NIST SP 800-63B-4 also says new passwords must be checked against a **blocklist** of breached and common passwords, and it does not require periodic password changes.",
+        "**gMSA** passwords are long (120 characters), changed by Active Directory (every 30 days by default), and can be used by a **group** of servers. No person needs to know the password.",
+        "SY0-801 password best practices also list **account auditing** and a **policy report**: check that accounts and settings follow policy, and report the exceptions."
+      ],
+      "tips": [
+        "**Phishing-resistant** plus **passwordless** usually means **passkey** (FIDO2/WebAuthn), not SMS or authenticator-app codes.",
+        "\"User changed jobs three times and still has all the old access\" = **privilege creep**. The fix is an **access review**.",
+        "\"Service account password never changes and is shared by many servers\" points to a **gMSA**."
+      ]
+    },
+    {
+      "obj": "4.12",
+      "title": "New in operations, response, and investigations",
+      "points": [
+        "New in SY0-801: **BIMI** shows a company's verified logo next to its emails. It works only if the domain passes **DMARC** with an enforcement policy (quarantine or reject).",
+        "Vulnerability management adds **CSPM** (finds cloud misconfigurations), **IPAM** (finds unknown addresses and devices), and **penetration test report review** to set priorities.",
+        "Incident response adds **negotiation** (for example with ransomware actors), **notification** of customers, law enforcement, and regulators, and a **post-incident report (PIR)**.",
+        "Investigations add **memory dumps**, **bit-level copies**, and **snapshots** (system images), **surveillance footage**, **log parsing**, and **file/log integrity** checks with hashes."
+      ],
+      "example": "After a ransomware attack, the company saves a memory dump of the infected server, notifies law enforcement and affected customers, and later writes a post-incident report for the board.",
+      "terms": [
+        [
+          "BIMI",
+          "Brand Indicators for Message Identification"
+        ],
+        [
+          "DMARC",
+          "Domain-based Message Authentication, Reporting, and Conformance"
+        ],
+        [
+          "CSPM",
+          "Cloud security posture management"
+        ],
+        [
+          "IPAM",
+          "IP address management"
+        ],
+        [
+          "PIR",
+          "Post-incident report"
+        ]
+      ],
+      "deep": [
+        "**BIMI** needs SPF or DKIM to pass and align through **DMARC** at p=quarantine or p=reject; p=none is not enough. Many mailbox providers, such as Gmail, also require a **mark certificate** (a Verified Mark Certificate, VMC, or a Common Mark Certificate, CMC). BIMI is a trust signal, not a spam filter.",
+        "**CSPM** tools scan cloud accounts all the time for risks like public storage buckets, open security groups, and missing encryption, and compare them to benchmarks. They find configuration risk, not software bugs.",
+        "**IPAM** keeps the record of subnets and assigned IP addresses. Comparing IPAM data with what is really on the network finds **rogue or unmanaged devices** that need scanning or removal.",
+        "**Penetration test report review:** a finding that testers really exploited, especially as part of an attack chain, usually gets higher priority than a scanner finding with the same CVSS score.",
+        "**Negotiation** with ransomware actors is led by leadership and legal counsel, often with a specialist firm; check sanctions rules first. Paying does not guarantee data back, and CISA and the FBI advise against paying.",
+        "**Notification:** tell **stakeholders**, affected **customers**, **law enforcement**, and regulators where the law requires it (**mandatory** reporting, often with deadlines such as 72 hours under GDPR). Legal decides wording and timing.",
+        "A **memory dump** captures RAM (running processes, network connections, keys) and is lost at power-off, so collect it before the disk. A **bit-level copy** copies every bit of a drive, including deleted files and slack space; a **logical copy** gets only visible files.",
+        "**File/log integrity:** hash evidence (for example SHA-256) when you collect it and compare later. **Log parsing** splits raw log lines into fields (time, user, IP) so you can search and correlate them. **Surveillance footage** links a person to a place and time."
+      ],
+      "tips": [
+        "BIMI order: **SPF + DKIM -> DMARC enforced -> BIMI logo**. BIMI never replaces DMARC.",
+        "Cloud misconfiguration (public bucket, open port in a security group) = **CSPM**. Unknown IP addresses on the network = **IPAM**.",
+        "Need running processes or keys from RAM? **Memory dump**. Need deleted files from a disk? **Bit-level copy**."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "4.10-p01",
+      "obj": "4.10",
+      "set": "practice",
+      "q": "A SOC deploys an AI tool. When an EDR alert fires, the tool decides its own next steps: it queries the EDR, isolates the host, and opens a ticket. No analyst wrote a fixed playbook for these steps. Which AI capability is this?",
+      "options": [
+        "Chatbot",
+        "Agentic AI",
+        "Predictive analysis",
+        "AI-augmented baseline"
+      ],
+      "answer": 1,
+      "why": [
+        "A chatbot answers questions in a chat window. It does not plan and run actions on systems by itself.",
+        "Correct. Agentic AI plans steps and uses tools to take actions by itself, such as isolating a host and opening a ticket.",
+        "Predictive analysis forecasts likely future problems from past data. It does not take response actions.",
+        "An AI-augmented baseline learns what normal behavior looks like. It helps detection but does not act on a host."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives, 4.6 AI capabilities: agentic",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "4.10-p02",
+      "obj": "4.10",
+      "set": "practice",
+      "q": "An analyst types questions in plain language, such as \"show failed logins for this user yesterday\". The tool replies with answers and suggested next steps, but it takes no actions. Which AI capability is this?",
+      "options": [
+        "Predictive analysis",
+        "Desired state management",
+        "Chatbot",
+        "Agentic AI"
+      ],
+      "answer": 2,
+      "why": [
+        "Predictive analysis forecasts future events. It is not a question-and-answer interface.",
+        "Desired state management keeps system settings matched to an approved configuration. It does not answer questions.",
+        "Correct. A chatbot is a conversational interface: it answers questions and suggests steps but does not act on systems.",
+        "Agentic AI takes actions by itself. This tool only answers and suggests, so it is not agentic."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives, 4.6 AI capabilities: chatbot",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "4.10-p03",
+      "obj": "4.10",
+      "set": "practice",
+      "q": "A security team feeds two years of incident and patch data into an AI model. The model forecasts which servers are most likely to be attacked next quarter. Which AI capability is the team using?",
+      "options": [
+        "Predictive analysis",
+        "Anomaly detection",
+        "Chatbot",
+        "Desired state management"
+      ],
+      "answer": 0,
+      "why": [
+        "Correct. Predictive analysis uses past data to forecast what is likely to happen next.",
+        "Anomaly detection finds unusual activity happening now. It does not forecast next quarter's targets.",
+        "A chatbot answers questions in conversation. The task here is a forecast, not a chat.",
+        "Desired state management fixes configuration drift. It does not predict attacks."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives, 4.6 AI capabilities: predictive analysis",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "4.10-p04",
+      "obj": "4.10",
+      "set": "practice",
+      "q": "A tool learns each user's normal login times and data volumes and keeps adjusting as work patterns change. It alerts only when a user acts unusually for that person. What does the tool use?",
+      "options": [
+        "A static configuration baseline",
+        "Signature-based detection",
+        "Predictive analysis",
+        "AI-augmented baselines"
+      ],
+      "answer": 3,
+      "why": [
+        "A static configuration baseline is a fixed set of settings written by a person. It does not learn or adjust per user.",
+        "Signature-based detection matches known attack patterns. It does not learn each user's normal behavior.",
+        "Predictive analysis forecasts future events. This tool compares current behavior with a learned normal.",
+        "Correct. AI-augmented baselines are learned per user or system and keep updating as normal behavior changes."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives, 4.6 AI capabilities: AI-augmented baselines",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "4.10-p05",
+      "obj": "4.10",
+      "set": "practice",
+      "q": "A configuration tool checks every 30 minutes that all web servers match the approved configuration. When an admin changes a setting by hand, the tool changes it back automatically. Which automation use case is this?",
+      "options": [
+        "Anomaly detection",
+        "Desired state management",
+        "Ticket management",
+        "Predictive analysis"
+      ],
+      "answer": 1,
+      "why": [
+        "Anomaly detection alerts on unusual behavior. It does not put configuration settings back.",
+        "Correct. Desired state management keeps systems at an approved configuration and fixes drift automatically.",
+        "Ticket management creates and routes tickets. It does not change server settings.",
+        "Predictive analysis forecasts future problems. It does not enforce a configuration."
+      ],
+      "source": {
+        "title": "NIST SP 800-128, Security-Focused Configuration Management (baseline configurations)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/128/upd1/final"
+      }
+    },
+    {
+      "id": "4.10-p06",
+      "obj": "4.10",
+      "set": "practice",
+      "q": "Which automation use case raises an alert when activity moves away from a known normal baseline?",
+      "options": [
+        "Anomaly detection",
+        "Desired state management",
+        "Resource provisioning",
+        "Process engineering"
+      ],
+      "answer": 0,
+      "why": [
+        "Correct. Anomaly detection compares activity with a normal baseline and alerts on deviations.",
+        "Desired state management restores approved settings. It enforces configuration rather than alerting on behavior.",
+        "Resource provisioning creates servers, storage, or other resources automatically.",
+        "Process engineering is designing and improving a process before automating it."
+      ],
+      "source": {
+        "title": "NIST SP 800-94, Guide to IDPS: anomaly-based detection",
+        "url": "https://csrc.nist.gov/pubs/sp/800/94/final"
+      }
+    },
+    {
+      "id": "4.10-p07",
+      "obj": "4.10",
+      "set": "practice",
+      "q": "A company lets an AI agent disable user accounts during incidents. For executive accounts, the agent may only suggest the action, and an analyst must approve it first. Which control is this?",
+      "options": [
+        "Continuous deployment",
+        "Predictive analysis",
+        "Human-in-the-loop approval",
+        "AI-augmented baseline"
+      ],
+      "answer": 2,
+      "why": [
+        "Continuous deployment pushes code changes to production automatically. It does not control what an AI agent may do.",
+        "Predictive analysis forecasts future events. It does not require a person to approve actions.",
+        "Correct. Human-in-the-loop means a person must approve high-impact actions before the AI agent runs them. It is a guardrail.",
+        "An AI-augmented baseline learns normal behavior. It does not stop the agent from acting."
+      ],
+      "source": {
+        "title": "OWASP Top 10 for LLM Applications: LLM06 Excessive Agency",
+        "url": "https://genai.owasp.org/llm-top-10/"
+      }
+    },
+    {
+      "id": "4.10-p08",
+      "obj": "4.10",
+      "set": "practice",
+      "q": "In SY0-801 automation considerations, what are guardrails?",
+      "options": [
+        "Metrics that show how much time automation saves",
+        "Scripts that copy settings to new servers",
+        "Forecasts of which systems will fail next",
+        "Limits on what automation is allowed to do"
+      ],
+      "answer": 3,
+      "why": [
+        "Time saved is an intended outcome (efficiency). It is not a guardrail.",
+        "Copying settings to new servers is resource provisioning or configuration management.",
+        "Forecasting failures is predictive analysis.",
+        "Correct. Guardrails are rules and limits that keep automation and AI agents within safe, approved actions."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives, 4.6 considerations: guardrails",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "4.10-p09",
+      "obj": "4.10",
+      "set": "practice",
+      "q": "An automated playbook disabled 300 accounts in one morning. Its if-then rule treated every login from a new country as an attack and never checked approved travel. Which automation consideration was handled poorly?",
+      "options": [
+        "Automation logic",
+        "Financial cost",
+        "Deployment",
+        "Integrations"
+      ],
+      "answer": 0,
+      "why": [
+        "Correct. Automation logic is the if-then rules and decisions in a workflow. A missing condition made it act wrongly at machine speed.",
+        "Financial cost is about money for licenses and staff. Cost did not cause the wrong decisions.",
+        "Deployment is how the automation is rolled out. The problem here is the rule itself.",
+        "Integrations connect tools through APIs. The tools worked; the decision rule was wrong."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives, 4.6 considerations: automation logic",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "4.10-p10",
+      "obj": "4.10",
+      "set": "practice",
+      "q": "Before automating employee onboarding, a team maps every manual step, removes duplicate approvals, and gives each step a clear owner. Only then do they write the automation. What is this work called?",
+      "options": [
+        "Desired state management",
+        "Process engineering",
+        "Predictive analysis",
+        "Anomaly detection"
+      ],
+      "answer": 1,
+      "why": [
+        "Desired state management keeps systems at an approved configuration. It is not redesigning a business process.",
+        "Correct. Process engineering designs and improves the process first, so the automation does not copy a broken process.",
+        "Predictive analysis forecasts future events from data.",
+        "Anomaly detection alerts on unusual behavior. It does not redesign onboarding steps."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives, 4.6 considerations: process engineering",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "4.10-p11",
+      "obj": "4.10",
+      "set": "practice",
+      "q": "A development team adds a code scan and a secrets check that run on every commit. The build pipeline blocks deployment when a critical finding appears. Which SecOps practice is this?",
+      "options": [
+        "Ticket management",
+        "Desired state management",
+        "CI/CD",
+        "Chatbot"
+      ],
+      "answer": 2,
+      "why": [
+        "Ticket management creates and tracks tickets. It does not run checks on each commit.",
+        "Desired state management enforces server configuration. It does not scan code in a build pipeline.",
+        "Correct. CI/CD (continuous integration and continuous deployment) runs automated tests and security checks on every change before deployment.",
+        "A chatbot answers questions. It does not block deployments."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives, 4.6 SecOps: CI/CD",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "4.10-p12",
+      "obj": "4.10",
+      "set": "practice",
+      "q": "A SOC builds one workflow. It pulls an alert from the SIEM, looks up the host in the EDR tool, and opens a ticket in the service desk, using each tool's API. Which workflow element makes this possible?",
+      "options": [
+        "Guardrails",
+        "Predictive analysis",
+        "Process risks",
+        "Integrations"
+      ],
+      "answer": 3,
+      "why": [
+        "Guardrails limit what automation may do. They do not connect the tools.",
+        "Predictive analysis forecasts events. It does not link the SIEM, EDR, and ticket tools.",
+        "Process risks are things that can go wrong in automated processes. They are a consideration, not a connector.",
+        "Correct. Integrations connect different tools, usually through APIs, so one workflow can use all of them."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives, 4.6 workflows: integrations",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "4.10-p13",
+      "obj": "4.10",
+      "set": "practice",
+      "q": "Which is an intended outcome of security automation listed in SY0-801?",
+      "options": [
+        "Increased proactivity",
+        "Single point of failure",
+        "Technical debt",
+        "Higher complexity"
+      ],
+      "answer": 0,
+      "why": [
+        "Correct. Automation lets teams act earlier, before problems grow. SY0-801 lists increased proactivity, reduced downtime, and enforcing baselines as outcomes.",
+        "A single point of failure is a risk of automation, not a goal.",
+        "Technical debt is a cost of poorly maintained automation, not a benefit.",
+        "Higher complexity is a consideration (a downside) of automation."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives, 4.6 intended outcomes: increased proactivity",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "4.10-p14",
+      "obj": "4.10",
+      "set": "practice",
+      "q": "Before approving a new SOAR and AI platform, a manager compares license fees, the cloud compute bill, and staff training hours. Which automation consideration is the manager checking?",
+      "options": [
+        "Deployment",
+        "Financial",
+        "Guardrails",
+        "Automation logic"
+      ],
+      "answer": 1,
+      "why": [
+        "Deployment is about how the tool is rolled out. The manager is checking money.",
+        "Correct. The financial consideration covers the cost of licenses, compute, and training.",
+        "Guardrails are limits on what automation may do. They are not about cost.",
+        "Automation logic is the decision rules inside a workflow."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives, 4.6 considerations: financial",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "4.10-p15",
+      "obj": "4.10",
+      "set": "practice",
+      "q": "A team rolls out a new AI triage agent to one SOC shift first, in monitor-only mode. It turns the agent on for all shifts only after the results are checked. Which automation consideration is the team managing?",
+      "options": [
+        "Financial",
+        "Predictive analysis",
+        "Deployment",
+        "Anomaly detection"
+      ],
+      "answer": 2,
+      "why": [
+        "Financial is about cost. This is about how the tool is rolled out.",
+        "Predictive analysis is an AI capability, not a rollout plan.",
+        "Correct. Deployment is how automation is introduced. A small, monitored rollout lowers the risk of wrong actions.",
+        "Anomaly detection is a use case that alerts on unusual activity. It is not a rollout plan."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives, 4.6 considerations: deployment",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "4.10-p16",
+      "obj": "4.10",
+      "set": "practice",
+      "q": "Which statement about agentic AI and chatbots is correct?",
+      "options": [
+        "A chatbot can run tools, but an agent cannot",
+        "Both only answer questions and never act",
+        "An agent needs fewer guardrails than a chatbot",
+        "An agent can act on systems, so it needs tighter limits"
+      ],
+      "answer": 3,
+      "why": [
+        "This is reversed. Agents use tools and act; chatbots mainly answer.",
+        "Agentic AI does take actions. Only the chatbot is limited to answering.",
+        "An agent can change systems, so it needs more guardrails, not fewer.",
+        "Correct. Agentic AI takes real actions on systems. That power brings more risk, so it needs tighter guardrails and human approval for high-impact steps."
+      ],
+      "source": {
+        "title": "OWASP Top 10 for LLM Applications: LLM06 Excessive Agency",
+        "url": "https://genai.owasp.org/llm-top-10/"
+      }
+    },
+    {
+      "id": "4.11-p01",
+      "obj": "4.11",
+      "set": "practice",
+      "q": "Employees are being tricked by a fake login page that relays their one-time codes to attackers in real time. The company wants passwordless login that will not work on a fake domain and that can sync across a user's devices. What should it use?",
+      "options": [
+        "SMS one-time passwords",
+        "Authenticator app codes",
+        "Passkeys",
+        "Security questions"
+      ],
+      "answer": 2,
+      "why": [
+        "SMS codes can be typed into a fake page and relayed to the attacker, so they are not phishing-resistant.",
+        "Authenticator app (TOTP) codes can also be typed into a fake page and relayed in real time.",
+        "Correct. Passkeys (FIDO2/WebAuthn) are bound to the real site's domain, so a fake site cannot use them. They can be synced across a user's devices.",
+        "Security questions are weak knowledge factors and can be phished like passwords."
+      ],
+      "source": {
+        "title": "FIDO Alliance: Passkeys",
+        "url": "https://fidoalliance.org/passkeys/"
+      }
+    },
+    {
+      "id": "4.11-p02",
+      "obj": "4.11",
+      "set": "practice",
+      "q": "Why is a passkey phishing-resistant?",
+      "options": [
+        "It sends a code by SMS to the user",
+        "It uses a long password that is hard to guess",
+        "It locks the account after three failed tries",
+        "It is tied to the real site and shares no secret"
+      ],
+      "answer": 3,
+      "why": [
+        "Passkeys do not use SMS codes. SMS codes can be phished.",
+        "A passkey is not a password. It uses a key pair instead.",
+        "Account lockout slows guessing attacks but does not stop phishing.",
+        "Correct. The passkey only works for the real site's domain, and the private key never leaves the device, so a fake site gets nothing it can reuse."
+      ],
+      "source": {
+        "title": "FIDO Alliance: Passkeys",
+        "url": "https://fidoalliance.org/passkeys/"
+      }
+    },
+    {
+      "id": "4.11-p03",
+      "obj": "4.11",
+      "set": "practice",
+      "q": "A company uses passkeys for login. What does the website store for each user?",
+      "options": [
+        "Only the user's public key",
+        "The user's private key",
+        "A copy of the user's fingerprint",
+        "The user's password and PIN"
+      ],
+      "answer": 0,
+      "why": [
+        "Correct. The site stores only the public key. A breach of the site leaks no secret that can be reused to log in.",
+        "The private key stays on the user's device and is never sent to the site.",
+        "Biometrics unlock the passkey locally on the device. The fingerprint is not sent to the site.",
+        "Passkeys replace passwords, and the PIN is checked on the device, not by the site."
+      ],
+      "source": {
+        "title": "FIDO Alliance: Passkeys",
+        "url": "https://fidoalliance.org/passkeys/"
+      }
+    },
+    {
+      "id": "4.11-p04",
+      "obj": "4.11",
+      "set": "practice",
+      "q": "A user loses the phone that has their authenticator app. When they set up MFA, they saved ten one-time codes in a locked drawer. They use one code to log in and register a new phone. What are these codes?",
+      "options": [
+        "Hard token",
+        "Backup codes",
+        "Session tokens",
+        "Passkeys"
+      ],
+      "answer": 1,
+      "why": [
+        "A hard token is a physical device that makes codes. These are printed codes saved in advance.",
+        "Correct. Backup codes (recovery codes) are one-time codes saved in advance to regain access when the MFA device is lost.",
+        "Session tokens keep a user logged in after login. They are not printed for recovery.",
+        "A passkey is a key pair on a device. It is not a list of printed codes."
+      ],
+      "source": {
+        "title": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management",
+        "url": "https://csrc.nist.gov/pubs/sp/800/63/b/4/final"
+      }
+    },
+    {
+      "id": "4.11-p05",
+      "obj": "4.11",
+      "set": "practice",
+      "q": "Which statement about MFA backup codes is correct?",
+      "options": [
+        "Each code can be reused for a full day",
+        "They remove the need for a password policy",
+        "Each code works once and must be kept secure",
+        "They are emailed to the user at every login"
+      ],
+      "answer": 2,
+      "why": [
+        "Backup codes are single-use. A reusable code would be much easier to abuse.",
+        "Backup codes are a recovery method. They do not replace a password policy.",
+        "Correct. Each backup code works only once, and anyone who has them can skip the lost-device step, so they must be stored securely.",
+        "Backup codes are created once and saved in advance. They are not sent at each login."
+      ],
+      "source": {
+        "title": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management",
+        "url": "https://csrc.nist.gov/pubs/sp/800/63/b/4/final"
+      }
+    },
+    {
+      "id": "4.11-p06",
+      "obj": "4.11",
+      "set": "practice",
+      "q": "A company's single sign-on and MFA service has an outage. Admins cannot log in to the cloud console to fix it. What should the company have prepared in advance?",
+      "options": [
+        "A federated guest account",
+        "A shared service account",
+        "A third-party account",
+        "An emergency access account"
+      ],
+      "answer": 3,
+      "why": [
+        "A federated guest account depends on a partner's login, so it does not help when login services fail.",
+        "A service account runs applications. It should not be used for interactive admin login.",
+        "A third-party account belongs to a vendor or partner. It is not an admin recovery path.",
+        "Correct. An emergency access (break-glass) account is a protected admin account kept for when normal login methods fail."
+      ],
+      "source": {
+        "title": "NIST SP 800-53r5, AC-2 Account Management",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+      }
+    },
+    {
+      "id": "4.11-p07",
+      "obj": "4.11",
+      "set": "practice",
+      "q": "Which is the BEST practice for emergency access (break-glass) accounts?",
+      "options": [
+        "Alert the security team every time one is used",
+        "Use them for daily admin work to keep them tested",
+        "Share the password in the team chat for speed",
+        "Make them depend on the same SSO and MFA service"
+      ],
+      "answer": 0,
+      "why": [
+        "Correct. Break-glass accounts are powerful and rarely used, so every use should trigger an alert and a review.",
+        "Daily use defeats the purpose. They should be used only in emergencies and tested on a schedule.",
+        "Sharing the password in chat exposes it. It should be stored securely, for example in a safe or vault.",
+        "If the SSO or MFA service is down, an account that depends on it cannot log in either. Break-glass accounts must not depend on the system that might fail."
+      ],
+      "source": {
+        "title": "NIST SP 800-53r5, AC-2 Account Management",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+      }
+    },
+    {
+      "id": "4.11-p08",
+      "obj": "4.11",
+      "set": "practice",
+      "q": "Over five years, an employee moved from finance to sales to marketing. They still have access to the payroll system and admin rights in the sales CRM. What is this?",
+      "options": [
+        "Privilege escalation",
+        "Privilege creep",
+        "Lateral movement",
+        "Credential stuffing"
+      ],
+      "answer": 1,
+      "why": [
+        "Privilege escalation is an attack that gains higher rights. Here the rights were given and never removed.",
+        "Correct. Privilege creep is the slow buildup of access rights as a person changes roles and old rights are not removed.",
+        "Lateral movement is an attacker moving from one system to another.",
+        "Credential stuffing is trying stolen username and password pairs on other sites."
+      ],
+      "source": {
+        "title": "NIST SP 800-53r5, AC-6(7) Least Privilege: Review of User Privileges",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+      }
+    },
+    {
+      "id": "4.11-p09",
+      "obj": "4.11",
+      "set": "practice",
+      "q": "Every quarter, managers get a list of each team member's access. They must confirm or remove each right, and rights left unanswered are removed automatically. What process is this?",
+      "options": [
+        "Identity proofing",
+        "Just-in-time access",
+        "Access review",
+        "Provisioning"
+      ],
+      "answer": 2,
+      "why": [
+        "Identity proofing checks a person's identity before an account is created.",
+        "Just-in-time access gives temporary rights only when needed. It is not a quarterly check.",
+        "Correct. An access review (recertification) has managers confirm on a schedule that each right is still needed.",
+        "Provisioning creates accounts and gives access. It does not re-check existing rights."
+      ],
+      "source": {
+        "title": "NIST SP 800-53r5, AC-2 Account Management",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+      }
+    },
+    {
+      "id": "4.11-p10",
+      "obj": "4.11",
+      "set": "practice",
+      "q": "Which control BEST finds and removes privilege creep?",
+      "options": [
+        "Longer minimum password length",
+        "Federation with a partner",
+        "Passkeys for all users",
+        "Periodic access reviews"
+      ],
+      "answer": 3,
+      "why": [
+        "Password length makes passwords harder to guess. It does not remove extra rights.",
+        "Federation trusts logins from another organization. It does not review rights.",
+        "Passkeys make login stronger, but a user with too many rights still has them.",
+        "Correct. Periodic access reviews check each user's rights against their current job and remove what is no longer needed."
+      ],
+      "source": {
+        "title": "NIST SP 800-53r5, AC-6(7) Least Privilege: Review of User Privileges",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+      }
+    },
+    {
+      "id": "4.11-p11",
+      "obj": "4.11",
+      "set": "practice",
+      "q": "A security tool alerts that an employee's work email and password appeared in a newly leaked breach dump from another website. The company forces a password reset. What capability raised the alert?",
+      "options": [
+        "Compromised credential monitoring",
+        "Account lockout",
+        "Password expiration",
+        "Identity proofing"
+      ],
+      "answer": 0,
+      "why": [
+        "Correct. Compromised credential monitoring checks breach data for the company's accounts and passwords.",
+        "Account lockout blocks login after failed tries. It does not look at breach dumps.",
+        "Password expiration forces changes on a schedule, not because of a leak.",
+        "Identity proofing confirms who a person is before an account is made."
+      ],
+      "source": {
+        "title": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management",
+        "url": "https://csrc.nist.gov/pubs/sp/800/63/b/4/final"
+      }
+    },
+    {
+      "id": "4.11-p12",
+      "obj": "4.11",
+      "set": "practice",
+      "q": "Under NIST SP 800-63B-4, what should a system do when a user chooses a new password?",
+      "options": [
+        "Force a change every 30 days",
+        "Check it against a list of breached passwords",
+        "Require a capital letter, number, and symbol",
+        "Store it with reversible encryption"
+      ],
+      "answer": 1,
+      "why": [
+        "NIST SP 800-63B-4 says not to require periodic password changes. Change it only when there is evidence of compromise.",
+        "Correct. NIST SP 800-63B-4 requires comparing new passwords with a blocklist of breached, common, and expected passwords.",
+        "NIST SP 800-63B-4 says not to impose composition rules like these. Length matters more.",
+        "Passwords should be stored as salted hashes, not with reversible encryption."
+      ],
+      "source": {
+        "title": "NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management",
+        "url": "https://csrc.nist.gov/pubs/sp/800/63/b/4/final"
+      }
+    },
+    {
+      "id": "4.11-p13",
+      "obj": "4.11",
+      "set": "practice",
+      "q": "A web app runs on four Windows servers under one service account. Its password has not changed in six years, and three admins know it. Which account type lets Active Directory change a long password automatically for all four servers?",
+      "options": [
+        "Local administrator account",
+        "Shared user account",
+        "Group Managed Service Account",
+        "Emergency access account"
+      ],
+      "answer": 2,
+      "why": [
+        "A local administrator account exists on one server only and still has a password that people manage.",
+        "A shared user account is the problem here: many people know one password.",
+        "Correct. A gMSA (group Managed Service Account) gets a long password from Active Directory that rotates automatically and can be used by a group of servers.",
+        "An emergency access account is for admin login when normal login fails. It is not for running services."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives, 3.2 identity management: group Managed Service Accounts (gMSAs)",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "4.11-p14",
+      "obj": "4.11",
+      "set": "practice",
+      "q": "What is a key benefit of a group Managed Service Account (gMSA)?",
+      "options": [
+        "It lets users log in with a passkey",
+        "It gives the account global admin rights",
+        "It turns off logging for service tasks",
+        "No person needs to know its password"
+      ],
+      "answer": 3,
+      "why": [
+        "gMSAs are for services, not for user passkey login.",
+        "A gMSA should get only the rights the service needs. It does not get global admin rights.",
+        "A gMSA does not turn off logging. Its actions can still be logged.",
+        "Correct. Active Directory creates and rotates the password automatically, so no admin needs to know or manage it."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives, 3.2 identity management: group Managed Service Accounts (gMSAs)",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "4.11-p15",
+      "obj": "4.11",
+      "set": "practice",
+      "q": "A company uses passkeys. Users unlock their passkey with a fingerprint on their laptop. Where is the fingerprint checked?",
+      "options": [
+        "Locally on the user's device",
+        "On the website's server",
+        "In the identity provider's database",
+        "On a FIDO Alliance server"
+      ],
+      "answer": 0,
+      "why": [
+        "Correct. With passkeys, the biometric check happens on the device. The fingerprint never leaves it.",
+        "The website gets only a signed response, not the fingerprint.",
+        "The identity provider does not store or check the fingerprint for a passkey.",
+        "The FIDO Alliance writes standards. It does not run a server that checks users' fingerprints."
+      ],
+      "source": {
+        "title": "FIDO Alliance: Passkeys",
+        "url": "https://fidoalliance.org/passkeys/"
+      }
+    },
+    {
+      "id": "4.11-p16",
+      "obj": "4.11",
+      "set": "practice",
+      "q": "Auditors find active accounts for people who left months ago, and accounts with settings that break the password policy. Which SY0-801 password best practice should catch these problems on a regular schedule?",
+      "options": [
+        "Password expiration",
+        "Account auditing",
+        "Password age",
+        "Identity proofing"
+      ],
+      "answer": 1,
+      "why": [
+        "Password expiration forces password changes. It does not find leftover accounts.",
+        "Correct. Account auditing regularly checks accounts against policy, for example to find old accounts and policy violations.",
+        "Password age controls how soon or how often a password can be changed. It does not find leftover accounts.",
+        "Identity proofing checks identity before an account is created, not afterward."
+      ],
+      "source": {
+        "title": "NIST SP 800-53r5, AC-2 Account Management",
+        "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+      }
+    },
+    {
+      "id": "4.12-p01",
+      "obj": "4.12",
+      "set": "practice",
+      "q": "The marketing team wants the company's logo to appear next to its emails in customers' inboxes, as proof the mail is from the real brand. Which standard does this?",
+      "options": [
+        "DKIM",
+        "SPF",
+        "S/MIME",
+        "BIMI"
+      ],
+      "answer": 3,
+      "why": [
+        "DKIM adds a digital signature to email. It does not show a logo.",
+        "SPF lists the servers allowed to send mail for a domain. It does not show a logo.",
+        "S/MIME signs or encrypts email with certificates. It does not show a brand logo in the inbox.",
+        "Correct. BIMI (Brand Indicators for Message Identification) shows a verified brand logo next to authenticated email."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives, 4.1 email security: BIMI",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "4.12-p02",
+      "obj": "4.12",
+      "set": "practice",
+      "q": "A company set up BIMI, but its logo does not appear. The domain has SPF and DKIM, and its DMARC policy is p=none. What must change?",
+      "options": [
+        "Set the DMARC policy to quarantine or reject",
+        "Remove the SPF record from DNS",
+        "Turn off DKIM signing",
+        "Add the logo to the email signature"
+      ],
+      "answer": 0,
+      "why": [
+        "Correct. BIMI requires DMARC at an enforcement policy (quarantine or reject). With p=none, mailbox providers do not show the logo.",
+        "Removing SPF would weaken authentication and make DMARC harder to pass.",
+        "Turning off DKIM would also weaken authentication. BIMI needs mail that passes DMARC.",
+        "A logo in the signature is just an image in the message. It is not BIMI and proves nothing."
+      ],
+      "source": {
+        "title": "RFC 9989, Domain-based Message Authentication, Reporting, and Conformance (DMARC), May 2026",
+        "url": "https://www.rfc-editor.org/rfc/rfc9989.html"
+      }
+    },
+    {
+      "id": "4.12-p03",
+      "obj": "4.12",
+      "set": "practice",
+      "q": "What does BIMI add to email security?",
+      "options": [
+        "Encryption of email between mail servers",
+        "A verified brand logo on authenticated mail",
+        "A signature over the message body",
+        "A list of servers allowed to send mail"
+      ],
+      "answer": 1,
+      "why": [
+        "Encryption between mail servers is done by TLS (for example STARTTLS), not BIMI.",
+        "Correct. BIMI shows the brand's verified logo, but only on mail that passed DMARC.",
+        "A signature over the message is DKIM.",
+        "A list of allowed sending servers is SPF."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives, 4.1 email security: BIMI",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "4.12-p04",
+      "obj": "4.12",
+      "set": "practice",
+      "q": "A tool continuously checks the company's cloud accounts. It alerts that a storage bucket is public and that a security group allows SSH from any address. What kind of tool is this?",
+      "options": [
+        "IPAM",
+        "SAST",
+        "CSPM",
+        "DLP"
+      ],
+      "answer": 2,
+      "why": [
+        "IPAM tracks IP addresses and subnets. It does not check cloud settings.",
+        "SAST (static application security testing) scans source code, not cloud settings.",
+        "Correct. CSPM (cloud security posture management) finds cloud misconfigurations like public buckets and open security groups.",
+        "DLP (data loss prevention) watches data leaving the company. It does not scan cloud configuration."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives, 4.3 vulnerability management: cloud security posture management (CSPM)",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "4.12-p05",
+      "obj": "4.12",
+      "set": "practice",
+      "q": "The vulnerability team compares scan results with the list of assigned addresses in its IP address management system. It finds 15 active addresses that nobody has recorded. Which identification method helped?",
+      "options": [
+        "CSPM",
+        "Source code review",
+        "Penetration testing",
+        "IPAM"
+      ],
+      "answer": 3,
+      "why": [
+        "CSPM checks cloud configuration. It does not hold the list of assigned IP addresses.",
+        "Source code review looks for bugs in code, not unknown devices.",
+        "Penetration testing simulates attacks. It is not the address inventory used here.",
+        "Correct. IPAM (IP address management) records subnets and assigned addresses, which helps find unknown or rogue devices."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives, 4.3 vulnerability management: IPAM",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "4.12-p06",
+      "obj": "4.12",
+      "set": "practice",
+      "q": "Two vulnerabilities both have a CVSS base score of 7.5. The penetration test report shows the testers used one of them to become domain admin. How should the team prioritize?",
+      "options": [
+        "Fix the exploited finding first",
+        "Wait for the next scan before fixing either",
+        "Lower both because they are under 9.0",
+        "Fix the untested finding first"
+      ],
+      "answer": 0,
+      "why": [
+        "Correct. A finding that testers really exploited, especially to reach domain admin, has proven impact, so it gets higher priority.",
+        "Waiting adds risk. The report already gives evidence to act on.",
+        "A score of 7.5 is High under CVSS. Proven exploitation makes it more urgent, not less.",
+        "The other finding is not proven exploitable here. The proven attack path comes first."
+      ],
+      "source": {
+        "title": "NIST SP 800-115, Technical Guide to Information Security Testing and Assessment",
+        "url": "https://csrc.nist.gov/pubs/sp/800/115/final"
+      }
+    },
+    {
+      "id": "4.12-p07",
+      "obj": "4.12",
+      "set": "practice",
+      "q": "In the SY0-801 incident response process, which step covers deciding whether and how to communicate with a ransomware actor?",
+      "options": [
+        "Containment",
+        "Negotiation",
+        "Eradication",
+        "Lessons learned"
+      ],
+      "answer": 1,
+      "why": [
+        "Containment stops the spread, for example by isolating hosts. It is not about talking to the attacker.",
+        "Correct. SY0-801 lists negotiation as an incident response step, for example with ransomware actors.",
+        "Eradication removes the attacker and malware from systems.",
+        "Lessons learned happens after the incident to improve the process."
+      ],
+      "source": {
+        "title": "CISA #StopRansomware Guide",
+        "url": "https://www.cisa.gov/stopransomware"
+      }
+    },
+    {
+      "id": "4.12-p08",
+      "obj": "4.12",
+      "set": "practice",
+      "q": "A company is hit by ransomware, and leaders are thinking about negotiating with the attackers. Who should lead this?",
+      "options": [
+        "The help desk worker who found the note",
+        "Any analyst who can reach the attacker",
+        "Leadership with legal counsel and specialists",
+        "The employee whose files were encrypted"
+      ],
+      "answer": 2,
+      "why": [
+        "The person who found the note should report it, not negotiate alone.",
+        "Negotiation has legal, financial, and sanctions risks. A random analyst should not lead it.",
+        "Correct. Leadership decides with legal counsel, often helped by a specialist firm and law enforcement advice.",
+        "An affected employee has no authority to make this business and legal decision."
+      ],
+      "source": {
+        "title": "CISA #StopRansomware Guide",
+        "url": "https://www.cisa.gov/stopransomware"
+      }
+    },
+    {
+      "id": "4.12-p09",
+      "obj": "4.12",
+      "set": "practice",
+      "q": "A breach exposed customer card data. The lawyers say the law requires telling the affected people within a set number of days. Which incident response activity is this?",
+      "options": [
+        "Root cause analysis",
+        "Internal advisory",
+        "Lessons learned",
+        "Customer notification"
+      ],
+      "answer": 3,
+      "why": [
+        "Root cause analysis finds why the incident happened. It does not inform customers.",
+        "An internal advisory informs people inside the company, not affected customers.",
+        "Lessons learned improves the process after the incident.",
+        "Correct. Customer notification tells affected people about the breach, often within deadlines set by law."
+      ],
+      "source": {
+        "title": "NIST SP 800-61r3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management",
+        "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+      }
+    },
+    {
+      "id": "4.12-p10",
+      "obj": "4.12",
+      "set": "practice",
+      "q": "After an extortion attack, a company reports the crime to its national police cyber unit and shares indicators of compromise with them. Which notification is this?",
+      "options": [
+        "Law enforcement",
+        "Customers",
+        "Internal stakeholders",
+        "Vendors"
+      ],
+      "answer": 0,
+      "why": [
+        "Correct. Reporting the crime to police or national cyber agencies is law enforcement notification.",
+        "Customer notification informs affected customers, not police.",
+        "Internal stakeholders are people inside the company, such as leaders and HR.",
+        "Vendors are suppliers. They are not who receives a crime report."
+      ],
+      "source": {
+        "title": "CISA #StopRansomware Guide",
+        "url": "https://www.cisa.gov/stopransomware"
+      }
+    },
+    {
+      "id": "4.12-p11",
+      "obj": "4.12",
+      "set": "practice",
+      "q": "What is a post-incident report (PIR)?",
+      "options": [
+        "A saved chat log with the attacker",
+        "A record of what happened, the impact, and fixes",
+        "The first alert sent by the SIEM",
+        "A legal order to keep relevant data"
+      ],
+      "answer": 1,
+      "why": [
+        "A chat log with the attacker may be evidence, but it is not the report.",
+        "Correct. A PIR documents the timeline, impact, root cause, and improvements after an incident.",
+        "The first SIEM alert is part of detection, not the post-incident report.",
+        "A legal order to keep data is a legal hold."
+      ],
+      "source": {
+        "title": "NIST SP 800-61r3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management",
+        "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+      }
+    },
+    {
+      "id": "4.12-p12",
+      "obj": "4.12",
+      "set": "practice",
+      "q": "Fileless malware runs only in memory and decrypts its settings in RAM. Before the server is powered off, the analyst needs the running processes and network connections. What should the analyst collect?",
+      "options": [
+        "A bit-level copy of the disk",
+        "Surveillance footage",
+        "A memory dump",
+        "A firewall log export"
+      ],
+      "answer": 2,
+      "why": [
+        "A bit-level copy captures the disk. Fileless malware leaves little on disk, and RAM is lost at power-off.",
+        "Surveillance footage shows people in physical spaces, not running processes.",
+        "Correct. A memory dump captures RAM, including processes, network connections, and decrypted data, before it is lost.",
+        "Firewall logs show connections at the network edge, not processes inside the server's memory."
+      ],
+      "source": {
+        "title": "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response",
+        "url": "https://csrc.nist.gov/pubs/sp/800/86/final"
+      }
+    },
+    {
+      "id": "4.12-p13",
+      "obj": "4.12",
+      "set": "practice",
+      "q": "An investigator must recover deleted files and data in slack space from a laptop drive. Which type of copy is needed?",
+      "options": [
+        "Logical file copy",
+        "Memory dump",
+        "Log parsing",
+        "Bit-level copy"
+      ],
+      "answer": 3,
+      "why": [
+        "A logical file copy gets only visible files. It misses deleted files and slack space.",
+        "A memory dump captures RAM, not the contents of the drive.",
+        "Log parsing splits log lines into fields. It does not copy a drive.",
+        "Correct. A bit-level (bit-by-bit) copy duplicates every bit of the drive, including deleted files and slack space."
+      ],
+      "source": {
+        "title": "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response",
+        "url": "https://csrc.nist.gov/pubs/sp/800/86/final"
+      }
+    },
+    {
+      "id": "4.12-p14",
+      "obj": "4.12",
+      "set": "practice",
+      "q": "Badge logs show an employee's card opened the server room at 02:10 during an incident. The employee says the card was stolen. Which data source BEST shows who really entered?",
+      "options": [
+        "Surveillance footage",
+        "NetFlow data",
+        "A vulnerability scan",
+        "An application log"
+      ],
+      "answer": 0,
+      "why": [
+        "Correct. Surveillance footage can show the person who actually entered the room at that time.",
+        "NetFlow data shows network traffic flows, not who walked into a room.",
+        "A vulnerability scan shows system weaknesses, not physical entry.",
+        "An application log shows events inside an app, not who used a door."
+      ],
+      "source": {
+        "title": "CompTIA Security+ V8 (SY0-801) objectives, 4.8 data sources: surveillance footage",
+        "url": "https://www.comptia.org/en-us/certifications/security/v8/"
+      }
+    },
+    {
+      "id": "4.12-p15",
+      "obj": "4.12",
+      "set": "practice",
+      "q": "An analyst has two million raw log lines from many device types. She writes rules that split each line into fields, such as time, username, and source IP, so the data can be searched and correlated. What technique is this?",
+      "options": [
+        "Data masking",
+        "Log parsing",
+        "Log rotation",
+        "Hashing"
+      ],
+      "answer": 1,
+      "why": [
+        "Data masking hides sensitive values. It does not split logs into searchable fields.",
+        "Correct. Log parsing turns raw log lines into structured fields that can be searched and correlated.",
+        "Log rotation archives or replaces old log files to save space.",
+        "Hashing makes a fixed-length fingerprint of data to prove integrity. It does not create fields."
+      ],
+      "source": {
+        "title": "NIST SP 800-92, Guide to Computer Security Log Management",
+        "url": "https://csrc.nist.gov/pubs/sp/800/92/final"
+      }
+    },
+    {
+      "id": "4.12-p16",
+      "obj": "4.12",
+      "set": "practice",
+      "q": "An investigator hashes exported log files with SHA-256 when she collects them. Weeks later, before a court hearing, she hashes them again and the values match. What does this show?",
+      "options": [
+        "The logs are encrypted",
+        "The logs cover every system",
+        "The files were not changed",
+        "The logs came from a trusted vendor"
+      ],
+      "answer": 2,
+      "why": [
+        "Hashing does not encrypt data. The logs can still be read.",
+        "A matching hash says nothing about which systems the logs cover.",
+        "Correct. Matching hashes show file and log integrity: the evidence is the same as when it was collected.",
+        "A hash does not show who made the files. It only shows whether they changed."
+      ],
+      "source": {
+        "title": "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response",
+        "url": "https://csrc.nist.gov/pubs/sp/800/86/final"
+      }
+    }
+  ]
+}

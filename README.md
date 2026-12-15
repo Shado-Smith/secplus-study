@@ -8,6 +8,8 @@ A daily study coach for CompTIA Security+ **SY0-701**. You press one button and 
 - **Streak:** a 3-question "Just 2 minutes" check-in keeps your streak. One missed day per week is covered by a freeze.
 - **Pace bar:** 150 hours from 7 Dec 2026 to the exam on 30 Apr 2027 (about 7.3 h a week). You can log Google cert, video and lab time.
 - **Sync:** your Mac and your Windows PC share progress through the private `secplus-progress` repo.
+- **Lessons:** each topic has a 60-second lesson, plus **Read more** (deeper points and exam tips). Open any lesson again from **Progress** (click the topic name).
+- **Extra: new in SY0-801:** 9 extra topics from the new exam (launched 17 Nov 2026), such as AI threats and agentic automation. They come after the 28 SY0-701 topics, have practice questions only, and never count in the practice score.
 - Works offline, and installs as an app. **Cost: $0.** No paid services, no build step, no external scripts.
 
 ## Use it
@@ -25,7 +27,11 @@ A daily study coach for CompTIA Security+ **SY0-701**. You press one button and 
 
 ## Questions
 
-Question files are in `data/questions/bank-*.json`: all 28 SY0-701 objectives, 16 questions each (8 practice + 8 vault, 448 in total), and one lesson card each. The study order follows the Google certificate: Domain 2 and 4 first, then 1, 3 and 5. The format and quality rules are in `tools/QUESTION_SPEC.md`. Each question has a trusted source link.
+Question files are in `data/questions/bank-*.json`:
+
+- `bank-1` to `bank-8`: all 28 SY0-701 objectives. Each has 8 vault questions (for the weekly fresh check) and 12 practice questions, and one lesson card with `deep` and `tips` ("Read more"). Total: 560 questions (336 practice + 224 vault).
+- `bank-9` to `bank-11`: 9 extra topics new in SY0-801 (`1.5`, `2.6`, `2.7`, `2.8`, `3.5`, `4.10`, `4.11`, `4.12`, `5.7`). Practice questions only. 16 per topic, 144 in total.
+- The extra topic ids are listed in `extra.ids` in `js/config.js`. The study order follows the Google certificate: Domain 2 and 4 first, then 1, 3 and 5. The format and quality rules are in `tools/QUESTION_SPEC.md`. Each question has a trusted source link.
 
 To add a batch:
 1. Add `data/questions/bank-N.json`.

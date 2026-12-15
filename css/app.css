@@ -152,6 +152,16 @@ select:focus,input:focus,textarea:focus{border-color:var(--co);outline:2px solid
 .concept .ex{background:var(--zone);border-radius:10px;padding:12px 14px;margin:0 0 14px}
 .terms{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;font-size:14.5px;margin:0 0 20px}
 .terms dt{font-weight:700}.terms dd{margin:0;color:var(--mut)}
+.v8{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:99px;border:1px solid var(--or);color:var(--or);margin-right:6px;vertical-align:1px}
+.more{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 20px;background:var(--card)}
+.more summary{cursor:pointer;font-weight:700;color:var(--co);min-height:28px;display:flex;align-items:center}
+@media (prefers-color-scheme:dark){.more summary{color:var(--accent-soft)}}
+.more[open] summary{margin-bottom:10px}
+.more ul{margin:0 0 12px}
+.more .tips{background:var(--zone);border-radius:10px;padding:10px 14px}
+.more .tips h3{font-size:16px;margin:0 0 8px}
+.more .tips ul{margin:0}
+.lesson .concept{margin-top:6px}
 .summary{text-align:left}
 .summary .big{display:block;font:800 clamp(56px,10vw,80px)/1 var(--disp);color:var(--or);margin-bottom:8px}
 .summary h2{font-size:30px;margin-bottom:8px}
